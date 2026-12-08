@@ -14,6 +14,9 @@
  * Enquanto a foto não existir, o site mostra um fundo colorido no lugar.
  */
 
+// Versão atual do site (mostrada no rodapé). Veja CHANGELOG.md.
+const VERSAO = "v0.1.1";
+
 const WHATSAPP = "5573999222098";
 const INSTAGRAM = "https://instagram.com/lavemferias";
 

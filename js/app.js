@@ -73,4 +73,6 @@ function ligarDatas(entradaEl, saidaEl) {
 function rodapeAno() {
   const el = $("#ano");
   if (el) el.textContent = new Date().getFullYear();
+  const v = $("#versao");
+  if (v) v.textContent = VERSAO;
 }

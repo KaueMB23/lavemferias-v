@@ -2,9 +2,26 @@
 
 Protótipo do site de reservas [lavemferias.com.br](https://lavemferias.com.br), feito em HTML, CSS e JavaScript puros (sem instalar nada).
 
-## Como ver
+## Link para acessar e validar
 
-Baixe o repositório e abra o arquivo `index.html` no navegador. Ou publique no GitHub Pages (Settings › Pages › Branch `main`, pasta `/`).
+**https://kauemb23.github.io/lavemf-rias---test/**
+
+Esse link funciona depois que o GitHub Pages for ligado (Settings › Pages › Branch `main`, pasta `/`).
+Em repositório privado o GitHub Pages só funciona em plano pago; no plano grátis o repositório precisa ser público.
+
+Versões anteriores ficam em **https://kauemb23.github.io/lavemf-rias---test/versoes/**
+
+Sem o link, dá para ver baixando o repositório e abrindo o `index.html` no navegador.
+
+## Versões
+
+Antes de cada atualização, a versão atual é gravada e só depois o site muda:
+
+1. `./salvar-versao.sh vX.Y.Z` (copia o site para `versoes/vX.Y.Z/`)
+2. adicionar a versão na lista de `versoes/index.html`
+3. fazer as mudanças, subir `VERSAO` em `js/dados.js` e anotar no `CHANGELOG.md`
+
+A versão atual aparece no rodapé do site.
 
 ## Como editar
 

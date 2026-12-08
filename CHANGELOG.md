@@ -1,0 +1,14 @@
+# Histórico de versões
+
+Regra: **antes de cada atualização**, gravar a versão atual com `./salvar-versao.sh vX.Y.Z`
+(cria uma cópia em `versoes/vX.Y.Z/`), adicionar a linha em `versoes/index.html`,
+e só então fazer as mudanças. Depois, subir o número em `VERSAO` (`js/dados.js`) e anotar abaixo.
+
+## v0.1.1 (08/12/2026)
+- Versão aparece no rodapé, com link para as versões anteriores.
+- README com link para acessar o site e a regra de versões.
+- Cópia da v0.1.0 guardada em `versoes/v0.1.0/`.
+
+## v0.1.0 (08/12/2026)
+- Primeiro protótipo: página inicial com busca, cards com preço, destinos, depoimentos, "Seja parceiro";
+  página de cada pousada com comodidades, mapa e reserva pelo WhatsApp com mensagem pronta.
