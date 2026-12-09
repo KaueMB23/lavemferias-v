@@ -59,7 +59,7 @@
   <section class="faixa-confianca">
     <div><strong id="nPousadas"></strong><span>hospedagens selecionadas</span></div>
     <div><strong id="nDestinos"></strong><span>destinos</span></div>
-    <div><strong>Atendimento</strong><span>de gente, pelo WhatsApp</span></div>
+    <div><strong id="nEstados"></strong><span>estados: Bahia e Santa Catarina</span></div>
   </section>
 
   <section class="secao" id="pousadas">
@@ -130,6 +130,7 @@
     // Contadores calculados dos dados (nunca mostram "0")
     $("#nPousadas").textContent = POUSADAS.length;
     $("#nDestinos").textContent = DESTINOS.length;
+    $("#nEstados").textContent = new Set(DESTINOS.map((d) => d.uf)).size;
 
     // Links de WhatsApp e Instagram
     const zapGeral = linkWhatsApp();
