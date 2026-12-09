@@ -4,12 +4,11 @@ Protótipo do site de reservas [lavemferias.com.br](https://lavemferias.com.br),
 
 ## Link para acessar e validar
 
-**https://kauemb23.github.io/lavemf-rias---test/**
+**https://kauemb23.github.io/lavemferias-v/**
 
-Esse link funciona depois que o GitHub Pages for ligado (Settings › Pages › Branch `main`, pasta `/`).
-Em repositório privado o GitHub Pages só funciona em plano pago; no plano grátis o repositório precisa ser público.
+O site é publicado pelo GitHub Pages a partir da branch `main`: tudo que entra na `main` aparece no link em 1 ou 2 minutos.
 
-Versões anteriores ficam em **https://kauemb23.github.io/lavemf-rias---test/versoes/**
+Versões anteriores ficam em **https://kauemb23.github.io/lavemferias-v/versoes/**
 
 Sem o link, dá para ver baixando o repositório e abrindo o `index.html` no navegador.
 

@@ -4,6 +4,9 @@ Regra: **antes de cada atualização**, gravar a versão atual com `./salvar-ver
 (cria uma cópia em `versoes/vX.Y.Z/`), adicionar a linha em `versoes/index.html`,
 e só então fazer as mudanças. Depois, subir o número em `VERSAO` (`js/dados.js`) e anotar abaixo.
 
+## v0.1.2 (09/12/2026)
+- Faixa de números: troca o bloco "Atendimento / de gente, pelo WhatsApp" por "2 estados: Bahia e Santa Catarina".
+
 ## v0.1.1 (08/12/2026)
 - Versão aparece no rodapé, com link para as versões anteriores.
 - README com link para acessar o site e a regra de versões.
