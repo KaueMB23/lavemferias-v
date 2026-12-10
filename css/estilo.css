@@ -239,3 +239,27 @@ img { max-width: 100%; }
 .chip:hover { border-color: var(--mar); }
 .chip[aria-pressed="true"] { background: var(--mar-escuro); border-color: var(--mar-escuro); color: #fff; }
 .card-capacidade { margin: -.4rem 0 .7rem; font-size: .85rem; color: var(--cinza); }
+
+/* v0.3.0: páginas de destino, parceiro e sobre */
+.topo nav a[aria-current="page"] { color: var(--mar); text-decoration: underline; text-underline-offset: 6px; }
+.hero-destino, .hero-parceiro { min-height: 52vh; position: relative; }
+.hero-destino::before, .hero-parceiro::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 30%, rgba(0, 0, 0, .5)); }
+.hero-destino .hero-conteudo, .hero-parceiro .hero-conteudo { position: relative; }
+.hero-local { color: #fff; opacity: .9; }
+.hero-parceiro { background-image: linear-gradient(135deg, var(--mar-escuro), var(--mar) 60%, var(--sol)); }
+.destino-intro { display: grid; grid-template-columns: 1fr 360px; gap: 2.5rem; align-items: start; }
+@media (max-width: 900px) { .destino-intro { grid-template-columns: 1fr; } }
+.destino-intro .caixa-reserva { display: flex; flex-direction: column; gap: .6rem; }
+.destino-intro .caixa-reserva h3 { margin: .4rem 0 0; font-size: 1rem; }
+.grade-servicos { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.servico { border: 1px solid var(--borda); border-radius: var(--raio); padding: 1.2rem; display: flex; flex-direction: column; gap: .3rem; }
+.servico h3 { margin: 0; font-size: 1.1rem; color: var(--mar-escuro); }
+.servico p { margin: 0 0 .6rem; color: var(--cinza); }
+.servico .btn { margin-top: auto; }
+.pagina-texto { max-width: 820px; }
+.pagina-texto h2 { margin-top: 2rem; }
+.quartos { display: grid; gap: .7rem; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.quarto { border: 1px solid var(--borda); border-radius: 12px; padding: .9rem 1rem; display: flex; flex-direction: column; gap: .15rem; }
+.quarto span { color: var(--cinza); font-size: .9rem; }
+.destino span { display: inline-block; }
+.fundo-claro > .passos { margin-left: auto; margin-right: auto; }

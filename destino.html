@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Destino · Lá Vem Férias</title>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body data-pagina="destinos">
+  <main id="pagina"></main>
+
+  <script src="js/dados.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/layout.js"></script>
+  <script>
+    const d = destinoPorId(new URLSearchParams(location.search).get("id"));
+    const pagina = $("#pagina");
+    if (!d) {
+      pagina.innerHTML = `<section class="secao vazio"><h1>Destino não encontrado</h1>
+        <p><a class="btn" href="index.html#destinos">Ver todos os destinos</a></p></section>`;
+    } else {
+      document.title = `Pousadas em ${d.nome} · Lá Vem Férias`;
+      const lista = POUSADAS.filter((p) => p.destino === d.id);
+      const menor = Math.min(...lista.map((p) => p.precoDesde));
+      const outros = DESTINOS.filter((o) => o.id !== d.id);
+      pagina.innerHTML = `
+      <section class="hero hero-destino foto" style="${fundoFoto(`destino-${d.id}.jpg`, d)}">
+        <div class="hero-conteudo">
+          <p class="card-local hero-local">${d.uf === "BA" ? "Bahia" : "Santa Catarina"}</p>
+          <h1>${esc(d.nome)}</h1>
+          <p>${esc(d.resumo)}</p>
+        </div>
+      </section>
+
+      <section class="secao destino-intro">
+        <div>
+          <h2>Sobre ${esc(d.nome)}</h2>
+          <p class="descricao">${esc(d.texto)}</p>
+          <p><strong>Quando ir:</strong> ${esc(d.quandoIr)}</p>
+        </div>
+        <aside class="caixa-reserva">
+          <p class="preco">${lista.length} ${lista.length === 1 ? "hospedagem" : "hospedagens"} · a partir de <strong>${reais(menor)}</strong><span>/noite</span></p>
+          <h3>O que fazer</h3>
+          <ul class="tags">${d.passeios.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+          <a class="btn btn-zap" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Olá, Lá Vem Férias! Quero ajuda para escolher uma hospedagem em ${d.nome} - ${d.uf}.`)}">Pedir ajuda pelo WhatsApp</a>
+        </aside>
+      </section>
+
+      <section class="secao">
+        <div class="secao-titulo"><h2>Onde ficar em ${esc(d.nome)}</h2><p>Preço por noite, a partir de.</p></div>
+        <div class="grade">${lista.map((p) => cartaoPousada(p)).join("")}</div>
+      </section>
+
+      <section class="secao fundo-claro">
+        <div class="secao-titulo"><h2>Outros destinos</h2></div>
+        <div class="grade-destinos">${outros.map(cartaoDestino).join("")}</div>
+      </section>`;
+    }
+  </script>
+</body>
+</html>

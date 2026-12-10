@@ -15,27 +15,27 @@
  */
 
 // Versão atual do site (mostrada no rodapé). Veja CHANGELOG.md.
-const VERSAO = "v0.2.0";
+const VERSAO = "v0.3.0";
 
 const WHATSAPP = "5573999222098";
 const INSTAGRAM = "https://instagram.com/lavemferias";
 
 const DESTINOS = [
-  { id: "porto-seguro", nome: "Porto Seguro", uf: "BA", cor: ["#0e7c86", "#f2c46d"],
+  { id: "porto-seguro", texto: "Porto Seguro junta praias de água morna, barracas famosas como Axé Moi e Tôa Tôa e o centro histórico onde o Brasil começou. Ótimo para famílias e para quem quer agito.", quandoIr: "Ano todo. Setembro a março tem mais sol; julho e réveillon são os mais cheios.", passeios: ["Centro histórico", "Passarela do Descobrimento", "Recife de Fora", "Praia do Mutá", "Barracas de Taperapuã"], nome: "Porto Seguro", uf: "BA", cor: ["#0e7c86", "#f2c46d"],
     resumo: "Praias animadas, barracas famosas e muita história." },
-  { id: "arraial-dajuda", nome: "Arraial d'Ajuda", uf: "BA", cor: ["#1b6f8f", "#f4a259"],
+  { id: "arraial-dajuda", texto: "Do outro lado do rio, a vila de Arraial d'Ajuda tem ruas de pedra, a Broadway cheia de restaurantes e praias com falésias coloridas.", quandoIr: "Setembro a abril. No inverno o mar fica mais agitado.", passeios: ["Praia de Pitinga", "Rua do Mucugê", "Trancoso (30 min)", "Parque aquático"], nome: "Arraial d'Ajuda", uf: "BA", cor: ["#1b6f8f", "#f4a259"],
     resumo: "Vila charmosa, falésias e praias de água clara." },
-  { id: "imbassai", nome: "Imbassaí", uf: "BA", cor: ["#2a9d8f", "#e9c46a"],
+  { id: "imbassai", texto: "Imbassaí tem um rio de água doce que corre ao lado do mar até se encontrar com ele. A vila é tranquila e cheia de restaurantes bons.", quandoIr: "Setembro a março, com menos chuva.", passeios: ["Encontro do rio com o mar", "Cachoeiras", "Praia do Forte (15 min)", "Passeio de caiaque"], nome: "Imbassaí", uf: "BA", cor: ["#2a9d8f", "#e9c46a"],
     resumo: "Encontro do rio com o mar, perfeito para famílias." },
-  { id: "ilha-de-boipeba", nome: "Ilha de Boipeba", uf: "BA", cor: ["#06808a", "#a8e0d1"],
+  { id: "ilha-de-boipeba", texto: "Boipeba é uma ilha sem carros, com piscinas naturais, coqueirais e vilas de pescadores. Chega-se de barco a partir de Valença ou de Morro de São Paulo.", quandoIr: "Setembro a março. Confira a tábua de marés para as piscinas naturais.", passeios: ["Piscinas naturais de Moreré", "Passeio de volta à ilha", "Praia da Cueira", "Quadriciclo"], nome: "Ilha de Boipeba", uf: "BA", cor: ["#06808a", "#a8e0d1"],
     resumo: "Ilha sem carros, piscinas naturais e sossego total." },
-  { id: "chapada-diamantina", nome: "Chapada Diamantina", uf: "BA", cor: ["#5f7a3a", "#d9a05b"],
+  { id: "chapada-diamantina", texto: "Lençóis é a porta de entrada da Chapada Diamantina: cachoeiras, cânions, grutas e trilhas para todos os níveis, com um centrinho histórico charmoso.", quandoIr: "Abril a outubro, com menos chuva nas trilhas. Na época de chuva as cachoeiras ficam mais cheias.", passeios: ["Cachoeira da Fumaça", "Morro do Pai Inácio", "Poço Azul", "Ribeirão do Meio"], nome: "Chapada Diamantina", uf: "BA", cor: ["#5f7a3a", "#d9a05b"],
     resumo: "Cachoeiras, trilhas e o centrinho histórico de Lençóis." },
-  { id: "guarajuba", nome: "Guarajuba", uf: "BA", cor: ["#1d7fa6", "#f6d186"],
+  { id: "guarajuba", texto: "Guarajuba fica a uma hora de Salvador, com mar calmo protegido por arrecifes e piscinas naturais. Perfeita para crianças.", quandoIr: "Setembro a março.", passeios: ["Piscinas naturais", "Praia do Forte (20 min)", "Projeto Tamar", "Passeio de bike"], nome: "Guarajuba", uf: "BA", cor: ["#1d7fa6", "#f6d186"],
     resumo: "Mar calmo e piscinas naturais pertinho de Salvador." },
-  { id: "praia-de-santo-antonio", nome: "Praia de Santo Antônio", uf: "BA", cor: ["#22808d", "#efc88b"],
+  { id: "praia-de-santo-antonio", texto: "Praia de Santo Antônio é um refúgio quase deserto no litoral norte da Bahia, perto de Diogo e da Linha Verde. Para quem quer silêncio e natureza.", quandoIr: "Setembro a março.", passeios: ["Dunas de Santo Antônio", "Vila de Diogo", "Rio Imbassaí", "Caminhadas pela praia"], nome: "Praia de Santo Antônio", uf: "BA", cor: ["#22808d", "#efc88b"],
     resumo: "Praia tranquila do litoral norte, longe da agitação." },
-  { id: "praia-do-rosa", nome: "Praia do Rosa", uf: "SC", cor: ["#3d5a80", "#ee9b8f"],
+  { id: "praia-do-rosa", texto: "A Praia do Rosa, em Santa Catarina, é uma baía cercada de morros verdes, com lagoas, dunas, trilhas e, de julho a novembro, baleias-francas.", quandoIr: "Dezembro a março para praia; julho a novembro para ver baleias.", passeios: ["Trilha da Lagoa do Meio", "Observação de baleias", "Praia Vermelha", "Lagoa de Ibiraquera"], nome: "Praia do Rosa", uf: "SC", cor: ["#3d5a80", "#ee9b8f"],
     resumo: "Dunas, lagoas e uma das baías mais bonitas do Sul." },
 ];
 
@@ -91,7 +91,7 @@ const POUSADAS = [
     fotos: ["marvista-1.jpg", "marvista-2.jpg", "marvista-3.jpg"],
   },
   {
-    id: "casa-do-renato", categorias: ["casas", "cozinha", "grupos"], nome: "Casa do Renato", destino: "chapada-diamantina",
+    id: "casa-do-renato", quartos: [{ nome: "Casa inteira", capacidade: 4, detalhe: "1 suíte + 2 quartos, 2 banheiros, sala e cozinha" }], categorias: ["casas", "cozinha", "grupos"], nome: "Casa do Renato", destino: "chapada-diamantina",
     precoDesde: 380, capacidade: 4, nota: 4.9,
     chamada: "Casa rústica a 400 m do centro histórico de Lençóis.",
     descricao: "Uma casa inteira só para você, em arquitetura rústica, a apenas 400 metros do centro histórico de Lençóis. São 3 quartos (1 suíte), 2 banheiros sociais, sala e cozinha completa. Os hóspedes elogiam o conforto, a limpeza e a simpatia do anfitrião.",
@@ -121,7 +121,7 @@ const POUSADAS = [
     fotos: ["santoantonio-1.jpg", "santoantonio-2.jpg", "santoantonio-3.jpg"],
   },
   {
-    id: "pousada-sky-dream", categorias: ["pe-na-areia", "cafe", "pet"], nome: "Pousada Sky Dream", destino: "porto-seguro",
+    id: "pousada-sky-dream", quartos: [{ nome: "Suíte com vista para a piscina", capacidade: 3, detalhe: "Varanda" }, { nome: "Suíte com vista para o mar", capacidade: 3, detalhe: "Vista para dunas, coqueiral e mar" }], categorias: ["pe-na-areia", "cafe", "pet"], nome: "Pousada Sky Dream", destino: "porto-seguro",
     precoDesde: 310, capacidade: 3, nota: 4.8,
     chamada: "Pé na areia na Praia do Mutá, com tema de aviação.",
     descricao: "Na Praia do Mutá, a Sky Dream tem um charme único, inspirado na aviação. As suítes para até 3 pessoas têm varanda com vista para a piscina ou para as dunas, coqueirais e o mar. Café da manhã incluso e pets são bem-vindos.",
@@ -131,7 +131,7 @@ const POUSADAS = [
     fotos: ["skydream-1.jpg", "skydream-2.jpg", "skydream-3.jpg"],
   },
   {
-    id: "mestre-lord", categorias: ["cozinha", "pet", "grupos"], nome: "Mestre Lord Apart Hotel", destino: "porto-seguro",
+    id: "mestre-lord", quartos: [{ nome: "Apartamento com cozinha", capacidade: 6, detalhe: "Cozinha privativa" }], categorias: ["cozinha", "pet", "grupos"], nome: "Mestre Lord Apart Hotel", destino: "porto-seguro",
     precoDesde: 450, capacidade: 6, nota: 4.7,
     chamada: "Apartamentos para até 6, a 300 m da praia de Taperapuã.",
     descricao: "Apartamentos com cozinha privativa para até 6 pessoas, a uns 300 metros da praia de Taperapuã, pertinho das barracas Axé Moi e Tôa Tôa. Tem piscina, jardim, área gourmet e estacionamento. Pets são bem-vindos.",
@@ -141,7 +141,7 @@ const POUSADAS = [
     fotos: ["mestrelord-1.jpg", "mestrelord-2.jpg", "mestrelord-3.jpg"],
   },
   {
-    id: "apartamentos-vista-mar", categorias: ["cafe"], nome: "Apartamentos Vista Mar", destino: "porto-seguro",
+    id: "apartamentos-vista-mar", quartos: [{ nome: "1 Quarto com Varanda", capacidade: 4, detalhe: "Varanda com vista para o mar" }, { nome: "2 Quartos Térreo", capacidade: 4, detalhe: "Térreo, vista para o mar" }, { nome: "2 Quartos com Varanda", capacidade: 4, detalhe: "Varanda com vista para o mar" }, { nome: "3 Quartos Térreo", capacidade: 4, detalhe: "Térreo, vista para o mar" }], categorias: ["cafe"], nome: "Apartamentos Vista Mar", destino: "porto-seguro",
     precoDesde: 240, capacidade: 4, nota: 4.6,
     chamada: "4 opções de apartamento com vista para o mar.",
     descricao: "Apartamentos com vista para o mar, café da manhã, ar-condicionado e Wi-Fi, para até 4 pessoas. Escolha entre opções de 1, 2 ou 3 quartos, no térreo ou com varanda. (No site atual esses 4 apartamentos aparecem soltos em Porto Seguro, sem o nome do lugar: confirmar com o seu pai.)",

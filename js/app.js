@@ -77,3 +77,14 @@ function rodapeAno() {
   const v = $("#versao");
   if (v) v.textContent = VERSAO;
 }
+
+function cartaoDestino(d) {
+  const lista = POUSADAS.filter((p) => p.destino === d.id);
+  const n = lista.length;
+  const menor = Math.min(...lista.map((p) => p.precoDesde));
+  return `<a class="destino foto" href="destino.html?id=${d.id}" style="${fundoFoto(`destino-${d.id}.jpg`, d)}">
+    <div><h3>${esc(d.nome)} <small>${d.uf}</small></h3>
+    <p>${esc(d.resumo)}</p>
+    <span>${n} ${n === 1 ? "hospedagem" : "hospedagens"} · a partir de ${reais(menor)}</span></div>
+  </a>`;
+}

@@ -7,18 +7,7 @@
   <meta name="description" content="Pousadas, chalés e casas selecionadas em Porto Seguro, Arraial d'Ajuda, Boipeba, Chapada Diamantina, Praia do Rosa e mais. Reserve pelo WhatsApp.">
   <link rel="stylesheet" href="css/estilo.css">
 </head>
-<body>
-  <div class="aviso-prototipo">Protótipo: preços, avaliações e fotos são exemplos provisórios.</div>
-
-  <header class="topo">
-    <a class="logo" href="index.html">Lá Vem <span>Férias</span></a>
-    <nav>
-      <a href="#destinos">Destinos</a>
-      <a href="#pousadas">Hospedagens</a>
-      <a href="#parceiro">Seja parceiro</a>
-      <a class="btn-zap-mini" id="zapTopo" href="#" target="_blank" rel="noopener">WhatsApp</a>
-    </nav>
-  </header>
+<body data-pagina="inicio">
 
   <section class="hero foto" id="hero">
     <div class="hero-conteudo">
@@ -79,7 +68,7 @@
   <section class="secao fundo-claro" id="destinos">
     <div class="secao-titulo">
       <h2>Para onde você quer ir?</h2>
-      <p>Escolha um destino e veja as hospedagens de lá.</p>
+      <p>Escolha um destino para conhecer o lugar e ver onde ficar.</p>
     </div>
     <div class="grade-destinos" id="listaDestinos"></div>
   </section>
@@ -106,27 +95,12 @@
       <h2>Tem uma pousada? Seja parceiro</h2>
       <p>A Lá Vem Férias divulga e gerencia reservas de pousadas, chalés e casas de temporada. Fale com a gente e conheça a parceria.</p>
     </div>
-    <a class="btn btn-claro" id="zapParceiro" target="_blank" rel="noopener" href="#">Quero ser parceiro</a>
+    <a class="btn btn-claro" href="parceiro.html">Conhecer a parceria</a>
   </section>
-
-  <footer class="rodape">
-    <div>
-      <a class="logo" href="index.html">Lá Vem <span>Férias</span></a>
-      <p>Central de reservas de pousadas.</p>
-    </div>
-    <div>
-      <p><a id="zapRodape" target="_blank" rel="noopener" href="#">WhatsApp (73) 99922-2098</a></p>
-      <p><a id="instaRodape" target="_blank" rel="noopener" href="#">Instagram @lavemferias</a></p>
-    </div>
-    <p class="copy">© <span id="ano"></span> Lá Vem Férias · <span id="versao"></span> · <a href="versoes/">versões anteriores</a></p>
-  </footer>
-
-  <a class="zap-flutuante" id="zapFlutuante" target="_blank" rel="noopener" href="#" aria-label="Falar no WhatsApp">
-    <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path fill="#fff" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.2c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.7 12.7-12.7S23 3 16 3zm0 23.2c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.3 1.3-4-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.7C5.4 9.8 10.2 5 16 5s10.6 4.8 10.6 10.6S21.8 26.2 16 26.2zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.5-1.8-1.7-2.1s0-.5.1-.6l.5-.6c.2-.2.2-.4.3-.6s0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.8 1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg>
-  </a>
 
   <script src="js/dados.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/layout.js"></script>
   <script>
     // Contadores calculados dos dados (nunca mostram "0")
     $("#nPousadas").textContent = POUSADAS.length;
@@ -134,25 +108,14 @@
     $("#nEstados").textContent = new Set(DESTINOS.map((d) => d.uf)).size;
 
     // Links de WhatsApp e Instagram
-    const zapGeral = linkWhatsApp();
-    ["#zapTopo", "#zapRodape", "#zapFlutuante", "#zapSemResultado"].forEach((s) => ($(s).href = zapGeral));
-    $("#zapParceiro").href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Olá! Tenho uma hospedagem e quero saber como ser parceiro da Lá Vem Férias.")}`;
-    $("#instaRodape").href = INSTAGRAM;
+    $("#zapSemResultado").href = linkWhatsApp();
 
     // Opções de destino na busca
     const bDestino = $("#bDestino");
     DESTINOS.forEach((d) => bDestino.insertAdjacentHTML("beforeend", `<option value="${d.id}">${esc(d.nome)} - ${d.uf}</option>`));
 
     // Cartões de destino
-    $("#listaDestinos").innerHTML = DESTINOS.map((d) => {
-      const n = POUSADAS.filter((p) => p.destino === d.id).length;
-      const menor = Math.min(...POUSADAS.filter((p) => p.destino === d.id).map((p) => p.precoDesde));
-      return `<a class="destino foto" href="?destino=${d.id}#pousadas" style="${fundoFoto(`destino-${d.id}.jpg`, d)}">
-        <div><h3>${esc(d.nome)} <small>${d.uf}</small></h3>
-        <p>${esc(d.resumo)}</p>
-        <span>${n} ${n === 1 ? "hospedagem" : "hospedagens"} · a partir de ${reais(menor)}</span></div>
-      </a>`;
-    }).join("");
+    $("#listaDestinos").innerHTML = DESTINOS.map(cartaoDestino).join("");
 
     // Depoimentos
     $("#listaDepoimentos").innerHTML = AVALIACOES_EXEMPLO.map((a) =>
@@ -235,7 +198,6 @@
     });
     window.addEventListener("popstate", aplicarBusca);
     aplicarBusca();
-    rodapeAno();
   </script>
 </body>
 </html>
