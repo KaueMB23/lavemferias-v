@@ -4,6 +4,10 @@ Regra: **antes de cada atualização**, gravar a versão atual com `./salvar-ver
 (cria uma cópia em `versoes/vX.Y.Z/`), adicionar a linha em `versoes/index.html`,
 e só então fazer as mudanças. Depois, subir o número em `VERSAO` (`js/dados.js`) e anotar abaixo.
 
+## v0.2.0 (10/12/2026)
+- Atalhos de busca acima da lista (Pé na areia, Café da manhã, Aceita pet, Casas e chalés, Com cozinha, Família e grupos), inspirados no quartoavista.com.br.
+- Cartão de cada hospedagem mostra a capacidade ("Até N hóspedes").
+
 ## v0.1.2 (09/12/2026)
 - Faixa de números: troca o bloco "Atendimento / de gente, pelo WhatsApp" por "2 estados: Bahia e Santa Catarina".
 

@@ -228,3 +228,14 @@ img { max-width: 100%; }
 }
 .caixa-reserva input, .caixa-reserva select { width: 100%; }
 .pagina-pousada .secao { padding-left: 0; padding-right: 0; }
+
+/* Atalhos por categoria */
+.chips { display: flex; gap: .5rem; overflow-x: auto; padding-bottom: .4rem; margin-bottom: 1.2rem; scrollbar-width: thin; }
+.chip {
+  flex: none; font: inherit; font-size: .9rem; cursor: pointer;
+  border: 1px solid var(--borda); background: #fff; color: var(--texto);
+  padding: .45rem .95rem; border-radius: 999px;
+}
+.chip:hover { border-color: var(--mar); }
+.chip[aria-pressed="true"] { background: var(--mar-escuro); border-color: var(--mar-escuro); color: #fff; }
+.card-capacidade { margin: -.4rem 0 .7rem; font-size: .85rem; color: var(--cinza); }
