@@ -67,6 +67,7 @@
       <h2 id="tituloResultados">Nossas hospedagens</h2>
       <p id="resumoBusca"></p>
     </div>
+    <div class="chips" id="chips" role="group" aria-label="Filtrar hospedagens"></div>
     <div class="grade" id="listaPousadas"></div>
     <div class="vazio" id="semResultado" hidden>
       <p>Não encontramos uma hospedagem com esses filtros no site, mas a gente pode ajudar a achar.</p>
@@ -157,6 +158,18 @@
     $("#listaDepoimentos").innerHTML = AVALIACOES_EXEMPLO.map((a) =>
       `<figure class="depoimento"><div class="estrelas">★★★★★</div><blockquote>“${esc(a.texto)}”</blockquote><figcaption>${esc(a.nome)} · ${esc(a.cidade)}</figcaption></figure>`).join("");
 
+    // Atalhos por categoria
+    $("#chips").innerHTML = [{ id: "", nome: "Todas" }].concat(CATEGORIAS).map((c) =>
+      `<button type="button" class="chip" data-cat="${c.id}">${esc(c.nome)}</button>`).join("");
+    $("#chips").addEventListener("click", (e) => {
+      const b = e.target.closest(".chip");
+      if (!b) return;
+      const q = new URLSearchParams(location.search);
+      if (b.dataset.cat) q.set("cat", b.dataset.cat); else q.delete("cat");
+      history.pushState(null, "", (q.toString() ? "?" + q : location.pathname) + "#pousadas");
+      aplicarBusca();
+    });
+
     // Busca: lê da URL e filtra a lista
     const bEntrada = $("#bEntrada"), bSaida = $("#bSaida"), bHospedes = $("#bHospedes");
     ligarDatas(bEntrada, bSaida);
@@ -167,14 +180,17 @@
       const entrada = q.get("entrada") || "";
       const saida = q.get("saida") || "";
       const hospedes = q.get("hospedes") || "";
+      const cat = q.get("cat") || "";
+      document.querySelectorAll(".chip").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.cat === cat)));
       bDestino.value = destino;
       bEntrada.value = entrada;
       bSaida.value = saida;
       if (hospedes) bHospedes.value = hospedes;
 
-      const filtrando = destino || hospedes;
+      const filtrando = destino || hospedes || cat;
       const lista = POUSADAS.filter((p) =>
-        (!destino || p.destino === destino) && (!hospedes || p.capacidade >= +hospedes));
+        (!destino || p.destino === destino) && (!hospedes || p.capacidade >= +hospedes) &&
+        (!cat || p.categorias.includes(cat)));
 
       const repassa = new URLSearchParams();
       if (entrada) repassa.set("entrada", entrada);
@@ -187,10 +203,12 @@
 
       if (filtrando) {
         const d = destinoPorId(destino);
-        $("#tituloResultados").textContent = d ? `Hospedagens em ${d.nome}` : "Resultado da busca";
+        $("#tituloResultados").textContent = d ? `Hospedagens em ${d.nome}` : (cat && !hospedes ? "Nossas hospedagens" : "Resultado da busca");
         const partes = [];
         if (entrada && saida) partes.push(`${dataBR(entrada)} a ${dataBR(saida)} (${noites(entrada, saida)} noites)`);
         if (hospedes) partes.push(`${hospedes} ${hospedes === "1" ? "hóspede" : "hóspedes"}`);
+        const c = CATEGORIAS.find((x) => x.id === cat);
+        if (c) partes.push(c.nome);
         partes.push(`${lista.length} ${lista.length === 1 ? "opção" : "opções"}`);
         $("#resumoBusca").textContent = partes.join(" · ");
         $("#zapSemResultado").href = linkWhatsApp({ entrada, saida, hospedes });

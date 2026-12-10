@@ -49,6 +49,7 @@ function cartaoPousada(p, params = "") {
       <p class="card-local">${esc(d.nome)} · ${d.uf}</p>
       <h3>${esc(p.nome)}</h3>
       <p class="card-chamada">${esc(p.chamada)}</p>
+      <p class="card-capacidade">Até ${p.capacidade} ${p.capacidade === 1 ? "hóspede" : "hóspedes"}</p>
       <ul class="tags">${p.destaques.slice(0, 3).map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
       <p class="preco">a partir de <strong>${reais(p.precoDesde)}</strong><span>/noite</span></p>
     </div>
