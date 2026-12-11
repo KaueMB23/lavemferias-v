@@ -600,3 +600,7 @@ body.topo-sobre-foto .topo::before {
 /* se a logo oficial não carregar, o nome em texto só aparece sobre a foto (no topo branco fica a redonda) */
 body:not(.topo-sobre-foto) .topo .logo-texto { display: none; }
 body.topo-sobre-foto .topo .logo-texto { opacity: clamp(0, calc(1.6 - 2 * var(--p)), 1); }
+
+/* ===== v0.11.2: sobre a foto a logo fica no formato original (quadrado); ela só fica redonda ao rolar ===== */
+.logo-img { border-radius: 0; }
+body.topo-sobre-foto .topo .logo-img { border-radius: calc(50% * var(--p)); }
