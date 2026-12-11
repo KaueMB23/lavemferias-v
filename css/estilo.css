@@ -426,3 +426,40 @@ img { max-width: 100%; }
   .logo { font-size: 1.15rem; }
 }
 .pousada-layout > * { min-width: 0; } .caixa-reserva input, .caixa-reserva select { min-width: 0; width: 100%; }
+
+/* v0.7.0: logo, motor de reservas, ofertas e ajustes de celular */
+.logo { display: inline-flex; align-items: center; }
+.logo-img { height: 44px; width: auto; display: block; }
+.logo-img + .logo-texto { display: none; }
+.rodape .logo-texto { display: inline; }
+.btn-reservar { background: var(--mar-escuro); color: #fff; width: 100%; }
+.btn-zap-linha { background: #fff; color: #128c4a; border: 2px solid var(--zap); width: 100%; }
+.oferta .card-foto { display: block; }
+.selo-oferta { position: absolute; top: .7rem; left: .7rem; background: var(--sol); color: #1d1300; font-weight: 800; padding: .3rem .75rem; border-radius: 999px; }
+.oferta-texto { font-size: 1.05rem; font-weight: 600; margin: 0 0 1rem; }
+.oferta .btn { margin-top: auto; }
+
+/* nada passa da largura da tela */
+.busca > *, .duas > *, .b2b-form > *, .b2b-duas > * { min-width: 0; }
+.duas { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+input, select, textarea { max-width: 100%; }
+@media (max-width: 860px) { .busca { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+
+/* menu ☰ no celular */
+.menu-btn { display: none; background: none; border: 1px solid var(--borda); border-radius: 10px; font-size: 1.4rem; line-height: 1; width: 44px; height: 44px; cursor: pointer; color: var(--texto); }
+@media (max-width: 720px) {
+  .menu-btn { display: block; }
+  .topo nav { display: none; }
+  body.menu-aberto .topo nav {
+    display: flex; flex-direction: column; align-items: stretch; gap: 0;
+    position: absolute; top: 100%; left: 0; right: 0; background: #fff;
+    border-bottom: 1px solid var(--borda); box-shadow: var(--sombra); padding: .5rem 1rem 1rem;
+  }
+  body.menu-aberto .topo nav a { display: block !important; padding: .8rem .2rem; border-bottom: 1px solid var(--borda); font-size: 1.05rem; }
+  body.menu-aberto .topo nav a.btn-zap-mini, body.menu-aberto .topo nav a.btn-gestao { text-align: center; border-radius: 10px; margin-top: .6rem; border: 0; }
+  .topo { position: sticky; }
+  .logo-img { height: 36px; }
+}
+
+/* o botão do WhatsApp sobe para não cobrir a barra de reserva */
+@media (max-width: 900px) { body[data-pagina="hospedagens"] .zap-flutuante { bottom: 5.4rem; } }

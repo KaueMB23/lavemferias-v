@@ -109,3 +109,8 @@ function cartaoDestino(d) {
     <span>${n} ${n === 1 ? "hospedagem" : "hospedagens"} · a partir de ${reais(menor)}</span></div>
   </a>`;
 }
+
+// Link do botão "Reservar": motor de reservas da pousada (como no site atual) ou, sem motor, o WhatsApp.
+function linkReserva(p, extra) {
+  return p.motor || linkWhatsApp(Object.assign({ pousada: p }, extra || {}));
+}

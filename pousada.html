@@ -81,8 +81,11 @@
                 `<option value="${i + 1}">${i + 1} ${i ? "hóspedes" : "hóspede"}</option>`).join("")}</select>
             </label>
             <p class="estimativa" id="estimativa"></p>
-            <a class="btn btn-zap" id="btnReservar" target="_blank" rel="noopener" href="#">Reservar pelo WhatsApp</a>
-            <p class="miudo">Você será atendido por uma pessoa da nossa equipe, que confirma a disponibilidade e o valor final.</p>
+            ${p.motor
+              ? `<a class="btn btn-reservar" id="btnReservar" target="_blank" rel="noopener" href="${p.motor}">Reservar agora</a>
+            <a class="btn btn-zap-linha" id="btnDuvidas" target="_blank" rel="noopener" href="#">Tirar dúvidas pelo WhatsApp</a>`
+              : `<a class="btn btn-zap" id="btnReservar" target="_blank" rel="noopener" href="#">Reservar pelo WhatsApp</a>`}
+            <p class="miudo">${p.motor ? "Você escolhe as datas e confirma a reserva no sistema de reservas da pousada. Dúvidas? A gente responde no WhatsApp." : "Você será atendido por uma pessoa da nossa equipe, que confirma a disponibilidade e o valor final."}</p>
           </form>
         </aside>
       </div>
@@ -94,7 +97,7 @@
 
       <div class="barra-reserva-celular">
         <p class="preco">a partir de <strong>${reais(p.precoDesde)}</strong><span>/noite</span></p>
-        <a class="btn btn-zap" href="#reserva">Reservar</a>
+        <a class="btn ${p.motor ? "btn-reservar" : "btn-zap"}" ${p.motor ? `href="${p.motor}" target="_blank" rel="noopener"` : 'href="#reserva"'}>Reservar</a>
       </div>`;
 
       // Galeria: clicar em uma foto abre todas em tela cheia
@@ -119,7 +122,8 @@
         $("#estimativa").textContent = n
           ? `${n} ${n === 1 ? "noite" : "noites"} · estimativa a partir de ${reais(n * p.precoDesde)}`
           : "Escolha as datas para ver uma estimativa.";
-        $("#btnReservar").href = linkWhatsApp({ pousada: p, entrada: rE.value, saida: rS.value, hospedes: rH.value });
+        const zapMsg = linkWhatsApp({ pousada: p, entrada: rE.value, saida: rS.value, hospedes: rH.value });
+        if (p.motor) $("#btnDuvidas").href = zapMsg; else $("#btnReservar").href = zapMsg;
       }
       [rE, rS, rH].forEach((el) => el.addEventListener("change", atualizar));
       atualizar();

@@ -17,7 +17,17 @@
  */
 
 // Versão atual do site (mostrada no rodapé). Veja CHANGELOG.md.
-const VERSAO = "v0.6.0";
+const VERSAO = "v0.7.0";
+
+// Logo oficial (servida pelo site atual). Se não carregar, o topo mostra o nome em texto.
+const LOGO = "https://lavemferias.com.br/wp-content/uploads/2026/04/logonova.png";
+
+// Ofertas, copiadas do site atual (lavemferias.com.br). Sem data de validade informada.
+const OFERTAS = [
+  { pousada: "pousada-gauleses", selo: "15% off", texto: "15% off para reservas antecipadas" },
+  { pousada: "villa-do-cajueiro", selo: "3 por 2", texto: "3 diárias pelo preço de 2" },
+  { pousada: "pousada-mar-a-vista", selo: "Pacote casal", texto: "Pacote casal com café incluso" },
+];
 
 const WHATSAPP = "5573999222098";
 const INSTAGRAM = "https://instagram.com/lavemferias";
@@ -138,6 +148,7 @@ const CAPAS = [
 const POUSADAS = [
   {
     id: "pousada-gauleses", nome: "Pousada Gauleses", destino: "praia-do-rosa", categorias: ["cafe", "grupos"],
+    motor: "https://book.omnibees.com/hotelresults?c=10242&q=19444",
     precoDesde: 420, capacidade: 5, nota: 4.9,
     acomodacao: "Suítes para 2, 3, 4 e 5 pessoas",
     chamada: "Suítes aconchegantes, piscina aquecida e jacuzzi no Rosa.",
@@ -160,6 +171,7 @@ const POUSADAS = [
   },
   {
     id: "chale-paraiso-do-arraial", nome: "Chalés Paraíso do Arraial", destino: "arraial-dajuda", categorias: ["cafe", "pet", "casas"],
+    motor: "https://hbook.hsystem.com.br/Booking?companyId=69c2844df815c7fca5412180",
     precoDesde: 290, capacidade: 3, nota: 4.8,
     acomodacao: "Até 3 pessoas · 30 m²",
     chamada: "Chalés privativos no verde, com café da manhã na varanda.",
@@ -179,6 +191,7 @@ const POUSADAS = [
   },
   {
     id: "villa-do-cajueiro", nome: "Villa do Cajueiro", destino: "imbassai", categorias: ["cozinha"],
+    motor: "https://hbook.hsystem.com.br/Booking?companyId=68b5ee8fa9480727f2a94f66",
     precoDesde: 260, capacidade: 3, nota: 4.8,
     acomodacao: "Lofts e suítes para até 3 pessoas",
     chamada: "Lofts com cozinha e piscina, cercados pelo verde.",
@@ -199,6 +212,7 @@ const POUSADAS = [
   },
   {
     id: "pousada-mar-a-vista", nome: "Pousada Mar à Vista", destino: "ilha-de-boipeba", categorias: ["cafe"],
+    motor: "https://hbook.hsystem.com.br/Booking?companyId=67a279d6f90182ae44ebd55",
     precoDesde: 350, capacidade: 3, nota: 4.9,
     acomodacao: "Suítes duplas e triplas",
     chamada: "Em frente ao cais de chegada, com vista para o mar.",
@@ -260,6 +274,7 @@ const POUSADAS = [
   },
   {
     id: "pousada-praia-de-santo-antonio", nome: "Pousada Praia de Santo Antônio", destino: "praia-de-santo-antonio", categorias: ["pe-na-areia", "cozinha"],
+    motor: "https://hbook.hsystem.com.br/Booking?companyId=6a5f816abc6bbe7651440378",
     precoDesde: 280, capacidade: 4, nota: 4.7,
     acomodacao: "Studios para até 4 pessoas",
     chamada: "Studios com cozinha, à beira-mar.",
@@ -280,6 +295,7 @@ const POUSADAS = [
   },
   {
     id: "pousada-sky-dream", nome: "Pousada Sky Dream", destino: "porto-seguro", categorias: ["pe-na-areia", "cafe", "pet"],
+    motor: "https://hbook.hsystem.com.br/Booking?companyId=6a734bd992614a621dc3b691",
     precoDesde: 310, capacidade: 3, nota: 4.8,
     acomodacao: "Suítes para até 3 pessoas",
     chamada: "Beira-mar na Praia do Mutá, com tema de aviação.",
@@ -303,6 +319,7 @@ const POUSADAS = [
     // Os 4 apartamentos que apareciam soltos em Porto Seguro no site atual são do Mestre Lord:
     // agora aparecem só aqui, em "Acomodações" (capacidade de cada um a confirmar). Fotos do Mestre Lord ainda não chegaram.
     id: "mestre-lord", nome: "Mestre Lord Apart Hotel", destino: "porto-seguro", categorias: ["cozinha", "pet", "grupos"],
+    motor: "https://hbook.hsystem.com.br/Booking?companyId=69e2356fca10327af5cfed81",
     precoDesde: 450, capacidade: 6, nota: 4.7,
     acomodacao: "Apartamentos para até 6 pessoas",
     chamada: "Apartamentos com cozinha a 300 m da praia de Taperapuã.",
