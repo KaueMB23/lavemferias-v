@@ -19,7 +19,7 @@
 // Versão atual do site (mostrada no rodapé). Veja CHANGELOG.md.
 const VERSAO = "v0.13.0";
 // Animação da logo do topo ao rolar: "suave" (encolhe e arredonda) ou "giro" (volta completa virando círculo).
-const ANIMACAO_LOGO = "suave";
+const ANIMACAO_LOGO = "giro";
 
 // Logo oficial (servida pelo site atual). Se não carregar, o topo mostra o nome em texto.
 // Logo: cópia da imagem enviada pelo usuário em 11/12 (quadrado azul-marinho). Trocar pelo arquivo oficial quando chegar.
