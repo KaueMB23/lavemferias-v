@@ -10,6 +10,7 @@
 <body data-pagina="inicio">
 
   <section class="hero foto" id="hero">
+    <div class="hero-slides" id="heroSlides" aria-hidden="true"></div>
     <div class="hero-conteudo">
       <h1>Destinos incríveis começam com a hospedagem certa</h1>
       <p>Pousadas, chalés e casas que a gente conhece de perto, na Bahia e em Santa Catarina. Você escolhe, a gente cuida da reserva.</p>
@@ -42,6 +43,10 @@
         </label>
         <button type="submit" class="btn">Buscar</button>
       </form>
+      <div class="hero-rodape">
+        <a class="hero-legenda" id="heroLegenda" href="#" hidden></a>
+        <div class="hero-pontos" id="heroPontos" role="group" aria-label="Fotos de capa"></div>
+      </div>
     </div>
   </section>
 
@@ -109,6 +114,36 @@
 
     // Links de WhatsApp e Instagram
     $("#zapSemResultado").href = linkWhatsApp();
+
+    // Carrossel de capas no topo (troca a cada 6 segundos)
+    (function carrossel() {
+      const slides = $("#heroSlides"), pontos = $("#heroPontos"), legenda = $("#heroLegenda");
+      slides.innerHTML = CAPAS.map((c, i) =>
+        `<div class="hero-slide${i ? "" : " ativo"}" style="background-image:url('img/${c.foto}')"></div>`).join("");
+      pontos.innerHTML = CAPAS.map((c, i) => {
+        const d = c.destino && destinoPorId(c.destino);
+        return `<button type="button" aria-label="Foto ${i + 1}${d ? ": " + esc(d.nome) : ""}"${i ? "" : ' aria-current="true"'}></button>`;
+      }).join("");
+      let atual = 0, timer;
+      function mostrar(i) {
+        atual = (i + CAPAS.length) % CAPAS.length;
+        slides.querySelectorAll(".hero-slide").forEach((el, k) => el.classList.toggle("ativo", k === atual));
+        pontos.querySelectorAll("button").forEach((b, k) => b.toggleAttribute("aria-current", k === atual));
+        const d = CAPAS[atual].destino && destinoPorId(CAPAS[atual].destino);
+        legenda.hidden = !d;
+        if (d) { legenda.href = `destino.html?id=${d.id}`; legenda.innerHTML = `${esc(d.nome)} · ${d.uf} <span>ver hospedagens →</span>`; }
+      }
+      function iniciar() {
+        clearInterval(timer);
+        if (!matchMedia("(prefers-reduced-motion: reduce)").matches) timer = setInterval(() => mostrar(atual + 1), 6000);
+      }
+      pontos.addEventListener("click", (e) => {
+        const b = e.target.closest("button");
+        if (b) { mostrar([...pontos.children].indexOf(b)); iniciar(); }
+      });
+      mostrar(0);
+      iniciar();
+    })();
 
     // Opções de destino na busca
     const bDestino = $("#bDestino");

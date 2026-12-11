@@ -33,8 +33,13 @@
       <nav class="migalha"><a href="index.html">Início</a> › <a href="destino.html?id=${d.id}">${esc(d.nome)}</a> › ${esc(p.nome)}</nav>
 
       <div class="galeria">
-        ${p.fotos.map((f, i) => `<div class="foto g${i}" style="${fundoFoto(f, d)}" role="img" aria-label="Foto ${i + 1} da ${esc(p.nome)}"></div>`).join("")}
+        ${p.fotos.slice(0, 3).map((f, i) => `<button type="button" class="foto g${i}" data-foto="${i}" style="${fundoFoto(f, d)}" aria-label="Ampliar foto ${i + 1} da ${esc(p.nome)}"></button>`).join("")}
+        ${p.fotos.length > 3 ? `<button type="button" class="btn-galeria" data-foto="0">Ver as ${p.fotos.length} fotos</button>` : ""}
       </div>
+      <dialog class="lightbox" id="lightbox" aria-label="Fotos da ${esc(p.nome)}">
+        <button type="button" class="lightbox-fechar" id="fecharLightbox" aria-label="Fechar">×</button>
+        <div class="lightbox-fotos">${p.fotos.map((f, i) => `<img loading="lazy" src="img/${f}" alt="Foto ${i + 1} da ${esc(p.nome)}" id="lf${i}" onerror="this.remove()">`).join("")}</div>
+      </dialog>
 
       <div class="pousada-layout">
         <article>
@@ -90,6 +95,16 @@
         <p class="preco">a partir de <strong>${reais(p.precoDesde)}</strong><span>/noite</span></p>
         <a class="btn btn-zap" href="#reserva">Reservar</a>
       </div>`;
+
+      // Galeria: clicar em uma foto abre todas em tela cheia
+      const lb = $("#lightbox");
+      document.querySelectorAll("[data-foto]").forEach((b) => b.addEventListener("click", () => {
+        lb.showModal();
+        const alvo = $("#lf" + b.dataset.foto);
+        if (alvo) alvo.scrollIntoView({ block: "start" });
+      }));
+      $("#fecharLightbox").addEventListener("click", () => lb.close());
+      lb.addEventListener("click", (e) => { if (e.target === lb) lb.close(); });
 
       const rE = $("#rEntrada"), rS = $("#rSaida"), rH = $("#rHospedes");
       ligarDatas(rE, rS);

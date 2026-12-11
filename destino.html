@@ -24,7 +24,7 @@
       const menor = Math.min(...lista.map((p) => p.precoDesde));
       const outros = DESTINOS.filter((o) => o.id !== d.id);
       pagina.innerHTML = `
-      <section class="hero hero-destino foto" style="${fundoFoto(`destino-${d.id}.jpg`, d)}">
+      <section class="hero hero-destino foto" style="${fundoFoto(fotoDestino(d), d)}">
         <div class="hero-conteudo">
           <p class="card-local hero-local">${d.uf === "BA" ? "Bahia" : "Santa Catarina"}</p>
           <h1>${esc(d.nome)}</h1>

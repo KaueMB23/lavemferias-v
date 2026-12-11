@@ -263,3 +263,27 @@ img { max-width: 100%; }
 .quarto span { color: var(--cinza); font-size: .9rem; }
 .destino span { display: inline-block; }
 .fundo-claro > .passos { margin-left: auto; margin-right: auto; }
+
+/* v0.4.0: carrossel de capas e galeria */
+.hero { position: relative; overflow: hidden; }
+.hero-slides { position: absolute; inset: 0; }
+.hero-slide { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0; transition: opacity 1.2s ease; }
+.hero-slide.ativo { opacity: 1; }
+.hero-slides::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, .15) 0%, rgba(0, 0, 0, .15) 40%, rgba(0, 0, 0, .55) 100%); }
+.hero-conteudo { position: relative; }
+.hero-rodape { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.2rem; flex-wrap: wrap; }
+.hero-legenda { color: #fff; text-decoration: none; font-weight: 700; background: rgba(0, 0, 0, .35); padding: .35rem .8rem; border-radius: 999px; backdrop-filter: blur(4px); }
+.hero-legenda span { font-weight: 400; opacity: .9; margin-left: .3rem; }
+.hero-pontos { display: flex; gap: .4rem; margin-left: auto; }
+.hero-pontos button { width: 10px; height: 10px; padding: 0; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .5); cursor: pointer; }
+.hero-pontos button[aria-current] { background: #fff; width: 26px; border-radius: 999px; }
+@media (prefers-reduced-motion: reduce) { .hero-slide { transition: none; } }
+
+.galeria { position: relative; }
+.galeria button.foto { border: 0; padding: 0; cursor: zoom-in; }
+.btn-galeria { position: absolute; right: .8rem; bottom: .8rem; background: #fff; color: var(--texto); border: 0; border-radius: 10px; padding: .55rem .9rem; font: inherit; font-weight: 700; cursor: pointer; box-shadow: var(--sombra); }
+.lightbox { width: min(1100px, 96vw); max-height: 94vh; padding: 0; border: 0; border-radius: var(--raio); background: #111; }
+.lightbox::backdrop { background: rgba(0, 0, 0, .85); }
+.lightbox-fotos { display: flex; flex-direction: column; gap: .5rem; padding: .5rem; overflow-y: auto; max-height: 94vh; }
+.lightbox-fotos img { width: 100%; height: auto; border-radius: 8px; display: block; }
+.lightbox-fechar { position: absolute; top: 1rem; right: 1rem; z-index: 2; box-shadow: var(--sombra); width: 40px; height: 40px; border-radius: 50%; border: 0; background: #fff; font-size: 1.6rem; line-height: 1; cursor: pointer; }

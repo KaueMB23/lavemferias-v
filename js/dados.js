@@ -10,12 +10,13 @@
  *   - capacidade quando marcada com capacidadeExemplo: true
  *   - os textos de descrição (escritos para o protótipo, a partir das comodidades)
  *
- * FOTOS: coloque as fotos reais na pasta img/ com o nome indicado em "fotos".
+ * FOTOS: ficam na pasta img/ (veja img/LEIA-ME.md). Cada foto de pousada tem duas versões:
+ * a grande (nome.webp) para a galeria e a pequena (nome-p.webp) para os cartões.
  * Enquanto a foto não existir, o site mostra um fundo colorido no lugar.
  */
 
 // Versão atual do site (mostrada no rodapé). Veja CHANGELOG.md.
-const VERSAO = "v0.3.0";
+const VERSAO = "v0.4.0";
 
 const WHATSAPP = "5573999222098";
 const INSTAGRAM = "https://instagram.com/lavemferias";
@@ -33,7 +34,7 @@ const DESTINOS = [
     resumo: "Cachoeiras, trilhas e o centrinho histórico de Lençóis." },
   { id: "guarajuba", texto: "Guarajuba fica a uma hora de Salvador, com mar calmo protegido por arrecifes e piscinas naturais. Perfeita para crianças.", quandoIr: "Setembro a março.", passeios: ["Piscinas naturais", "Praia do Forte (20 min)", "Projeto Tamar", "Passeio de bike"], nome: "Guarajuba", uf: "BA", cor: ["#1d7fa6", "#f6d186"],
     resumo: "Mar calmo e piscinas naturais pertinho de Salvador." },
-  { id: "praia-de-santo-antonio", texto: "Praia de Santo Antônio é um refúgio quase deserto no litoral norte da Bahia, perto de Diogo e da Linha Verde. Para quem quer silêncio e natureza.", quandoIr: "Setembro a março.", passeios: ["Dunas de Santo Antônio", "Vila de Diogo", "Rio Imbassaí", "Caminhadas pela praia"], nome: "Praia de Santo Antônio", uf: "BA", cor: ["#22808d", "#efc88b"],
+  { id: "praia-de-santo-antonio", foto: "pousadas/pousada-praia-de-santo-antonio-1.webp", texto: "Praia de Santo Antônio é um refúgio quase deserto no litoral norte da Bahia, perto de Diogo e da Linha Verde. Para quem quer silêncio e natureza.", quandoIr: "Setembro a março.", passeios: ["Dunas de Santo Antônio", "Vila de Diogo", "Rio Imbassaí", "Caminhadas pela praia"], nome: "Praia de Santo Antônio", uf: "BA", cor: ["#22808d", "#efc88b"],
     resumo: "Praia tranquila do litoral norte, longe da agitação." },
   { id: "praia-do-rosa", texto: "A Praia do Rosa, em Santa Catarina, é uma baía cercada de morros verdes, com lagoas, dunas, trilhas e, de julho a novembro, baleias-francas.", quandoIr: "Dezembro a março para praia; julho a novembro para ver baleias.", passeios: ["Trilha da Lagoa do Meio", "Observação de baleias", "Praia Vermelha", "Lagoa de Ibiraquera"], nome: "Praia do Rosa", uf: "SC", cor: ["#3d5a80", "#ee9b8f"],
     resumo: "Dunas, lagoas e uma das baías mais bonitas do Sul." },
@@ -49,6 +50,20 @@ const CATEGORIAS = [
   { id: "grupos", nome: "Para família e grupos" },
 ];
 
+// Fotos de capa que passam no topo da página inicial (as fotos de capa enviadas em 10/12).
+// "destino" liga a foto ao destino; sem destino, a foto aparece sem legenda.
+const CAPAS = [
+  { foto: "capa/capa-3.webp", destino: "imbassai" },
+  { foto: "capa/capa-2.webp", destino: "porto-seguro" },
+  { foto: "capa/capa-8.webp", destino: "praia-do-rosa" },
+  { foto: "capa/capa-4.webp", destino: "chapada-diamantina" },
+  { foto: "destino-ilha-de-boipeba.webp", destino: "ilha-de-boipeba" },
+  { foto: "capa/capa-6.webp", destino: null },
+  { foto: "capa/capa-5.webp", destino: null },
+  { foto: "capa/capa-7.webp", destino: null },
+  { foto: "capa/capa-1.webp", destino: null },
+];
+
 const POUSADAS = [
   {
     id: "pousada-gauleses", categorias: ["pe-na-areia", "cafe"], nome: "Pousada Gauleses", destino: "praia-do-rosa",
@@ -58,7 +73,7 @@ const POUSADAS = [
     destaques: ["Café da manhã incluso", "Piscina aquecida", "Jacuzzi", "Pé na areia"],
     comodidades: ["Wi-Fi", "Acesso privativo à praia", "Apartamentos equipados", "Estacionamento grátis", "Roupa de cama e banho", "Utensílios de cozinha", "Ar-condicionado", "Smart TV"],
     lazer: ["Praia", "Dunas", "Piscinas naturais", "Trilhas", "Natureza"],
-    fotos: ["gauleses-1.jpg", "gauleses-2.jpg", "gauleses-3.jpg"],
+    fotos: ["pousadas/pousada-gauleses-1.webp", "pousadas/pousada-gauleses-2.webp", "pousadas/pousada-gauleses-3.webp", "pousadas/pousada-gauleses-4.webp", "pousadas/pousada-gauleses-5.webp", "pousadas/pousada-gauleses-6.webp"],
   },
   {
     id: "chale-paraiso-do-arraial", categorias: ["cafe", "pet", "casas"], nome: "Chalé Paraíso do Arraial", destino: "arraial-dajuda",
@@ -68,7 +83,7 @@ const POUSADAS = [
     destaques: ["Café da manhã incluso", "Piscina", "Pet friendly", "Chalés privativos"],
     comodidades: ["Wi-Fi grátis", "Ar-condicionado", "Estacionamento", "Frigobar", "Smart TV", "Cafeteira, liquidificador e sanduicheira", "Roupa de cama e banho", "Área gourmet com churrasqueira", "Redes ao ar livre"],
     lazer: ["Praia", "Natureza"],
-    fotos: ["paraiso-1.jpg", "paraiso-2.jpg", "paraiso-3.jpg"],
+    fotos: ["pousadas/chale-paraiso-do-arraial-1.webp", "pousadas/chale-paraiso-do-arraial-2.webp", "pousadas/chale-paraiso-do-arraial-3.webp", "pousadas/chale-paraiso-do-arraial-4.webp", "pousadas/chale-paraiso-do-arraial-5.webp"],
   },
   {
     id: "villa-do-cajueiro", categorias: ["cozinha"], nome: "Villa do Cajueiro", destino: "imbassai",
@@ -78,7 +93,7 @@ const POUSADAS = [
     destaques: ["Piscina", "Loft com cozinha", "Ar-condicionado"],
     comodidades: ["Wi-Fi", "Estacionamento", "Smart TV", "Roupa de cama e banho", "Cozinha compacta"],
     lazer: ["Praias", "Cachoeiras", "Gastronomia", "Rio", "Natureza"],
-    fotos: ["cajueiro-1.jpg", "cajueiro-2.jpg", "cajueiro-3.jpg"],
+    fotos: ["pousadas/villa-do-cajueiro-1.webp", "pousadas/villa-do-cajueiro-2.webp", "pousadas/villa-do-cajueiro-3.webp", "pousadas/villa-do-cajueiro-4.webp", "pousadas/villa-do-cajueiro-5.webp"],
   },
   {
     id: "pousada-mar-a-vista", categorias: ["cafe"], nome: "Pousada Mar à Vista", destino: "ilha-de-boipeba",
@@ -88,7 +103,7 @@ const POUSADAS = [
     destaques: ["Vista para o mar", "Café da manhã incluso", "Ótima localização"],
     comodidades: ["Wi-Fi grátis", "Suítes privativas", "Frigobar", "Ar-condicionado", "Smart TV", "Roupa de cama e banho"],
     lazer: ["Trilhas", "Praias", "Quadriciclo", "Passeio de barco", "Canoagem"],
-    fotos: ["marvista-1.jpg", "marvista-2.jpg", "marvista-3.jpg"],
+    fotos: ["pousadas/pousada-mar-a-vista-1.webp", "pousadas/pousada-mar-a-vista-2.webp", "pousadas/pousada-mar-a-vista-3.webp", "pousadas/pousada-mar-a-vista-4.webp", "pousadas/pousada-mar-a-vista-5.webp"],
   },
   {
     id: "casa-do-renato", quartos: [{ nome: "Casa inteira", capacidade: 4, detalhe: "1 suíte + 2 quartos, 2 banheiros, sala e cozinha" }], categorias: ["casas", "cozinha", "grupos"], nome: "Casa do Renato", destino: "chapada-diamantina",
@@ -98,7 +113,7 @@ const POUSADAS = [
     destaques: ["Casa inteira", "3 quartos", "Cozinha completa", "Perto do centro"],
     comodidades: ["Wi-Fi", "Cozinha completa", "Sala de estar", "1 suíte + 2 quartos", "2 banheiros sociais"],
     lazer: ["Cachoeiras", "Trilhas", "Centro histórico"],
-    fotos: ["renato-1.jpg", "renato-2.jpg", "renato-3.jpg"],
+    fotos: ["pousadas/casa-do-renato-1.webp", "pousadas/casa-do-renato-2.webp", "pousadas/casa-do-renato-3.webp", "pousadas/casa-do-renato-4.webp", "pousadas/casa-do-renato-5.webp"],
   },
   {
     id: "casa-rosado", categorias: ["pe-na-areia", "casas", "grupos"], nome: "Casa Rosado Guest House", destino: "guarajuba",
@@ -108,7 +123,7 @@ const POUSADAS = [
     destaques: ["Pé na areia", "Piscina", "Ideal para grupos"],
     comodidades: ["Wi-Fi", "Suítes privativas", "Jardim", "Área gourmet", "Cozinha equipada"],
     lazer: ["Praia", "Piscinas naturais"],
-    fotos: ["rosado-1.jpg", "rosado-2.jpg", "rosado-3.jpg"],
+    fotos: ["pousadas/casa-rosado-1.webp", "pousadas/casa-rosado-2.webp", "pousadas/casa-rosado-3.webp", "pousadas/casa-rosado-4.webp", "pousadas/casa-rosado-5.webp"],
   },
   {
     id: "pousada-praia-de-santo-antonio", categorias: ["pe-na-areia", "cozinha"], nome: "Pousada Praia de Santo Antônio", destino: "praia-de-santo-antonio",
@@ -118,7 +133,7 @@ const POUSADAS = [
     destaques: ["Frente para o mar", "Studio com cozinha", "Até 4 pessoas"],
     comodidades: ["Wi-Fi", "Ar-condicionado", "Estacionamento", "Cozinha privativa"],
     lazer: ["Praia", "Natureza"],
-    fotos: ["santoantonio-1.jpg", "santoantonio-2.jpg", "santoantonio-3.jpg"],
+    fotos: ["pousadas/pousada-praia-de-santo-antonio-1.webp", "pousadas/pousada-praia-de-santo-antonio-2.webp", "pousadas/pousada-praia-de-santo-antonio-3.webp", "pousadas/pousada-praia-de-santo-antonio-4.webp", "pousadas/pousada-praia-de-santo-antonio-5.webp"],
   },
   {
     id: "pousada-sky-dream", quartos: [{ nome: "Suíte com vista para a piscina", capacidade: 3, detalhe: "Varanda" }, { nome: "Suíte com vista para o mar", capacidade: 3, detalhe: "Vista para dunas, coqueiral e mar" }], categorias: ["pe-na-areia", "cafe", "pet"], nome: "Pousada Sky Dream", destino: "porto-seguro",
@@ -128,7 +143,7 @@ const POUSADAS = [
     destaques: ["Pé na areia", "Café da manhã incluso", "Piscina", "Pet friendly"],
     comodidades: ["Suítes com varanda", "Vista para o mar ou piscina", "Wi-Fi", "Ar-condicionado"],
     lazer: ["Praia do Mutá", "Dunas", "Coqueirais"],
-    fotos: ["skydream-1.jpg", "skydream-2.jpg", "skydream-3.jpg"],
+    fotos: ["pousadas/pousada-sky-dream-1.webp", "pousadas/pousada-sky-dream-2.webp", "pousadas/pousada-sky-dream-3.webp", "pousadas/pousada-sky-dream-4.webp", "pousadas/pousada-sky-dream-5.webp"],
   },
   {
     id: "mestre-lord", quartos: [{ nome: "Apartamento com cozinha", capacidade: 6, detalhe: "Cozinha privativa" }], categorias: ["cozinha", "pet", "grupos"], nome: "Mestre Lord Apart Hotel", destino: "porto-seguro",

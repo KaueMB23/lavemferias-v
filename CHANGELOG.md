@@ -4,6 +4,12 @@ Regra: **antes de cada atualização**, gravar a versão atual com `./salvar-ver
 (cria uma cópia em `versoes/vX.Y.Z/`), adicionar a linha em `versoes/index.html`,
 e só então fazer as mudanças. Depois, subir o número em `VERSAO` (`js/dados.js`) e anotar abaixo.
 
+## v0.4.0 (11/12/2026)
+- Fotos reais: 8 pousadas (5 a 6 fotos cada), 7 destinos e 8 fotos de capa, convertidas para WebP (foto grande para a galeria, pequena para os cartões).
+- Topo da página inicial vira um carrossel de capas, trocando a cada 6 segundos, com o nome do destino e link para ele.
+- Galeria da pousada: clicar em uma foto abre todas em tela cheia.
+- salvar-versao.sh não copia mais a pasta img/ (as versões antigas usam a img/ principal).
+
 ## v0.3.0 (10/12/2026)
 - Escopo representado no protótipo: página de cada destino (texto, quando ir, o que fazer, hospedagens), página "Seja parceiro", página "Sobre e contato".
 - Página da pousada ganha a seção "Acomodações" com os tipos de quarto (onde já temos os dados).
