@@ -6,6 +6,7 @@ e só então fazer as mudanças. Depois, subir o número em `VERSAO` (`js/dados.
 
 ## v0.11.3 (11/12/2026)
 - Destinos em ordem alfabética em todo o site: faixa "Para onde vamos?", seção "Escolha o destino ideal...", lista de destinos da busca e "outros destinos" na página de cada destino.
+- Filtros das hospedagens também em ordem alfabética ("Todas" continua primeiro).
 - Link "Destinos" do rodapé leva à seção de destinos da página inicial.
 
 ## v0.11.2 (11/12/2026)

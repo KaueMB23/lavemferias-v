@@ -132,6 +132,8 @@ const CATEGORIAS = [
   { id: "cozinha", nome: "Com cozinha" },
   { id: "grupos", nome: "Para família e grupos" },
 ];
+// Filtros também em ordem alfabética ("Todas" continua primeiro).
+CATEGORIAS.sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
 
 // Fotos de capa que passam no topo da página inicial (as fotos de capa enviadas em 10/12).
 // "destino" liga a foto ao destino (legenda + link). As 4 fotos do WhatsApp foram identificadas pelo pai em 11/12.
