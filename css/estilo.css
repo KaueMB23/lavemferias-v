@@ -661,3 +661,11 @@ body.topo-sobre-foto .topo .logo-img { border-radius: calc(14% + 36% * var(--p))
 .rodape-parceiro-card p { margin: 0 0 .9rem !important; color: #cfd7e3; font-size: .9rem; line-height: 1.45; }
 .btn-parceiro { display: inline-block; background: var(--sol); color: #1d1300 !important; font-weight: 700; text-decoration: none; padding: .65rem 1.2rem; border-radius: 999px; transition: transform .25s cubic-bezier(.34, 1.56, .64, 1), box-shadow .25s; }
 .btn-parceiro:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0, 0, 0, .3); color: #1d1300 !important; }
+
+/* v0.12.2: logo sobre a capa um pouco maior (computador 112 -> 140 px; celular 76 -> 88 px), centralizada */
+body.topo-sobre-foto { --grande: 140px; }
+body.topo-sobre-foto .hero { padding-top: 13.5rem; }
+@media (max-width: 860px) {
+  body.topo-sobre-foto { --grande: 88px; }
+  body.topo-sobre-foto .hero { padding-top: 10.5rem; }
+}
