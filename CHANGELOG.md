@@ -4,6 +4,10 @@ Regra: **antes de cada atualização**, gravar a versão atual com `./salvar-ver
 (cria uma cópia em `versoes/vX.Y.Z/`), adicionar a linha em `versoes/index.html`,
 e só então fazer as mudanças. Depois, subir o número em `VERSAO` (`js/dados.js`) e anotar abaixo.
 
+## v0.13.0 (11/12/2026)
+- Transição da logo do topo mais lenta e macia: precisa rolar quase o dobro (420 px no computador, 260 px no celular) e a logo acompanha a rolagem com um leve atraso.
+- Escolhida a animação "giro": a logo dá uma volta completa (360°) enquanto vira círculo. Dá para voltar para a versão sem giro trocando ANIMACAO_LOGO para "suave" em js/dados.js.
+
 ## v0.12.2 (11/12/2026)
 - Logo sobre a foto da capa um pouco maior e centralizada: de 112 para 140 px no computador e de 76 para 88 px no celular. Ao rolar ela continua encolhendo até a logo redonda.
 
