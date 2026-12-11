@@ -64,8 +64,9 @@
     <div class="rodape-colunas">
       <div class="rodape-marca">
         <a class="logo logo-rodape" href="index.html" aria-label="Lá Vem Férias, página inicial"><img src="${LOGO_REDONDA}" alt="Lá Vem Férias" onerror="this.onerror=null;this.src='img/logo-redonda.webp'"></a>
-        <p>Central de reservas &amp; gestão hoteleira</p>
-        <p><a href="sobre.html">Quem somos</a></p>
+        <p class="rodape-marca-titulo">Central de reservas &amp; gestão hoteleira</p>
+        <p>Pousadas, chalés e casas que a gente conhece de perto, na Bahia e em Santa Catarina. Você escolhe, a gente cuida da reserva.</p>
+        <a class="rodape-quem" href="sobre.html">Conheça a Lá Vem Férias →</a>
       </div>
       <nav class="rodape-lista" aria-label="Destinos">
         <h3>Destinos</h3>
@@ -74,7 +75,6 @@
       <nav class="rodape-lista" aria-label="Hospedagens">
         <h3>Hospedagens</h3>
         <ul>${[...POUSADAS].sort((x, y) => x.nome.localeCompare(y.nome, "pt-BR")).map((h) => `<li><a href="pousada.html?id=${h.id}">${h.nome}</a></li>`).join("")}</ul>
-        <a class="rodape-parceiro" href="parceiro.html">Seja nosso parceiro →</a>
       </nav>
       <div class="rodape-lista">
         <h3>Atendimento</h3>
@@ -82,6 +82,11 @@
           <li><a id="zapRodape" target="_blank" rel="noopener" href="${zap}"><svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.2c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.7 12.7-12.7S23 3 16 3zm0 23.2c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.3 1.3-4-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.7C5.4 9.8 10.2 5 16 5s10.6 4.8 10.6 10.6S21.8 26.2 16 26.2zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.5-1.8-1.7-2.1s0-.5.1-.6l.5-.6c.2-.2.2-.4.3-.6s0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.8 1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg>WhatsApp (73) 99922-2098</a></li>
           <li><a target="_blank" rel="noopener" href="${INSTAGRAM}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>@lavemferias</a></li>
         </ul>
+        <div class="rodape-parceiro-card">
+          <strong>Tem uma pousada?</strong>
+          <p>Conheça nossa gestão comercial e leve mais hóspedes para a sua hospedagem.</p>
+          <a class="btn-parceiro" href="parceiro.html">Seja nosso parceiro</a>
+        </div>
       </div>
     </div>
     <div class="rodape-final">
