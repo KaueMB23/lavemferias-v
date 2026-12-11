@@ -6,41 +6,18 @@
   <title>Hospedagem · Lá Vem Férias</title>
   <link rel="stylesheet" href="css/estilo.css">
 </head>
-<body>
-  <div class="aviso-prototipo">Protótipo: preços, avaliações e fotos são exemplos provisórios.</div>
-
-  <header class="topo">
-    <a class="logo" href="index.html">Lá Vem <span>Férias</span></a>
-    <nav>
-      <a href="index.html#destinos">Destinos</a>
-      <a href="index.html#pousadas">Hospedagens</a>
-      <a href="index.html#parceiro">Seja parceiro</a>
-    </nav>
-  </header>
+<body data-pagina="hospedagens">
 
   <main id="pagina" class="pagina-pousada"></main>
 
-  <footer class="rodape">
-    <div>
-      <a class="logo" href="index.html">Lá Vem <span>Férias</span></a>
-      <p>Central de reservas de pousadas.</p>
-    </div>
-    <div>
-      <p><a id="zapRodape" target="_blank" rel="noopener" href="#">WhatsApp (73) 99922-2098</a></p>
-      <p><a id="instaRodape" target="_blank" rel="noopener" href="#">Instagram @lavemferias</a></p>
-    </div>
-    <p class="copy">© <span id="ano"></span> Lá Vem Férias · <span id="versao"></span> · <a href="versoes/">versões anteriores</a></p>
-  </footer>
-
   <script src="js/dados.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/layout.js"></script>
   <script>
     const q = new URLSearchParams(location.search);
     const p = pousadaPorId(q.get("id"));
     const pagina = $("#pagina");
-    $("#zapRodape").href = linkWhatsApp({ pousada: p });
-    $("#instaRodape").href = INSTAGRAM;
-    rodapeAno();
+    if (p) $("#zapRodape").href = linkWhatsApp({ pousada: p });
 
     if (!p) {
       pagina.innerHTML = `<section class="secao vazio"><h1>Hospedagem não encontrada</h1>
@@ -53,11 +30,16 @@
       const mapa = `https://maps.google.com/maps?q=${encodeURIComponent(`${d.nome}, ${d.uf}, Brasil`)}&z=13&output=embed`;
 
       pagina.innerHTML = `
-      <nav class="migalha"><a href="index.html">Início</a> › <a href="index.html?destino=${d.id}#pousadas">${esc(d.nome)}</a> › ${esc(p.nome)}</nav>
+      <nav class="migalha"><a href="index.html">Início</a> › <a href="destino.html?id=${d.id}">${esc(d.nome)}</a> › ${esc(p.nome)}</nav>
 
       <div class="galeria">
-        ${p.fotos.map((f, i) => `<div class="foto g${i}" style="${fundoFoto(f, d)}" role="img" aria-label="Foto ${i + 1} da ${esc(p.nome)}"></div>`).join("")}
+        ${p.fotos.slice(0, 3).map((f, i) => `<button type="button" class="foto g${i}" data-foto="${i}" style="${fundoFoto(f, d)}" aria-label="Ampliar foto ${i + 1} da ${esc(p.nome)}"></button>`).join("")}
+        ${p.fotos.length > 3 ? `<button type="button" class="btn-galeria" data-foto="0">Ver as ${p.fotos.length} fotos</button>` : ""}
       </div>
+      <dialog class="lightbox" id="lightbox" aria-label="Fotos da ${esc(p.nome)}">
+        <button type="button" class="lightbox-fechar" id="fecharLightbox" aria-label="Fechar">×</button>
+        <div class="lightbox-fotos">${p.fotos.map((f, i) => `<img loading="lazy" src="img/${f}" alt="Foto ${i + 1} da ${esc(p.nome)}" id="lf${i}" onerror="this.remove()">`).join("")}</div>
+      </dialog>
 
       <div class="pousada-layout">
         <article>
@@ -66,6 +48,9 @@
           <p class="nota-linha"><span class="selo-nota">★ ${p.nota.toFixed(1)}</span> <span class="etiqueta-exemplo">nota de exemplo</span></p>
           <ul class="tags tags-grandes">${p.destaques.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
           <p class="descricao">${esc(p.descricao)}</p>
+
+          ${p.quartos ? `<h2>Acomodações</h2>
+          <div class="quartos">${p.quartos.map((q) => `<div class="quarto"><strong>${esc(q.nome)}</strong><span>${esc(q.detalhe)}</span><span>Até ${q.capacidade} hóspedes</span></div>`).join("")}</div>` : ""}
 
           <h2>Comodidades</h2>
           <ul class="lista-check">${p.comodidades.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>
@@ -110,6 +95,16 @@
         <p class="preco">a partir de <strong>${reais(p.precoDesde)}</strong><span>/noite</span></p>
         <a class="btn btn-zap" href="#reserva">Reservar</a>
       </div>`;
+
+      // Galeria: clicar em uma foto abre todas em tela cheia
+      const lb = $("#lightbox");
+      document.querySelectorAll("[data-foto]").forEach((b) => b.addEventListener("click", () => {
+        lb.showModal();
+        const alvo = $("#lf" + b.dataset.foto);
+        if (alvo) alvo.scrollIntoView({ block: "start" });
+      }));
+      $("#fecharLightbox").addEventListener("click", () => lb.close());
+      lb.addEventListener("click", (e) => { if (e.target === lb) lb.close(); });
 
       const rE = $("#rEntrada"), rS = $("#rSaida"), rH = $("#rHospedes");
       ligarDatas(rE, rS);

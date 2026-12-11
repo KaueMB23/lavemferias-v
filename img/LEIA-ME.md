@@ -1,9 +1,11 @@
 # Fotos
 
-Coloque aqui as fotos reais (JPG). O site usa estes nomes:
+Todas em WebP (mais leve que JPG com a mesma qualidade).
 
-- `hero.jpg`: foto grande do topo da página inicial (de preferência paisagem, 1920px de largura)
-- `destino-<id>.jpg`: uma por destino, por exemplo `destino-porto-seguro.jpg`, `destino-praia-do-rosa.jpg`
-- `<pousada>-1.jpg`, `-2.jpg`, `-3.jpg`: as fotos de cada hospedagem, com os nomes listados em `js/dados.js` (campo `fotos`)
+- `capa/capa-N.webp`: fotos que passam no topo da página inicial (lista em `CAPAS`, no `js/dados.js`).
+- `destino-<id>.webp`: uma por destino, por exemplo `destino-porto-seguro.webp`.
+- `pousadas/<id>-N.webp`: galeria de cada pousada (até 1280 px de largura).
+- `pousadas/<id>-N-p.webp`: a mesma foto pequena (600 px), usada nos cartões.
 
+A ordem das fotos de cada pousada está no campo `fotos` em `js/dados.js`; a primeira é a capa.
 Enquanto uma foto não existir, o site mostra um fundo colorido no lugar.

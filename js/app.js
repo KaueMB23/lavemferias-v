@@ -38,11 +38,15 @@ function linkWhatsApp({ pousada, entrada, saida, hospedes } = {}) {
   return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
 }
 
+// Versão pequena da foto (para cartões): nome.webp -> nome-p.webp
+const fotoPequena = (f) => f.replace(/\.webp$/, "-p.webp");
+const fotoDestino = (d) => d.foto || `destino-${d.id}.webp`;
+
 function cartaoPousada(p, params = "") {
   const d = destinoPorId(p.destino);
   return `
   <a class="card" href="pousada.html?id=${p.id}${params}">
-    <div class="card-foto foto" style="${fundoFoto(p.fotos[0], d)}" role="img" aria-label="Foto da ${esc(p.nome)}">
+    <div class="card-foto foto" style="${fundoFoto(fotoPequena(p.fotos[0]), d)}" role="img" aria-label="Foto da ${esc(p.nome)}">
       <span class="selo-nota">★ ${p.nota.toFixed(1)}</span>
     </div>
     <div class="card-corpo">
@@ -76,4 +80,15 @@ function rodapeAno() {
   if (el) el.textContent = new Date().getFullYear();
   const v = $("#versao");
   if (v) v.textContent = VERSAO;
+}
+
+function cartaoDestino(d) {
+  const lista = POUSADAS.filter((p) => p.destino === d.id);
+  const n = lista.length;
+  const menor = Math.min(...lista.map((p) => p.precoDesde));
+  return `<a class="destino foto" href="destino.html?id=${d.id}" style="${fundoFoto(fotoDestino(d), d)}">
+    <div><h3>${esc(d.nome)} <small>${d.uf}</small></h3>
+    <p>${esc(d.resumo)}</p>
+    <span>${n} ${n === 1 ? "hospedagem" : "hospedagens"} · a partir de ${reais(menor)}</span></div>
+  </a>`;
 }
