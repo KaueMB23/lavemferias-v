@@ -4,6 +4,11 @@ Regra: **antes de cada atualização**, gravar a versão atual com `./salvar-ver
 (cria uma cópia em `versoes/vX.Y.Z/`), adicionar a linha em `versoes/index.html`,
 e só então fazer as mudanças. Depois, subir o número em `VERSAO` (`js/dados.js`) e anotar abaixo.
 
+## v0.11.0 (11/12/2026)
+- Faixa de números (9 hospedagens / 8 destinos / 2 estados) trocada por "Para onde vamos?": bolinhas com a foto dos 8 destinos, que levam à página de cada um. Ao passar o mouse, a bolinha cresce com um leve "pulo" e a foto dá zoom. No celular dá para arrastar para o lado.
+- Logo oficial (quadrado azul-marinho) agora aparece recortada em círculo, sobre a foto e no topo branco. Se ela não carregar, entra a cópia provisória do WhatsApp.
+- Celular: ☰ à esquerda, logo no meio e "Conheça nossa gestão" (sem a seta) à direita. O menu ☰ ficou só com Destinos 🏝️, Hospedagens 🏡 e Quem somos 👋 (emoji antes da palavra), sem WhatsApp e gestão, que já estão no botão flutuante e no topo.
+
 ## v0.10.1 (11/12/2026)
 - Celular: a legenda do destino e os pontinhos do carrossel da capa ficaram centralizados (antes os pontinhos iam para a direita).
 

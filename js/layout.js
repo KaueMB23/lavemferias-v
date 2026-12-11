@@ -2,9 +2,9 @@
 (function () {
   const pagina = document.body.dataset.pagina || "";
   const menu = [
-    ["destinos", "index.html#destinos", "Destinos"],
-    ["hospedagens", "index.html#pousadas", "Hospedagens"],
-    ["sobre", "sobre.html", "Quem somos"],
+    ["destinos", "index.html#destinos", "Destinos", "🏝️"],
+    ["hospedagens", "index.html#pousadas", "Hospedagens", "🏡"],
+    ["sobre", "sobre.html", "Quem somos", "👋"],
   ];
   const zap = linkWhatsApp();
 
@@ -13,14 +13,14 @@
   <header class="topo">
     <div class="menu" id="menuTopo">
       <nav class="menu-esq" aria-label="Menu principal">
-        ${menu.map(([id, href, nome]) => `<a href="${href}"${id === pagina ? ' aria-current="page"' : ""}>${nome}</a>`).join("")}
+        ${menu.map(([id, href, nome, emoji]) => `<a href="${href}"${id === pagina ? ' aria-current="page"' : ""}><span class="menu-emoji" aria-hidden="true">${emoji}</span>${nome}</a>`).join("")}
       </nav>
       <nav class="menu-dir" aria-label="Contato">
         <a class="btn-zap-mini" href="${zap}" target="_blank" rel="noopener">WhatsApp</a>
-        <a class="btn-gestao${pagina === "parceiro" ? " ativo" : ""}" href="parceiro.html">Conheça nossa gestão ↗</a>
+        <a class="btn-gestao${pagina === "parceiro" ? " ativo" : ""}" href="parceiro.html">Conheça nossa gestão<span class="seta" aria-hidden="true"> ↗</span></a>
       </nav>
     </div>
-    <a class="logo" href="index.html" aria-label="Lá Vem Férias, página inicial"><img class="logo-redonda" src="${LOGO_REDONDA}" alt=""><img class="logo-img" src="${LOGO}" alt="Lá Vem Férias" onerror="this.remove()"><span class="logo-texto">Lá Vem <span>Férias</span></span></a>
+    <a class="logo" href="index.html" aria-label="Lá Vem Férias, página inicial"><img class="logo-redonda" src="${LOGO_REDONDA}" alt="" onerror="this.onerror=null;this.src='img/logo-redonda.webp'"><img class="logo-img" src="${LOGO}" alt="Lá Vem Férias" onerror="this.remove()"><span class="logo-texto">Lá Vem <span>Férias</span></span></a>
     <button type="button" class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="menuTopo">☰</button>
   </header>`);
 
