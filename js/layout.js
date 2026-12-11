@@ -11,14 +11,33 @@
   document.body.insertAdjacentHTML("afterbegin", `
   <div class="aviso-prototipo">Protótipo: preços, avaliações e fotos são exemplos provisórios.</div>
   <header class="topo">
+    <div class="menu" id="menuTopo">
+      <nav class="menu-esq" aria-label="Menu principal">
+        ${menu.map(([id, href, nome]) => `<a href="${href}"${id === pagina ? ' aria-current="page"' : ""}>${nome}</a>`).join("")}
+      </nav>
+      <nav class="menu-dir" aria-label="Contato">
+        <a class="btn-zap-mini" href="${zap}" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn-gestao${pagina === "parceiro" ? " ativo" : ""}" href="parceiro.html">Conheça nossa gestão ↗</a>
+      </nav>
+    </div>
     <a class="logo" href="index.html" aria-label="Lá Vem Férias, página inicial"><img class="logo-img" src="${LOGO}" alt="Lá Vem Férias" onerror="this.remove()"><span class="logo-texto">Lá Vem <span>Férias</span></span></a>
     <button type="button" class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="menuTopo">☰</button>
-    <nav id="menuTopo">
-      ${menu.map(([id, href, nome]) => `<a href="${href}"${id === pagina ? ' aria-current="page"' : ""}>${nome}</a>`).join("")}
-      <a class="btn-zap-mini" href="${zap}" target="_blank" rel="noopener">WhatsApp</a>
-      <a class="btn-gestao${pagina === "parceiro" ? " ativo" : ""}" href="parceiro.html">Conheça nossa gestão ↗</a>
-    </nav>
   </header>`);
+
+  // v0.8.0: nas páginas com foto grande no topo (início e destinos), o topo fica
+  // transparente com a logo grande sobre a foto, e vira uma faixa branca ao rolar.
+  if (pagina === "inicio" || pagina === "destinos") {
+    document.body.classList.add("topo-sobre-foto");
+    const aviso = document.querySelector(".aviso-prototipo");
+    const atualizar = () => {
+      const alturaAviso = aviso ? aviso.offsetHeight : 0;
+      document.body.style.setProperty("--altura-aviso", alturaAviso + "px");
+      document.body.classList.toggle("rolou", window.scrollY > alturaAviso + 10);
+    };
+    atualizar();
+    window.addEventListener("scroll", atualizar, { passive: true });
+    window.addEventListener("resize", atualizar);
+  }
 
   const menuBtn = document.getElementById("menuBtn");
   menuBtn.addEventListener("click", () => {
