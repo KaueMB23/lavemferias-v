@@ -17,7 +17,7 @@
  */
 
 // Versão atual do site (mostrada no rodapé). Veja CHANGELOG.md.
-const VERSAO = "v0.7.0";
+const VERSAO = "v0.8.0";
 
 // Logo oficial (servida pelo site atual). Se não carregar, o topo mostra o nome em texto.
 const LOGO = "https://lavemferias.com.br/wp-content/uploads/2026/04/logonova.png";
@@ -95,7 +95,7 @@ const DESTINOS = [
     convite: "Guarajuba é um convite para desacelerar, contemplar o mar e viver experiências especiais em um dos destinos mais charmosos e paradisíacos da Bahia.",
     quandoIr: "Setembro a março.",
     passeios: ["Piscinas naturais", "Caminhada pela orla", "Esportes aquáticos", "Itacimirim", "Praia do Forte"] },
-  { id: "praia-de-santo-antonio", foto: "pousadas/pousada-praia-de-santo-antonio-1.webp", nome: "Praia de Santo Antônio", uf: "BA", cor: ["#22808d", "#efc88b"],
+  { id: "praia-de-santo-antonio", nome: "Praia de Santo Antônio", uf: "BA", cor: ["#22808d", "#efc88b"],
     resumo: "Praia tranquila do litoral norte, longe da agitação.",
     paragrafos: [
       "Um verdadeiro refúgio de tranquilidade no litoral norte da Bahia, a Praia de Santo Antônio encanta com suas extensas faixas de areia clara, dunas, coqueiros e paisagens naturais preservadas. Localizada no município de Mata de São João, na charmosa Costa dos Coqueiros, é um destino perfeito para quem deseja fugir da agitação e descobrir um dos cenários mais autênticos do litoral baiano.",
@@ -128,17 +128,17 @@ const CATEGORIAS = [
 ];
 
 // Fotos de capa que passam no topo da página inicial (as fotos de capa enviadas em 10/12).
-// "destino" liga a foto ao destino; sem destino, a foto aparece sem legenda.
+// "destino" liga a foto ao destino (legenda + link). As 4 fotos do WhatsApp foram identificadas pelo pai em 11/12.
 const CAPAS = [
   { foto: "capa/capa-3.webp", destino: "imbassai" },
   { foto: "capa/capa-2.webp", destino: "porto-seguro" },
   { foto: "capa/capa-8.webp", destino: "praia-do-rosa" },
   { foto: "capa/capa-4.webp", destino: "chapada-diamantina" },
   { foto: "destino-ilha-de-boipeba.webp", destino: "ilha-de-boipeba" },
-  { foto: "capa/capa-6.webp", destino: null },
-  { foto: "capa/capa-5.webp", destino: null },
-  { foto: "capa/capa-7.webp", destino: null },
-  { foto: "capa/capa-1.webp", destino: null },
+  { foto: "capa/capa-6.webp", destino: "guarajuba" },
+  { foto: "capa/capa-5.webp", destino: "porto-seguro" },
+  { foto: "capa/capa-7.webp", destino: "praia-de-santo-antonio" },
+  { foto: "capa/capa-1.webp", destino: "ilha-de-boipeba" },
 ];
 
 // POUSADAS: "sobre", "convite", "acomodacao", "destaques" e as listas de "comodidades"

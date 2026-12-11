@@ -50,9 +50,6 @@ img { max-width: 100%; }
 .topo nav { display: flex; align-items: center; gap: 1.2rem; }
 .topo nav a { text-decoration: none; color: var(--texto); font-weight: 500; }
 .btn-zap-mini { background: var(--zap); color: #fff !important; padding: .4rem .9rem; border-radius: 999px; }
-@media (max-width: 720px) {
-  .topo nav a:not(.btn-zap-mini) { display: none; }
-}
 
 /* Botões */
 .btn {
@@ -298,7 +295,6 @@ img { max-width: 100%; }
 .sobretitulo.dourado { color: var(--dourado-claro); }
 .btn-gestao { background: var(--mar-escuro); color: #fff !important; padding: .45rem 1rem; border-radius: 10px; font-weight: 700; white-space: nowrap; }
 .btn-gestao:hover, .btn-gestao.ativo { background: var(--sol); color: #1d1300 !important; }
-@media (max-width: 720px) { .topo nav a.btn-gestao { display: inline-block; font-size: .8rem; padding: .35rem .6rem; } }
 .hero-parceiro-link { font-size: .95rem !important; margin-top: 1rem; }
 .hero-parceiro-link a { color: #fff; font-weight: 700; }
 
@@ -422,7 +418,6 @@ img { max-width: 100%; }
 .b2b-form input, .b2b-form select { font: inherit; padding: .7rem .8rem; border: 1px solid var(--borda); background: #f8f8f6; border-radius: 4px; }
 @media (max-width: 560px) { .b2b-form .duas, .b2b-numeros, .b2b-tec-grade { grid-template-columns: 1fr; } }
 @media (max-width: 480px) {
-  .topo nav a.btn-zap-mini { display: none; } /* no celular o WhatsApp fica no botão flutuante */
   .logo { font-size: 1.15rem; }
 }
 .pousada-layout > * { min-width: 0; } .caixa-reserva input, .caixa-reserva select { min-width: 0; width: 100%; }
@@ -445,21 +440,58 @@ img { max-width: 100%; }
 input, select, textarea { max-width: 100%; }
 @media (max-width: 860px) { .busca { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 
-/* menu ☰ no celular */
+/* o botão do WhatsApp sobe para não cobrir a barra de reserva */
+@media (max-width: 900px) { body[data-pagina="hospedagens"] .zap-flutuante { bottom: 5.4rem; } }
+
+/* ===== v0.8.0: logo maior, centralizada, sobre a foto da capa ===== */
+.topo { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem; padding-top: .6rem; padding-bottom: .6rem; transition: background .3s, box-shadow .3s, padding .3s; }
+.topo .menu { display: contents; }
+.topo .menu-esq { grid-column: 1; grid-row: 1; justify-self: start; }
+.topo .logo { grid-column: 2; grid-row: 1; justify-self: center; }
+.topo .menu-dir { grid-column: 3; grid-row: 1; justify-self: end; }
+.topo nav { gap: 1.4rem; }
+.topo nav a { white-space: nowrap; }
+.logo-img { height: 60px; transition: height .3s; }
+
+/* sobre a foto: topo transparente e logo grande num selo branco */
+body.topo-sobre-foto .topo { position: fixed; left: 0; right: 0; top: var(--altura-aviso, 0); background: transparent; backdrop-filter: none; border-bottom-color: transparent; padding-top: 1.1rem; padding-bottom: 1.1rem; }
+body.topo-sobre-foto .topo .logo { background: rgba(255, 255, 255, .92); border-radius: 18px; padding: .45rem .9rem; box-shadow: 0 6px 24px rgba(0, 0, 0, .18); transition: all .3s; }
+body.topo-sobre-foto .topo .logo-img { height: 92px; }
+body.topo-sobre-foto .topo .menu-esq a { color: #fff; text-shadow: 0 1px 8px rgba(0, 0, 0, .55); }
+body.topo-sobre-foto .topo .menu-esq a[aria-current="page"] { color: #fff; }
+body.topo-sobre-foto .topo .menu-btn { color: #fff; border-color: rgba(255, 255, 255, .7); background: rgba(0, 0, 0, .15); }
+body.topo-sobre-foto .hero { padding-top: 11rem; }
+/* ao rolar: faixa branca com a logo menor */
+body.topo-sobre-foto.rolou .topo { top: 0; background: rgba(255, 255, 255, .97); box-shadow: 0 2px 14px rgba(0, 0, 0, .08); padding-top: .45rem; padding-bottom: .45rem; }
+body.topo-sobre-foto.rolou .topo .logo { background: none; box-shadow: none; padding: 0; }
+body.topo-sobre-foto.rolou .topo .logo-img { height: 52px; }
+body.topo-sobre-foto.rolou .topo .menu-esq a { color: var(--texto); text-shadow: none; }
+body.topo-sobre-foto.rolou .topo .menu-esq a[aria-current="page"] { color: var(--mar); }
+body.topo-sobre-foto.rolou .topo .menu-btn, body.topo-sobre-foto.menu-aberto .topo .menu-btn { color: var(--texto); border-color: var(--borda); background: #fff; }
+
+@media (max-width: 1000px) {
+  .topo nav { gap: .9rem; font-size: .92rem; }
+  .btn-gestao { padding: .4rem .7rem; }
+}
+
+/* celular: logo no meio e menu ☰ à direita */
 .menu-btn { display: none; background: none; border: 1px solid var(--borda); border-radius: 10px; font-size: 1.4rem; line-height: 1; width: 44px; height: 44px; cursor: pointer; color: var(--texto); }
-@media (max-width: 720px) {
-  .menu-btn { display: block; }
-  .topo nav { display: none; }
-  body.menu-aberto .topo nav {
-    display: flex; flex-direction: column; align-items: stretch; gap: 0;
+@media (max-width: 860px) {
+  .topo { grid-template-columns: 44px 1fr 44px; }
+  .menu-btn { display: block; grid-column: 3; grid-row: 1; }
+  .topo .menu { display: none; }
+  body.menu-aberto .topo .menu {
+    display: flex; flex-direction: column; gap: 0;
     position: absolute; top: 100%; left: 0; right: 0; background: #fff;
     border-bottom: 1px solid var(--borda); box-shadow: var(--sombra); padding: .5rem 1rem 1rem;
   }
-  body.menu-aberto .topo nav a { display: block !important; padding: .8rem .2rem; border-bottom: 1px solid var(--borda); font-size: 1.05rem; }
-  body.menu-aberto .topo nav a.btn-zap-mini, body.menu-aberto .topo nav a.btn-gestao { text-align: center; border-radius: 10px; margin-top: .6rem; border: 0; }
-  .topo { position: sticky; }
-  .logo-img { height: 36px; }
+  body.menu-aberto .topo nav { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+  body.menu-aberto .topo nav a { display: block; padding: .8rem .2rem; border-bottom: 1px solid var(--borda); font-size: 1.05rem; color: var(--texto) !important; text-shadow: none !important; }
+  body.menu-aberto .topo nav a.btn-zap-mini, body.menu-aberto .topo nav a.btn-gestao { text-align: center; border-radius: 10px; margin-top: .6rem; border: 0; color: #fff !important; }
+  .logo-img { height: 46px; }
+  body.topo-sobre-foto .topo .logo-img { height: 62px; }
+  body.topo-sobre-foto .topo .logo { padding: .35rem .7rem; border-radius: 14px; }
+  body.topo-sobre-foto.rolou .topo .logo-img { height: 42px; }
+  body.topo-sobre-foto .hero { padding-top: 9rem; }
+  body.topo-sobre-foto.menu-aberto .topo { background: #fff; }
 }
-
-/* o botão do WhatsApp sobe para não cobrir a barra de reserva */
-@media (max-width: 900px) { body[data-pagina="hospedagens"] .zap-flutuante { bottom: 5.4rem; } }

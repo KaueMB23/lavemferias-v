@@ -4,6 +4,12 @@ Regra: **antes de cada atualização**, gravar a versão atual com `./salvar-ver
 (cria uma cópia em `versoes/vX.Y.Z/`), adicionar a linha em `versoes/index.html`,
 e só então fazer as mudanças. Depois, subir o número em `VERSAO` (`js/dados.js`) e anotar abaixo.
 
+## v0.8.0 (11/12/2026)
+- Logo maior e centralizada no topo, com o menu dividido dos dois lados (Destinos, Hospedagens e Quem somos à esquerda; WhatsApp e gestão à direita).
+- Na página inicial e nas páginas de destino, o topo fica transparente sobre a foto, com a logo grande (92 px) num selo branco. Ao rolar a página, vira uma faixa branca com a logo em 52 px. Nas outras páginas a logo tem 60 px. No celular: 62 px sobre a foto, 46 px nas outras páginas e 42 px ao rolar, com o menu ☰ à direita.
+- Carrossel da capa: as 4 fotos sem legenda agora mostram o destino, como o pai indicou: recife com barcos = Guarajuba, casas coloridas = Porto Seguro, pôr do sol no rio = Ilha de Boipeba, coqueiros com a lagoa = Praia de Santo Antônio.
+- Praia de Santo Antônio ganhou foto própria de destino (a dos coqueiros com a lagoa), no lugar da foto da pousada.
+
 ## v0.7.0 (11/12/2026)
 Pontos fortes do site atual trazidos para o protótipo:
 - Botão "Reservar agora" abre o motor de reservas que o site atual já usa: HSystem para Chalés Paraíso do Arraial, Villa do Cajueiro, Mar à Vista, Sky Dream, Mestre Lord e Pousada Praia de Santo Antônio; Omnibees para a Pousada Gauleses. Casa do Renato e Casa Rosado continuam pelo WhatsApp. Nas pousadas com motor, o WhatsApp fica como "Tirar dúvidas".
