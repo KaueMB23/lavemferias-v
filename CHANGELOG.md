@@ -4,6 +4,18 @@ Regra: **antes de cada atualização**, gravar a versão atual com `./salvar-ver
 (cria uma cópia em `versoes/vX.Y.Z/`), adicionar a linha em `versoes/index.html`,
 e só então fazer as mudanças. Depois, subir o número em `VERSAO` (`js/dados.js`) e anotar abaixo.
 
+## v0.5.0 (11/12/2026)
+Ajustes pedidos pelo pai no PDF "Ajustes Site La Vem Ferias" (out/2026):
+- Textos "Conheça ..." reais dos 8 destinos. A página do destino não fala das hospedagens no texto e não tem quadro de destaques.
+- Página do destino lista cada hospedagem com foto, acomodação, itens, "Reservar agora" (leva à página da pousada) e o texto "Sobre a propriedade" ao lado.
+- Página da pousada: texto "Sobre a propriedade" real e "Comodidades e estrutura" em 3 colunas (principais, quarto, lazer e arredores) com as listas do pai.
+- Capacidades e etiquetas corrigidas (Casa do Renato até 6, Gauleses suítes de 2 a 5, Mar à Vista e Villa do Cajueiro até 3, Chalés 30 m²). Nomes: "Chalés Paraíso do Arraial", "Casa do Renato Lençóis".
+- Os 4 apartamentos que apareciam soltos em Porto Seguro saem da lista: agora são as acomodações do Mestre Lord Apart Hotel (fotos do Mestre Lord ainda não chegaram).
+- Menu: "Quem somos" e botão "Conheça nossa gestão". Rodapé: "Seja um parceiro". Página inicial: link "Seja nosso parceiro" abaixo da busca, frase nova nos destinos e bloco B2B "Sua hospedagem tem potencial para ir mais longe".
+- Página "Seja nosso parceiro" refeita no modelo da prévia (gestão comercial hoteleira, 9 seções), com fotos reais das pousadas e formulário que manda a mensagem pronta pelo WhatsApp.
+- Cores da logo: azul-marinho e dourado.
+- Pendências com o pai: motor de reservas (o botão continua no WhatsApp), lista de comodidades da Gauleses x Pousada Praia de Santo Antônio, capacidade de cada apartamento do Mestre Lord.
+
 ## v0.4.0 (11/12/2026)
 - Fotos reais: 8 pousadas (5 a 6 fotos cada), 7 destinos e 8 fotos de capa, convertidas para WebP (foto grande para a galeria, pequena para os cartões).
 - Topo da página inicial vira um carrossel de capas, trocando a cada 6 segundos, com o nome do destino e link para ele.
