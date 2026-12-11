@@ -641,3 +641,23 @@ body.topo-sobre-foto .topo .logo-img { border-radius: calc(14% + 36% * var(--p))
   .rodape-marca { grid-column: 1 / -1; align-items: center; text-align: center; }
   .rodape-lista:last-child { grid-column: 1 / -1; }
 }
+
+/* ===== v0.12.1 ===== */
+/* bolinhas dos destinos um pouco menores no computador (antes até 210 px, agora até 170 px) e título um pouco maior */
+@media (min-width: 721px) {
+  .bolinha-foto { width: clamp(96px, 8.5vw, 170px); height: clamp(96px, 8.5vw, 170px); }
+  .faixa-destinos .sobretitulo { font-size: 1rem; letter-spacing: .16em; }
+}
+.faixa-destinos .sobretitulo { font-size: .88rem; }
+/* rodapé: coluna da marca mais forte e bloco de parceiro em destaque */
+.logo-rodape img { width: 128px; height: 128px; }
+.rodape-marca { gap: .5rem; }
+.rodape-marca-titulo { color: var(--sol) !important; font-weight: 700; font-size: .95rem !important; letter-spacing: .02em; }
+.rodape-marca p { max-width: 30ch; line-height: 1.5; }
+.rodape-quem { color: #fff; font-weight: 600; text-decoration: none; border-bottom: 1px solid rgba(220, 169, 78, .6); padding-bottom: 2px; margin-top: .2rem; }
+.rodape-quem:hover { color: var(--sol); }
+.rodape-parceiro-card { margin-top: 1.4rem; padding: 1.1rem 1.1rem 1.2rem; border: 1px solid rgba(220, 169, 78, .45); border-radius: 14px; background: rgba(255, 255, 255, .04); }
+.rodape-parceiro-card strong { display: block; color: #fff; font-size: 1.05rem; margin-bottom: .3rem; }
+.rodape-parceiro-card p { margin: 0 0 .9rem !important; color: #cfd7e3; font-size: .9rem; line-height: 1.45; }
+.btn-parceiro { display: inline-block; background: var(--sol); color: #1d1300 !important; font-weight: 700; text-decoration: none; padding: .65rem 1.2rem; border-radius: 999px; transition: transform .25s cubic-bezier(.34, 1.56, .64, 1), box-shadow .25s; }
+.btn-parceiro:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0, 0, 0, .3); color: #1d1300 !important; }
