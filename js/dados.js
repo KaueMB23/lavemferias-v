@@ -17,7 +17,7 @@
  */
 
 // Versão atual do site (mostrada no rodapé). Veja CHANGELOG.md.
-const VERSAO = "v0.11.3";
+const VERSAO = "v0.11.4";
 
 // Logo oficial (servida pelo site atual). Se não carregar, o topo mostra o nome em texto.
 const LOGO = "https://lavemferias.com.br/wp-content/uploads/2026/04/logonova.png";

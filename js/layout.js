@@ -63,7 +63,7 @@
   document.body.insertAdjacentHTML("beforeend", `
   <footer class="rodape">
     <div>
-      <a class="logo" href="index.html">Lá Vem <span>Férias</span></a>
+      <a class="logo logo-rodape" href="index.html" aria-label="Lá Vem Férias, página inicial"><img src="${LOGO_REDONDA}" alt="Lá Vem Férias" onerror="this.onerror=null;this.src='img/logo-redonda.webp'"></a>
       <p>Central de reservas de pousadas.</p>
     </div>
     <div>
