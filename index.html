@@ -71,6 +71,14 @@
     </div>
   </section>
 
+  <section class="secao" id="ofertas">
+    <div class="secao-titulo">
+      <h2>Ofertas Lá Vem Férias</h2>
+      <p>Destinos incríveis com condições especiais.</p>
+    </div>
+    <div class="grade" id="listaOfertas"></div>
+  </section>
+
   <section class="secao fundo-claro" id="destinos">
     <div class="secao-titulo">
       <h2>Escolha o destino ideal para sua próxima viagem</h2>
@@ -152,6 +160,21 @@
       mostrar(0);
       iniciar();
     })();
+
+    // Ofertas (copiadas do site atual)
+    $("#listaOfertas").innerHTML = OFERTAS.map((o) => {
+      const p = pousadaPorId(o.pousada), d = destinoPorId(p.destino);
+      const zap = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Olá, Lá Vem Férias! Quero aproveitar a oferta "${o.texto}" da ${p.nome} (${d.nome} - ${d.uf}).`)}`;
+      return `<div class="card oferta">
+        <a class="card-foto foto" href="pousada.html?id=${p.id}" style="${fundoFoto(fotoPequena(p.fotos[0]), d)}" aria-label="Ver a ${esc(p.nome)}"><span class="selo-oferta">${esc(o.selo)}</span></a>
+        <div class="card-corpo">
+          <p class="card-local">${esc(d.nome)} · ${d.uf}</p>
+          <h3>${esc(p.nome)}</h3>
+          <p class="oferta-texto">${esc(o.texto)}</p>
+          <a class="btn" target="_blank" rel="noopener" href="${zap}">Aproveitar oferta</a>
+        </div>
+      </div>`;
+    }).join("");
 
     // Opções de destino na busca
     const bDestino = $("#bDestino");

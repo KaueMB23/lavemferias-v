@@ -4,6 +4,13 @@ Regra: **antes de cada atualização**, gravar a versão atual com `./salvar-ver
 (cria uma cópia em `versoes/vX.Y.Z/`), adicionar a linha em `versoes/index.html`,
 e só então fazer as mudanças. Depois, subir o número em `VERSAO` (`js/dados.js`) e anotar abaixo.
 
+## v0.7.0 (11/12/2026)
+Pontos fortes do site atual trazidos para o protótipo:
+- Botão "Reservar agora" abre o motor de reservas que o site atual já usa: HSystem para Chalés Paraíso do Arraial, Villa do Cajueiro, Mar à Vista, Sky Dream, Mestre Lord e Pousada Praia de Santo Antônio; Omnibees para a Pousada Gauleses. Casa do Renato e Casa Rosado continuam pelo WhatsApp. Nas pousadas com motor, o WhatsApp fica como "Tirar dúvidas".
+- Logo oficial no topo (puxada do site atual; se não carregar, aparece o nome em texto).
+- Seção "Ofertas Lá Vem Férias" na página inicial, com as 3 ofertas do site atual (15% off na Gauleses, 3 por 2 na Villa do Cajueiro, pacote casal na Mar à Vista).
+- Celular: menu ☰; o botão flutuante do WhatsApp não cobre mais o "Reservar"; datas, busca e formulário de parceiro não passam mais da largura da tela.
+
 ## v0.6.0 (11/12/2026)
 - Mestre Lord Apart Hotel: 16 fotos reais escolhidas entre as ~150 enviadas (piscina, área gourmet, fachada e jardim, varanda, quartos, salas, cozinha e banheiro), em WebP. Fotos com carro e placa à vista ficaram de fora, assim como as repetidas.
 - Capacidade de cada apartamento continua "a confirmar".

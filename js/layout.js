@@ -11,13 +11,25 @@
   document.body.insertAdjacentHTML("afterbegin", `
   <div class="aviso-prototipo">Protótipo: preços, avaliações e fotos são exemplos provisórios.</div>
   <header class="topo">
-    <a class="logo" href="index.html">Lá Vem <span>Férias</span></a>
-    <nav>
+    <a class="logo" href="index.html" aria-label="Lá Vem Férias, página inicial"><img class="logo-img" src="${LOGO}" alt="Lá Vem Férias" onerror="this.remove()"><span class="logo-texto">Lá Vem <span>Férias</span></span></a>
+    <button type="button" class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="menuTopo">☰</button>
+    <nav id="menuTopo">
       ${menu.map(([id, href, nome]) => `<a href="${href}"${id === pagina ? ' aria-current="page"' : ""}>${nome}</a>`).join("")}
       <a class="btn-zap-mini" href="${zap}" target="_blank" rel="noopener">WhatsApp</a>
       <a class="btn-gestao${pagina === "parceiro" ? " ativo" : ""}" href="parceiro.html">Conheça nossa gestão ↗</a>
     </nav>
   </header>`);
+
+  const menuBtn = document.getElementById("menuBtn");
+  menuBtn.addEventListener("click", () => {
+    const aberto = document.body.classList.toggle("menu-aberto");
+    menuBtn.setAttribute("aria-expanded", String(aberto));
+    menuBtn.setAttribute("aria-label", aberto ? "Fechar menu" : "Abrir menu");
+    menuBtn.textContent = aberto ? "×" : "☰";
+  });
+  document.getElementById("menuTopo").addEventListener("click", (e) => {
+    if (e.target.closest("a") && document.body.classList.contains("menu-aberto")) menuBtn.click();
+  });
 
   document.body.insertAdjacentHTML("beforeend", `
   <footer class="rodape">
