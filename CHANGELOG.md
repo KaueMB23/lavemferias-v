@@ -4,6 +4,17 @@ Regra: **antes de cada atualização**, gravar a versão atual com `./salvar-ver
 (cria uma cópia em `versoes/vX.Y.Z/`), adicionar a linha em `versoes/index.html`,
 e só então fazer as mudanças. Depois, subir o número em `VERSAO` (`js/dados.js`) e anotar abaixo.
 
+## v0.11.4 (11/12/2026)
+- Rodapé: o nome "Lá Vem Férias" em texto foi trocado pela logo redonda, com um aro dourado.
+
+## v0.11.3 (11/12/2026)
+- Destinos em ordem alfabética em todo o site: faixa "Para onde vamos?", seção "Escolha o destino ideal...", lista de destinos da busca e "outros destinos" na página de cada destino.
+- Filtros das hospedagens também em ordem alfabética ("Todas" continua primeiro).
+- Link "Destinos" do rodapé leva à seção de destinos da página inicial.
+
+## v0.11.2 (11/12/2026)
+- Sobre a foto da capa a logo volta ao formato original (quadrado). Ela só fica redonda quando a página rola: os cantos vão arredondando aos poucos enquanto ela encolhe e vira a logo redonda do topo branco.
+
 ## v0.11.1 (11/12/2026)
 - A página começa direto na foto da capa: a faixa amarela "Protótipo..." saiu do topo e foi para o rodapé.
 - O fundo branco do topo não aparece mais como uma meia barra branca no meio da rolagem: ele desce e vai ficando visível junto com a logo virando redonda.

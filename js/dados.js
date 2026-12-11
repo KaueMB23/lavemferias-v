@@ -17,7 +17,7 @@
  */
 
 // Versão atual do site (mostrada no rodapé). Veja CHANGELOG.md.
-const VERSAO = "v0.11.1";
+const VERSAO = "v0.11.4";
 
 // Logo oficial (servida pelo site atual). Se não carregar, o topo mostra o nome em texto.
 const LOGO = "https://lavemferias.com.br/wp-content/uploads/2026/04/logonova.png";
@@ -120,6 +120,8 @@ const DESTINOS = [
     quandoIr: "Dezembro a março para praia; julho a novembro para ver baleias.",
     passeios: ["Trilhas com mirantes", "Lagoa do Meio", "Observação de baleias", "Rosa Norte e Rosa Sul", "Surfe"] },
 ];
+// Destinos sempre em ordem alfabética (faixa "Para onde vamos?", "Escolha o destino ideal...", busca e "outros destinos").
+DESTINOS.sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
 
 // Atalhos de busca (inspirado no quartoavista.com.br). Cada pousada lista as suas em "categorias".
 const CATEGORIAS = [
@@ -130,6 +132,8 @@ const CATEGORIAS = [
   { id: "cozinha", nome: "Com cozinha" },
   { id: "grupos", nome: "Para família e grupos" },
 ];
+// Filtros também em ordem alfabética ("Todas" continua primeiro).
+CATEGORIAS.sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
 
 // Fotos de capa que passam no topo da página inicial (as fotos de capa enviadas em 10/12).
 // "destino" liga a foto ao destino (legenda + link). As 4 fotos do WhatsApp foram identificadas pelo pai em 11/12.

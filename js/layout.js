@@ -63,11 +63,11 @@
   document.body.insertAdjacentHTML("beforeend", `
   <footer class="rodape">
     <div>
-      <a class="logo" href="index.html">Lá Vem <span>Férias</span></a>
+      <a class="logo logo-rodape" href="index.html" aria-label="Lá Vem Férias, página inicial"><img src="${LOGO_REDONDA}" alt="Lá Vem Férias" onerror="this.onerror=null;this.src='img/logo-redonda.webp'"></a>
       <p>Central de reservas de pousadas.</p>
     </div>
     <div>
-      <p><a href="destino.html?id=${DESTINOS[0].id}">Destinos</a> · <a href="sobre.html">Quem somos</a></p>
+      <p><a href="index.html#destinos">Destinos</a> · <a href="sobre.html">Quem somos</a></p>
       <p><strong>Para hospedagens:</strong> <a href="parceiro.html">Seja um parceiro</a></p>
       <p><a id="zapRodape" target="_blank" rel="noopener" href="${zap}">WhatsApp (73) 99922-2098</a></p>
       <p><a target="_blank" rel="noopener" href="${INSTAGRAM}">Instagram @lavemferias</a></p>
