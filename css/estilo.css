@@ -453,19 +453,6 @@ input, select, textarea { max-width: 100%; }
 .topo nav a { white-space: nowrap; }
 .logo-img { height: 60px; transition: height .3s; }
 
-/* sobre a foto: topo transparente e logo grande num selo branco */
-body.topo-sobre-foto .topo { position: fixed; left: 0; right: 0; top: var(--altura-aviso, 0); background: transparent; backdrop-filter: none; border-bottom-color: transparent; padding-top: 1.1rem; padding-bottom: 1.1rem; }
-body.topo-sobre-foto .topo .logo-img { height: 92px; }
-body.topo-sobre-foto .topo .menu-esq a { color: #fff; text-shadow: 0 1px 8px rgba(0, 0, 0, .55); }
-body.topo-sobre-foto .topo .menu-esq a[aria-current="page"] { color: #fff; }
-body.topo-sobre-foto .topo .menu-btn { color: #fff; border-color: rgba(255, 255, 255, .7); background: rgba(0, 0, 0, .15); }
-body.topo-sobre-foto .hero { padding-top: 11rem; }
-/* ao rolar: faixa branca com a logo menor */
-body.topo-sobre-foto.rolou .topo { top: 0; background: rgba(255, 255, 255, .97); box-shadow: 0 2px 14px rgba(0, 0, 0, .08); padding-top: .45rem; padding-bottom: .45rem; }
-body.topo-sobre-foto.rolou .topo .logo-img { height: 52px; }
-body.topo-sobre-foto.rolou .topo .menu-esq a { color: var(--texto); text-shadow: none; }
-body.topo-sobre-foto.rolou .topo .menu-esq a[aria-current="page"] { color: var(--mar); }
-body.topo-sobre-foto.rolou .topo .menu-btn, body.topo-sobre-foto.menu-aberto .topo .menu-btn { color: var(--texto); border-color: var(--borda); background: #fff; }
 
 @media (max-width: 1000px) {
   .topo nav { gap: .9rem; font-size: .92rem; }
@@ -487,22 +474,58 @@ body.topo-sobre-foto.rolou .topo .menu-btn, body.topo-sobre-foto.menu-aberto .to
   body.menu-aberto .topo nav a { display: block; padding: .8rem .2rem; border-bottom: 1px solid var(--borda); font-size: 1.05rem; color: var(--texto) !important; text-shadow: none !important; }
   body.menu-aberto .topo nav a.btn-zap-mini, body.menu-aberto .topo nav a.btn-gestao { text-align: center; border-radius: 10px; margin-top: .6rem; border: 0; color: #fff !important; }
   .logo-img { height: 46px; }
-  body.topo-sobre-foto .topo .logo-img { height: 62px; }
-  body.topo-sobre-foto.rolou .topo .logo-img { height: 42px; }
-  body.topo-sobre-foto .hero { padding-top: 9rem; }
-  body.topo-sobre-foto.menu-aberto .topo { background: #fff; }
 }
 
-/* ===== v0.9.0: logo sem fundo sobre a foto e redonda ao rolar ===== */
-body.topo-sobre-foto .topo .logo-img { height: 112px; filter: drop-shadow(0 2px 10px rgba(0, 0, 0, .35)); }
+/* ===== v0.10.0: transição lisa do topo, ligada à rolagem =====
+   O JS calcula --p (0 = topo sobre a foto, 1 = faixa branca) conforme a página rola.
+   A faixa branca desce do alto e a logo grande vai encolhendo e virando a logo redonda. */
+.logo-redonda { width: 64px; height: 64px; border-radius: 50%; box-shadow: 0 2px 10px rgba(0, 0, 0, .15); }
+/* páginas sem foto grande: só a logo redonda */
+body:not(.topo-sobre-foto) .topo .logo-img, body:not(.topo-sobre-foto) .topo .logo-img + .logo-texto { display: none; }
+
+body.topo-sobre-foto { --p: 0; --grande: 112px; --redonda: 64px; }
+body.topo-sobre-foto .topo {
+  position: fixed; left: 0; right: 0; top: var(--topo-top, 0);
+  background: transparent; backdrop-filter: none; border-bottom: 0;
+  padding-top: calc(1.1rem - .65rem * var(--p)); padding-bottom: calc(1.1rem - .65rem * var(--p));
+  transition: none;
+}
+/* a faixa branca, que desce do alto */
+body.topo-sobre-foto .topo::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: #fff;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, calc(.08 * var(--p)));
+  transform: translateY(calc((var(--p) - 1) * 100%));
+}
+body.topo-sobre-foto .topo .logo { position: relative; display: flex; align-items: center; justify-content: center; }
+/* logo grande: encolhe e some */
+body.topo-sobre-foto .topo .logo-img {
+  height: calc(var(--grande) - (var(--grande) - var(--redonda)) * var(--p));
+  opacity: clamp(0, calc(1.6 - 2 * var(--p)), 1);
+  transform: scale(calc(1 - .25 * var(--p)));
+  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, calc(.35 * (1 - var(--p)))));
+  transition: none;
+}
+/* logo redonda: aparece crescendo no mesmo lugar */
+body.topo-sobre-foto .topo .logo-redonda {
+  position: absolute; left: 50%; top: 50%;
+  opacity: clamp(0, calc(2 * var(--p) - .6), 1);
+  transform: translate(-50%, -50%) scale(calc(.55 + .45 * var(--p))) rotate(calc(-90deg + 90deg * var(--p)));
+}
+body.topo-sobre-foto .topo .menu-esq a {
+  color: color-mix(in srgb, var(--texto) calc(var(--p) * 100%), #fff);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, calc(.55 * (1 - var(--p))));
+}
+body.topo-sobre-foto .topo .menu-btn {
+  color: color-mix(in srgb, var(--texto) calc(var(--p) * 100%), #fff);
+  border-color: color-mix(in srgb, var(--borda) calc(var(--p) * 100%), rgba(255, 255, 255, .7));
+  background: color-mix(in srgb, #fff calc(var(--p) * 100%), rgba(0, 0, 0, .15));
+}
+body.topo-sobre-foto.menu-aberto .topo::before { transform: none; }
+body.topo-sobre-foto.menu-aberto .topo .menu-btn { color: var(--texto); border-color: var(--borda); background: #fff; }
 body.topo-sobre-foto .hero { padding-top: 12rem; }
-.logo-redonda { display: none; width: 64px; height: 64px; border-radius: 50%; box-shadow: 0 2px 10px rgba(0, 0, 0, .15); }
-/* topo branco (ao rolar, ou nas páginas sem foto grande): só a logo redonda */
-body:not(.topo-sobre-foto) .topo .logo-redonda, body.topo-sobre-foto.rolou .topo .logo-redonda { display: block; }
-body:not(.topo-sobre-foto) .topo .logo-img, body.topo-sobre-foto.rolou .topo .logo-img { display: none; }
-body:not(.topo-sobre-foto) .topo .logo-img + .logo-texto, body.topo-sobre-foto.rolou .topo .logo-img + .logo-texto { display: none; }
 @media (max-width: 860px) {
-  body.topo-sobre-foto .topo .logo-img { height: 76px; }
-  body.topo-sobre-foto .hero { padding-top: 9.5rem; }
+  body.topo-sobre-foto { --grande: 76px; --redonda: 50px; }
   .logo-redonda { width: 50px; height: 50px; }
+  body.topo-sobre-foto .hero { padding-top: 9.5rem; }
 }
