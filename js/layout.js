@@ -4,8 +4,7 @@
   const menu = [
     ["destinos", "index.html#destinos", "Destinos"],
     ["hospedagens", "index.html#pousadas", "Hospedagens"],
-    ["parceiro", "parceiro.html", "Seja parceiro"],
-    ["sobre", "sobre.html", "Sobre e contato"],
+    ["sobre", "sobre.html", "Quem somos"],
   ];
   const zap = linkWhatsApp();
 
@@ -16,6 +15,7 @@
     <nav>
       ${menu.map(([id, href, nome]) => `<a href="${href}"${id === pagina ? ' aria-current="page"' : ""}>${nome}</a>`).join("")}
       <a class="btn-zap-mini" href="${zap}" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn-gestao${pagina === "parceiro" ? " ativo" : ""}" href="parceiro.html">Conheça nossa gestão ↗</a>
     </nav>
   </header>`);
 
@@ -26,7 +26,8 @@
       <p>Central de reservas de pousadas.</p>
     </div>
     <div>
-      <p><a href="destino.html?id=${DESTINOS[0].id}">Destinos</a> · <a href="parceiro.html">Seja parceiro</a> · <a href="sobre.html">Sobre e contato</a></p>
+      <p><a href="destino.html?id=${DESTINOS[0].id}">Destinos</a> · <a href="sobre.html">Quem somos</a></p>
+      <p><strong>Para hospedagens:</strong> <a href="parceiro.html">Seja um parceiro</a></p>
       <p><a id="zapRodape" target="_blank" rel="noopener" href="${zap}">WhatsApp (73) 99922-2098</a></p>
       <p><a target="_blank" rel="noopener" href="${INSTAGRAM}">Instagram @lavemferias</a></p>
     </div>

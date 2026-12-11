@@ -38,6 +38,23 @@ function linkWhatsApp({ pousada, entrada, saida, hospedes } = {}) {
   return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
 }
 
+// Etiquetas do cartão: as que o seu pai indicou, ou os 3 primeiros destaques
+const etiquetasCartao = (p) => p.etiquetas || p.destaques.slice(0, 3);
+
+// Texto com **negrito** (usado nos textos "Sobre"): escapa tudo e só depois troca ** por <strong>
+const negrito = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+const paragrafos = (lista, convite) =>
+  lista.map((t) => `<p>${negrito(t)}</p>`).join("") + (convite ? `<p class="convite">${negrito(convite)}</p>` : "");
+
+// Comodidades em 3 colunas, como o seu pai pediu
+function blocoComodidades(p) {
+  const c = p.comodidades;
+  const col = (titulo, lista) => lista && lista.length
+    ? `<div class="comod-col"><h3>${titulo}</h3><ul class="lista-check">${lista.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>` : "";
+  return `<div class="comodidades">${col("Comodidades principais", c.principais)}${col("Quarto", c.quarto)}${col("Lazer e arredores", c.lazer)}</div>
+    ${p.comodidadesConferir ? `<p class="etiqueta-exemplo">${esc(p.comodidadesConferir)}</p>` : ""}`;
+}
+
 // Versão pequena da foto (para cartões): nome.webp -> nome-p.webp
 const fotoPequena = (f) => f.replace(/\.webp$/, "-p.webp");
 const fotoDestino = (d) => d.foto || `destino-${d.id}.webp`;
@@ -53,8 +70,8 @@ function cartaoPousada(p, params = "") {
       <p class="card-local">${esc(d.nome)} · ${d.uf}</p>
       <h3>${esc(p.nome)}</h3>
       <p class="card-chamada">${esc(p.chamada)}</p>
-      <p class="card-capacidade">Até ${p.capacidade} ${p.capacidade === 1 ? "hóspede" : "hóspedes"}</p>
-      <ul class="tags">${p.destaques.slice(0, 3).map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+      <p class="card-capacidade">${esc(p.acomodacao || `Até ${p.capacidade} hóspedes`)}</p>
+      <ul class="tags">${etiquetasCartao(p).map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
       <p class="preco">a partir de <strong>${reais(p.precoDesde)}</strong><span>/noite</span></p>
     </div>
   </a>`;
