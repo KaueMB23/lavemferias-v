@@ -4,6 +4,9 @@ Regra: **antes de cada atualização**, gravar a versão atual com `./salvar-ver
 (cria uma cópia em `versoes/vX.Y.Z/`), adicionar a linha em `versoes/index.html`,
 e só então fazer as mudanças. Depois, subir o número em `VERSAO` (`js/dados.js`) e anotar abaixo.
 
+## v0.10.1 (11/12/2026)
+- Celular: a legenda do destino e os pontinhos do carrossel da capa ficaram centralizados (antes os pontinhos iam para a direita).
+
 ## v0.10.0 (11/12/2026)
 - Transição lisa do topo, acompanhando a rolagem (início e destinos):
   - a faixa branca desce do alto aos poucos, em vez de aparecer de uma vez;
