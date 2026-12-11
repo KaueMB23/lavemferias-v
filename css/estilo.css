@@ -669,3 +669,8 @@ body.topo-sobre-foto .hero { padding-top: 13.5rem; }
   body.topo-sobre-foto { --grande: 88px; }
   body.topo-sobre-foto .hero { padding-top: 10.5rem; }
 }
+
+/* ===== v0.13.0: opção "giro" — a logo dá uma volta completa enquanto vira círculo ===== */
+body.logo-giro.topo-sobre-foto .topo .logo { transform: rotate(calc(360deg * var(--p))); }
+body.logo-giro.topo-sobre-foto .topo .logo-redonda { transform: translate(-50%, -50%) scale(calc(.55 + .45 * var(--p))); }
+body.logo-giro.topo-sobre-foto .topo .logo-img { border-radius: calc(14% + 36% * min(1, var(--p) * 1.4)); }

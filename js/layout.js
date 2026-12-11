@@ -22,30 +22,36 @@
     <button type="button" class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="menuTopo">☰</button>
   </header>`);
 
-  // v0.10.0: nas páginas com foto grande no topo (início e destinos), o topo começa
-  // transparente com a logo grande sobre a foto. Ao rolar, a faixa branca desce do alto
-  // e a logo vai encolhendo até virar a logo redonda, acompanhando a rolagem (--p de 0 a 1).
+  // Nas páginas com foto grande no topo (início e destinos), o topo começa transparente com a
+  // logo grande sobre a foto. Ao rolar, a faixa branca desce e a logo vira a logo redonda (--p de 0 a 1).
+  // v0.13.0: a transição ficou mais lenta (precisa rolar mais) e "macia": --p persegue a rolagem aos poucos.
+  // ANIMACAO_LOGO (js/dados.js): "suave" = encolhe e arredonda; "giro" = dá uma volta completa enquanto vira círculo.
   if (pagina === "inicio" || pagina === "destinos") {
     const corpo = document.body;
     corpo.classList.add("topo-sobre-foto");
-    const aviso = document.querySelector(".aviso-prototipo");
+    if (typeof ANIMACAO_LOGO !== "undefined" && ANIMACAO_LOGO === "giro") corpo.classList.add("logo-giro");
     const semMovimento = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let agendado = false;
-    const atualizar = () => {
-      agendado = false;
-      const alturaAviso = aviso ? aviso.offsetHeight : 0;
-      const y = window.scrollY;
-      const distancia = window.innerWidth <= 860 ? 160 : 240; // quanto rolar até a transição terminar
-      let p = Math.min(1, Math.max(0, y / distancia));
-      if (semMovimento.matches) p = y > 20 ? 1 : 0; // quem prefere menos movimento: troca direta
-      corpo.style.setProperty("--p", p.toFixed(3));
-      corpo.style.setProperty("--topo-top", Math.max(0, alturaAviso - y) + "px");
-      corpo.classList.toggle("rolou", p >= 1);
+    let alvo = 0, atual = 0, rodando = false;
+    const aplicar = () => {
+      corpo.style.setProperty("--p", atual.toFixed(4));
+      corpo.classList.toggle("rolou", atual >= .999);
     };
-    const pedir = () => { if (!agendado) { agendado = true; requestAnimationFrame(atualizar); } };
+    const passo = () => {
+      atual += (alvo - atual) * 0.09; // quanto menor, mais macio/lento
+      if (Math.abs(alvo - atual) < 0.001) { atual = alvo; rodando = false; aplicar(); return; }
+      aplicar();
+      requestAnimationFrame(passo);
+    };
+    const atualizar = () => {
+      const y = window.scrollY;
+      const distancia = window.innerWidth <= 860 ? 260 : 420; // quanto rolar até a transição terminar
+      alvo = Math.min(1, Math.max(0, y / distancia));
+      if (semMovimento.matches) { alvo = atual = y > 20 ? 1 : 0; aplicar(); return; } // menos movimento: troca direta
+      if (!rodando) { rodando = true; requestAnimationFrame(passo); }
+    };
     atualizar();
-    window.addEventListener("scroll", pedir, { passive: true });
-    window.addEventListener("resize", pedir);
+    window.addEventListener("scroll", atualizar, { passive: true });
+    window.addEventListener("resize", atualizar);
   }
 
   const menuBtn = document.getElementById("menuBtn");
