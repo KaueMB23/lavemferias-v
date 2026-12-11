@@ -17,7 +17,7 @@
  */
 
 // Versão atual do site (mostrada no rodapé). Veja CHANGELOG.md.
-const VERSAO = "v0.5.0";
+const VERSAO = "v0.6.0";
 
 const WHATSAPP = "5573999222098";
 const INSTAGRAM = "https://instagram.com/lavemferias";
@@ -325,7 +325,7 @@ const POUSADAS = [
       quarto: ["Roupas de cama", "Toalhas de banho", "Apartamentos com cozinha", "Ar-condicionado", "TV"],
       lazer: ["Próximo à praia", "Principais barracas de praia", "Passeio de barco", "Centro histórico", "Feira de artesanato"],
     },
-    fotos: ["pousadas/mestre-lord-1.webp"],
+    fotos: ["pousadas/mestre-lord-1.webp", "pousadas/mestre-lord-2.webp", "pousadas/mestre-lord-3.webp", "pousadas/mestre-lord-4.webp", "pousadas/mestre-lord-5.webp", "pousadas/mestre-lord-6.webp", "pousadas/mestre-lord-7.webp", "pousadas/mestre-lord-8.webp", "pousadas/mestre-lord-9.webp", "pousadas/mestre-lord-10.webp", "pousadas/mestre-lord-11.webp", "pousadas/mestre-lord-12.webp", "pousadas/mestre-lord-13.webp", "pousadas/mestre-lord-14.webp", "pousadas/mestre-lord-15.webp", "pousadas/mestre-lord-16.webp"],
   },
 ];
 

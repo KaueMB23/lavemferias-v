@@ -4,6 +4,10 @@ Regra: **antes de cada atualização**, gravar a versão atual com `./salvar-ver
 (cria uma cópia em `versoes/vX.Y.Z/`), adicionar a linha em `versoes/index.html`,
 e só então fazer as mudanças. Depois, subir o número em `VERSAO` (`js/dados.js`) e anotar abaixo.
 
+## v0.6.0 (11/12/2026)
+- Mestre Lord Apart Hotel: 16 fotos reais escolhidas entre as ~150 enviadas (piscina, área gourmet, fachada e jardim, varanda, quartos, salas, cozinha e banheiro), em WebP. Fotos com carro e placa à vista ficaram de fora, assim como as repetidas.
+- Capacidade de cada apartamento continua "a confirmar".
+
 ## v0.5.0 (11/12/2026)
 Ajustes pedidos pelo pai no PDF "Ajustes Site La Vem Ferias" (out/2026):
 - Textos "Conheça ..." reais dos 8 destinos. A página do destino não fala das hospedagens no texto e não tem quadro de destaques.
