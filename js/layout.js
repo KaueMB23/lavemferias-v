@@ -20,7 +20,7 @@
         <a class="btn-gestao${pagina === "parceiro" ? " ativo" : ""}" href="parceiro.html">Conheça nossa gestão ↗</a>
       </nav>
     </div>
-    <a class="logo" href="index.html" aria-label="Lá Vem Férias, página inicial"><img class="logo-img" src="${LOGO}" alt="Lá Vem Férias" onerror="this.remove()"><span class="logo-texto">Lá Vem <span>Férias</span></span></a>
+    <a class="logo" href="index.html" aria-label="Lá Vem Férias, página inicial"><img class="logo-redonda" src="${LOGO_REDONDA}" alt=""><img class="logo-img" src="${LOGO}" alt="Lá Vem Férias" onerror="this.remove()"><span class="logo-texto">Lá Vem <span>Férias</span></span></a>
     <button type="button" class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="menuTopo">☰</button>
   </header>`);
 

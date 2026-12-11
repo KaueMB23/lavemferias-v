@@ -455,7 +455,6 @@ input, select, textarea { max-width: 100%; }
 
 /* sobre a foto: topo transparente e logo grande num selo branco */
 body.topo-sobre-foto .topo { position: fixed; left: 0; right: 0; top: var(--altura-aviso, 0); background: transparent; backdrop-filter: none; border-bottom-color: transparent; padding-top: 1.1rem; padding-bottom: 1.1rem; }
-body.topo-sobre-foto .topo .logo { background: rgba(255, 255, 255, .92); border-radius: 18px; padding: .45rem .9rem; box-shadow: 0 6px 24px rgba(0, 0, 0, .18); transition: all .3s; }
 body.topo-sobre-foto .topo .logo-img { height: 92px; }
 body.topo-sobre-foto .topo .menu-esq a { color: #fff; text-shadow: 0 1px 8px rgba(0, 0, 0, .55); }
 body.topo-sobre-foto .topo .menu-esq a[aria-current="page"] { color: #fff; }
@@ -463,7 +462,6 @@ body.topo-sobre-foto .topo .menu-btn { color: #fff; border-color: rgba(255, 255,
 body.topo-sobre-foto .hero { padding-top: 11rem; }
 /* ao rolar: faixa branca com a logo menor */
 body.topo-sobre-foto.rolou .topo { top: 0; background: rgba(255, 255, 255, .97); box-shadow: 0 2px 14px rgba(0, 0, 0, .08); padding-top: .45rem; padding-bottom: .45rem; }
-body.topo-sobre-foto.rolou .topo .logo { background: none; box-shadow: none; padding: 0; }
 body.topo-sobre-foto.rolou .topo .logo-img { height: 52px; }
 body.topo-sobre-foto.rolou .topo .menu-esq a { color: var(--texto); text-shadow: none; }
 body.topo-sobre-foto.rolou .topo .menu-esq a[aria-current="page"] { color: var(--mar); }
@@ -490,8 +488,21 @@ body.topo-sobre-foto.rolou .topo .menu-btn, body.topo-sobre-foto.menu-aberto .to
   body.menu-aberto .topo nav a.btn-zap-mini, body.menu-aberto .topo nav a.btn-gestao { text-align: center; border-radius: 10px; margin-top: .6rem; border: 0; color: #fff !important; }
   .logo-img { height: 46px; }
   body.topo-sobre-foto .topo .logo-img { height: 62px; }
-  body.topo-sobre-foto .topo .logo { padding: .35rem .7rem; border-radius: 14px; }
   body.topo-sobre-foto.rolou .topo .logo-img { height: 42px; }
   body.topo-sobre-foto .hero { padding-top: 9rem; }
   body.topo-sobre-foto.menu-aberto .topo { background: #fff; }
+}
+
+/* ===== v0.9.0: logo sem fundo sobre a foto e redonda ao rolar ===== */
+body.topo-sobre-foto .topo .logo-img { height: 112px; filter: drop-shadow(0 2px 10px rgba(0, 0, 0, .35)); }
+body.topo-sobre-foto .hero { padding-top: 12rem; }
+.logo-redonda { display: none; width: 64px; height: 64px; border-radius: 50%; box-shadow: 0 2px 10px rgba(0, 0, 0, .15); }
+/* topo branco (ao rolar, ou nas páginas sem foto grande): só a logo redonda */
+body:not(.topo-sobre-foto) .topo .logo-redonda, body.topo-sobre-foto.rolou .topo .logo-redonda { display: block; }
+body:not(.topo-sobre-foto) .topo .logo-img, body.topo-sobre-foto.rolou .topo .logo-img { display: none; }
+body:not(.topo-sobre-foto) .topo .logo-img + .logo-texto, body.topo-sobre-foto.rolou .topo .logo-img + .logo-texto { display: none; }
+@media (max-width: 860px) {
+  body.topo-sobre-foto .topo .logo-img { height: 76px; }
+  body.topo-sobre-foto .hero { padding-top: 9.5rem; }
+  .logo-redonda { width: 50px; height: 50px; }
 }

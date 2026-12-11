@@ -4,6 +4,11 @@ Regra: **antes de cada atualização**, gravar a versão atual com `./salvar-ver
 (cria uma cópia em `versoes/vX.Y.Z/`), adicionar a linha em `versoes/index.html`,
 e só então fazer as mudanças. Depois, subir o número em `VERSAO` (`js/dados.js`) e anotar abaixo.
 
+## v0.9.0 (11/12/2026)
+- Sobre a foto da capa (início e destinos) a logo ficou maior (112 px no computador, 76 px no celular) e sem o selo branco atrás, só com uma sombra leve.
+- Quando a página rola, e nas páginas sem foto grande, o topo mostra a logo redonda (azul-marinho, como a foto de perfil do WhatsApp), com 64 px no computador e 50 px no celular.
+- A logo redonda é PROVISÓRIA: recortada do print do WhatsApp (img/logo-redonda.webp). Para trocar, basta substituir o arquivo ou mudar LOGO_REDONDA em js/dados.js.
+
 ## v0.8.0 (11/12/2026)
 - Logo maior e centralizada no topo, com o menu dividido dos dois lados (Destinos, Hospedagens e Quem somos à esquerda; WhatsApp e gestão à direita).
 - Na página inicial e nas páginas de destino, o topo fica transparente sobre a foto, com a logo grande (92 px) num selo branco. Ao rolar a página, vira uma faixa branca com a logo em 52 px. Nas outras páginas a logo tem 60 px. No celular: 62 px sobre a foto, 46 px nas outras páginas e 42 px ao rolar, com o menu ☰ à direita.
