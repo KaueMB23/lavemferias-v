@@ -43,7 +43,6 @@
         </label>
         <button type="submit" class="btn">Buscar</button>
       </form>
-      <p class="hero-parceiro-link">Seja parceiro Lá Vem Férias e leve sua hospedagem para o próximo nível. <a href="parceiro.html">Seja nosso parceiro →</a></p>
       <div class="hero-rodape">
         <a class="hero-legenda" id="heroLegenda" href="#" hidden></a>
         <div class="hero-pontos" id="heroPontos" role="group" aria-label="Fotos de capa"></div>
@@ -123,6 +122,7 @@
   <script src="js/layout.js"></script>
   <script>
     // Contadores calculados dos dados (nunca mostram "0")
+    $("#faixaDestinos").style.setProperty("--n", DESTINOS.length);
     $("#faixaDestinos").innerHTML = DESTINOS.map((d) => `
       <a class="bolinha-destino" href="destino.html?id=${d.id}">
         <span class="bolinha-foto"><i style="${fundoFoto(fotoDestino(d), d)}"></i></span>

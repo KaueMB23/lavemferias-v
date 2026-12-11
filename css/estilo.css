@@ -607,3 +607,15 @@ body.topo-sobre-foto .topo .logo-img { border-radius: calc(50% * var(--p)); }
 
 /* v0.11.4: logo redonda no rodapé */
 .logo-rodape img { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; display: block; box-shadow: 0 0 0 3px rgba(220, 169, 78, .55), 0 6px 18px rgba(0, 0, 0, .35); margin-bottom: .6rem; }
+
+/* ===== v0.11.5: no computador as bolinhas dos destinos ficam maiores e ocupam toda a largura ===== */
+@media (min-width: 721px) {
+  .faixa-destinos { padding: 2.2rem 0 1.8rem; }
+  .faixa-destinos-linha {
+    display: grid; grid-template-columns: repeat(var(--n, 8), minmax(0, 1fr)); gap: clamp(.8rem, 2vw, 2rem);
+    max-width: none; margin: 0 auto; overflow: visible; padding: 1.4rem clamp(1rem, 4vw, 3rem) .6rem;
+  }
+  .bolinha-destino { width: auto; }
+  .bolinha-foto { width: clamp(96px, 10vw, 210px); height: clamp(96px, 10vw, 210px); padding: 4px; }
+  .bolinha-nome { font-size: clamp(.85rem, .9vw, 1.2rem); }
+}

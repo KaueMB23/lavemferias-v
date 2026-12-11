@@ -15,7 +15,6 @@
         ${menu.map(([id, href, nome, emoji]) => `<a href="${href}"${id === pagina ? ' aria-current="page"' : ""}><span class="menu-emoji" aria-hidden="true">${emoji}</span>${nome}</a>`).join("")}
       </nav>
       <nav class="menu-dir" aria-label="Contato">
-        <a class="btn-zap-mini" href="${zap}" target="_blank" rel="noopener">WhatsApp</a>
         <a class="btn-gestao${pagina === "parceiro" ? " ativo" : ""}" href="parceiro.html">Conheça nossa gestão<span class="seta" aria-hidden="true"> ↗</span></a>
       </nav>
     </div>
