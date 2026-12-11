@@ -17,12 +17,13 @@
  */
 
 // Versão atual do site (mostrada no rodapé). Veja CHANGELOG.md.
-const VERSAO = "v0.11.4";
+const VERSAO = "v0.12.0";
 
 // Logo oficial (servida pelo site atual). Se não carregar, o topo mostra o nome em texto.
-const LOGO = "https://lavemferias.com.br/wp-content/uploads/2026/04/logonova.png";
+// Logo: cópia da imagem enviada pelo usuário em 11/12 (quadrado azul-marinho). Trocar pelo arquivo oficial quando chegar.
+const LOGO = "img/logo.webp";
 // Logo redonda do topo quando a página rola (e nas páginas sem foto grande).
-// A logo oficial (logonova.png) é um quadrado azul-marinho; recortada em círculo ela vira a logo redonda.
+// A logo é um quadrado azul-marinho; recortada em círculo ela vira a logo redonda.
 // Se ela não carregar, entra a cópia provisória recortada do WhatsApp (img/logo-redonda.webp).
 const LOGO_REDONDA = LOGO;
 

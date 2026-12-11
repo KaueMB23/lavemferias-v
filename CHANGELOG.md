@@ -4,6 +4,17 @@ Regra: **antes de cada atualização**, gravar a versão atual com `./salvar-ver
 (cria uma cópia em `versoes/vX.Y.Z/`), adicionar a linha em `versoes/index.html`,
 e só então fazer as mudanças. Depois, subir o número em `VERSAO` (`js/dados.js`) e anotar abaixo.
 
+## v0.12.0 (11/12/2026)
+- Rodapé completo, em colunas: logo redonda + "Central de reservas & gestão hoteleira" + Quem somos; Destinos (os 8, em ordem alfabética); Hospedagens (todas, em ordem alfabética) + "Seja nosso parceiro"; Atendimento com ícone do WhatsApp e do Instagram.
+- Embaixo de tudo, centralizada, a frase da logo: "Gestão estratégica que transforma ocupação em lucro."
+- Logo: agora usa uma cópia local da imagem enviada pelo usuário (img/logo.webp), que carrega sempre, em vez do link do site antigo. Ainda falta o arquivo oficial em PNG transparente.
+
+## v0.11.5 (11/12/2026)
+- "Para onde vamos?" no computador: as bolinhas dos destinos ficaram maiores (crescem com a tela, até 210 px) e distribuídas por toda a largura da faixa. No celular continua a fileira que arrasta para o lado.
+- Topo: saiu o botão verde "WhatsApp"; fica só o botão redondo flutuante no canto de baixo.
+- Capa: saiu a frase "Seja parceiro Lá Vem Férias... Seja nosso parceiro →" embaixo da busca (o acesso continua em "Conheça nossa gestão").
+- Logo sobre a foto com os cantos levemente arredondados (continua virando redonda ao rolar).
+
 ## v0.11.4 (11/12/2026)
 - Rodapé: o nome "Lá Vem Férias" em texto foi trocado pela logo redonda, com um aro dourado.
 

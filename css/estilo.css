@@ -603,7 +603,41 @@ body.topo-sobre-foto .topo .logo-texto { opacity: clamp(0, calc(1.6 - 2 * var(--
 
 /* ===== v0.11.2: sobre a foto a logo fica no formato original (quadrado); ela só fica redonda ao rolar ===== */
 .logo-img { border-radius: 0; }
-body.topo-sobre-foto .topo .logo-img { border-radius: calc(50% * var(--p)); }
+body.topo-sobre-foto .topo .logo-img { border-radius: calc(14% + 36% * var(--p)); } /* cantos levemente arredondados; vira círculo ao rolar */
 
 /* v0.11.4: logo redonda no rodapé */
 .logo-rodape img { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; display: block; box-shadow: 0 0 0 3px rgba(220, 169, 78, .55), 0 6px 18px rgba(0, 0, 0, .35); margin-bottom: .6rem; }
+
+/* ===== v0.11.5: no computador as bolinhas dos destinos ficam maiores e ocupam toda a largura ===== */
+@media (min-width: 721px) {
+  .faixa-destinos { padding: 2.2rem 0 1.8rem; }
+  .faixa-destinos-linha {
+    display: grid; grid-template-columns: repeat(var(--n, 8), minmax(0, 1fr)); gap: clamp(.8rem, 2vw, 2rem);
+    max-width: none; margin: 0 auto; overflow: visible; padding: 1.4rem clamp(1rem, 4vw, 3rem) .6rem;
+  }
+  .bolinha-destino { width: auto; }
+  .bolinha-foto { width: clamp(96px, 10vw, 210px); height: clamp(96px, 10vw, 210px); padding: 4px; }
+  .bolinha-nome { font-size: clamp(.85rem, .9vw, 1.2rem); }
+}
+
+/* ===== v0.12.0: rodapé completo ===== */
+.rodape { display: block; padding: 3rem clamp(1rem, 4vw, 3rem) 6rem; }
+.rodape-colunas { display: grid; grid-template-columns: 1.1fr 1fr 1.2fr 1fr; gap: 2rem; max-width: 1200px; margin: 0 auto; }
+.rodape-marca { display: flex; flex-direction: column; align-items: flex-start; gap: .2rem; }
+.rodape-marca p { color: #cfd7e3; font-size: .92rem; }
+.logo-rodape img { width: 104px; height: 104px; }
+.rodape-lista h3 { margin: 0 0 .8rem; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--sol); }
+.rodape-lista ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .45rem; }
+.rodape-lista a { color: #e6ebf2; text-decoration: none; font-size: .93rem; transition: color .2s; }
+.rodape-lista a:hover, .rodape-marca a:hover { color: var(--sol); }
+.rodape-parceiro { display: inline-block; margin-top: .9rem; color: var(--sol) !important; font-weight: 700; }
+.rodape-contato a { display: inline-flex; align-items: center; gap: .55rem; }
+.rodape-contato svg { color: var(--sol); flex: none; }
+.rodape-final { max-width: 1200px; margin: 2.4rem auto 0; padding-top: 1.6rem; border-top: 1px solid rgba(255, 255, 255, .12); text-align: center; }
+.rodape-frase { font-family: "Segoe Script", "Brush Script MT", "Snell Roundhand", cursive; font-style: italic; font-size: clamp(1.15rem, 2.2vw, 1.5rem); color: #fff; margin: 0 0 .8rem !important; }
+.rodape-final .aviso-rodape, .rodape-final .copy { text-align: center; }
+@media (max-width: 860px) {
+  .rodape-colunas { grid-template-columns: 1fr 1fr; gap: 1.8rem 1.2rem; }
+  .rodape-marca { grid-column: 1 / -1; align-items: center; text-align: center; }
+  .rodape-lista:last-child { grid-column: 1 / -1; }
+}
