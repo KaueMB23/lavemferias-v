@@ -24,19 +24,30 @@
     <button type="button" class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="menuTopo">☰</button>
   </header>`);
 
-  // v0.8.0: nas páginas com foto grande no topo (início e destinos), o topo fica
-  // transparente com a logo grande sobre a foto, e vira uma faixa branca ao rolar.
+  // v0.10.0: nas páginas com foto grande no topo (início e destinos), o topo começa
+  // transparente com a logo grande sobre a foto. Ao rolar, a faixa branca desce do alto
+  // e a logo vai encolhendo até virar a logo redonda, acompanhando a rolagem (--p de 0 a 1).
   if (pagina === "inicio" || pagina === "destinos") {
-    document.body.classList.add("topo-sobre-foto");
+    const corpo = document.body;
+    corpo.classList.add("topo-sobre-foto");
     const aviso = document.querySelector(".aviso-prototipo");
+    const semMovimento = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let agendado = false;
     const atualizar = () => {
+      agendado = false;
       const alturaAviso = aviso ? aviso.offsetHeight : 0;
-      document.body.style.setProperty("--altura-aviso", alturaAviso + "px");
-      document.body.classList.toggle("rolou", window.scrollY > alturaAviso + 10);
+      const y = window.scrollY;
+      const distancia = window.innerWidth <= 860 ? 160 : 240; // quanto rolar até a transição terminar
+      let p = Math.min(1, Math.max(0, y / distancia));
+      if (semMovimento.matches) p = y > 20 ? 1 : 0; // quem prefere menos movimento: troca direta
+      corpo.style.setProperty("--p", p.toFixed(3));
+      corpo.style.setProperty("--topo-top", Math.max(0, alturaAviso - y) + "px");
+      corpo.classList.toggle("rolou", p >= 1);
     };
+    const pedir = () => { if (!agendado) { agendado = true; requestAnimationFrame(atualizar); } };
     atualizar();
-    window.addEventListener("scroll", atualizar, { passive: true });
-    window.addEventListener("resize", atualizar);
+    window.addEventListener("scroll", pedir, { passive: true });
+    window.addEventListener("resize", pedir);
   }
 
   const menuBtn = document.getElementById("menuBtn");

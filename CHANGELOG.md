@@ -4,6 +4,13 @@ Regra: **antes de cada atualização**, gravar a versão atual com `./salvar-ver
 (cria uma cópia em `versoes/vX.Y.Z/`), adicionar a linha em `versoes/index.html`,
 e só então fazer as mudanças. Depois, subir o número em `VERSAO` (`js/dados.js`) e anotar abaixo.
 
+## v0.10.0 (11/12/2026)
+- Transição lisa do topo, acompanhando a rolagem (início e destinos):
+  - a faixa branca desce do alto aos poucos, em vez de aparecer de uma vez;
+  - a logo grande vai encolhendo e sumindo enquanto a logo redonda aparece crescendo e girando de leve no mesmo lugar;
+  - o menu passa do branco para o escuro junto.
+- A transição termina depois de rolar 240 px no computador e 160 px no celular. Quem pede "menos movimento" no aparelho vê a troca direta.
+
 ## v0.9.0 (11/12/2026)
 - Sobre a foto da capa (início e destinos) a logo ficou maior (112 px no computador, 76 px no celular) e sem o selo branco atrás, só com uma sombra leve.
 - Quando a página rola, e nas páginas sem foto grande, o topo mostra a logo redonda (azul-marinho, como a foto de perfil do WhatsApp), com 64 px no computador e 50 px no celular.
