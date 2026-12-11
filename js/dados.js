@@ -17,7 +17,7 @@
  */
 
 // Versão atual do site (mostrada no rodapé). Veja CHANGELOG.md.
-const VERSAO = "v0.12.1";
+const VERSAO = "v0.12.2";
 
 // Logo oficial (servida pelo site atual). Se não carregar, o topo mostra o nome em texto.
 // Logo: cópia da imagem enviada pelo usuário em 11/12 (quadrado azul-marinho). Trocar pelo arquivo oficial quando chegar.

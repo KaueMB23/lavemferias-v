@@ -4,6 +4,9 @@ Regra: **antes de cada atualização**, gravar a versão atual com `./salvar-ver
 (cria uma cópia em `versoes/vX.Y.Z/`), adicionar a linha em `versoes/index.html`,
 e só então fazer as mudanças. Depois, subir o número em `VERSAO` (`js/dados.js`) e anotar abaixo.
 
+## v0.12.2 (11/12/2026)
+- Logo sobre a foto da capa um pouco maior e centralizada: de 112 para 140 px no computador e de 76 para 88 px no celular. Ao rolar ela continua encolhendo até a logo redonda.
+
 ## v0.12.1 (11/12/2026)
 - "Para onde vamos?": bolinhas um pouco menores no computador (de até 210 px para até 170 px) e título um pouco maior.
 - Rodapé: coluna da marca mais forte (logo maior, "Central de reservas & gestão hoteleira" em dourado, frase curta e link "Conheça a Lá Vem Férias"). "Seja nosso parceiro" virou um bloco em destaque embaixo de Atendimento, com "Tem uma pousada?" e botão dourado.
