@@ -51,10 +51,9 @@
     </div>
   </section>
 
-  <section class="faixa-confianca">
-    <div><strong id="nPousadas"></strong><span>hospedagens selecionadas</span></div>
-    <div><strong id="nDestinos"></strong><span>destinos</span></div>
-    <div><strong id="nEstados"></strong><span>estados: Bahia e Santa Catarina</span></div>
+  <section class="faixa-destinos" aria-label="Destinos">
+    <p class="sobretitulo dourado">Para onde vamos?</p>
+    <div class="faixa-destinos-linha" id="faixaDestinos"></div>
   </section>
 
   <section class="secao" id="pousadas">
@@ -124,9 +123,11 @@
   <script src="js/layout.js"></script>
   <script>
     // Contadores calculados dos dados (nunca mostram "0")
-    $("#nPousadas").textContent = POUSADAS.length;
-    $("#nDestinos").textContent = DESTINOS.length;
-    $("#nEstados").textContent = new Set(DESTINOS.map((d) => d.uf)).size;
+    $("#faixaDestinos").innerHTML = DESTINOS.map((d) => `
+      <a class="bolinha-destino" href="destino.html?id=${d.id}">
+        <span class="bolinha-foto"><i style="${fundoFoto(fotoDestino(d), d)}"></i></span>
+        <span class="bolinha-nome">${esc(d.nome)}</span>
+      </a>`).join("");
 
     // Links de WhatsApp e Instagram
     $("#zapSemResultado").href = linkWhatsApp();

@@ -93,14 +93,6 @@ img { max-width: 100%; }
   .busca label:first-child, .busca .btn { grid-column: 1 / -1; }
 }
 
-/* Faixa de confiança */
-.faixa-confianca {
-  display: flex; justify-content: center; gap: clamp(1rem, 6vw, 5rem); flex-wrap: wrap;
-  padding: 1.4rem 1rem; background: var(--mar-escuro); color: #fff; text-align: center;
-}
-.faixa-confianca div { display: flex; flex-direction: column; }
-.faixa-confianca strong { font-size: 1.5rem; color: var(--sol); }
-.faixa-confianca span { font-size: .9rem; opacity: .9; }
 
 /* Seções */
 .secao { padding: 3.5rem clamp(1rem, 4vw, 3rem); max-width: 1200px; margin: 0 auto; }
@@ -529,3 +521,70 @@ body.topo-sobre-foto .hero { padding-top: 12rem; }
   .logo-redonda { width: 50px; height: 50px; }
   body.topo-sobre-foto .hero { padding-top: 9.5rem; }
 }
+
+/* v0.10.1: no celular, legenda e pontinhos do carrossel centralizados */
+@media (max-width: 720px) {
+  .hero-rodape { flex-direction: column; align-items: center; }
+  .hero-pontos { margin: 0 auto; }
+}
+
+/* ===== v0.11.0 ===== */
+/* logo oficial: quadrado azul-marinho, mostrado em círculo */
+.logo-img, .logo-redonda { border-radius: 50%; object-fit: cover; aspect-ratio: 1; }
+body.topo-sobre-foto .topo .logo-img { width: auto; box-shadow: 0 6px 22px rgba(0, 0, 0, calc(.3 * (1 - var(--p)))); filter: none; }
+
+/* faixa "Para onde vamos?": bolinhas dos destinos */
+.faixa-destinos { background: var(--mar-escuro); color: #fff; padding: 1.6rem 0 1rem; text-align: center; }
+.faixa-destinos .sobretitulo { margin-bottom: .2rem; }
+.faixa-destinos-linha {
+  display: flex; gap: 1.4rem; overflow-x: auto; justify-content: safe center;
+  padding: 1.1rem clamp(1rem, 4vw, 3rem) .6rem; scroll-snap-type: x proximity; scrollbar-width: none;
+}
+.faixa-destinos-linha::-webkit-scrollbar { display: none; }
+.bolinha-destino { flex: 0 0 auto; width: 92px; display: flex; flex-direction: column; align-items: center; gap: .55rem; color: #fff; text-decoration: none; scroll-snap-align: center; }
+.bolinha-foto {
+  width: 80px; height: 80px; border-radius: 50%; padding: 3px; display: block; overflow: hidden;
+  background: linear-gradient(135deg, var(--sol), #f3d89a 50%, var(--sol));
+  transition: transform .55s cubic-bezier(.34, 1.56, .64, 1), box-shadow .55s ease;
+}
+.bolinha-foto i { display: block; width: 100%; height: 100%; border-radius: 50%; background-size: cover; background-position: center; border: 2px solid var(--mar-escuro); transition: transform .8s cubic-bezier(.22, 1, .36, 1); }
+.bolinha-nome { font-size: .85rem; font-weight: 600; line-height: 1.25; transition: color .3s; }
+.bolinha-destino:hover .bolinha-foto, .bolinha-destino:focus-visible .bolinha-foto { transform: translateY(-4px) scale(1.14); box-shadow: 0 10px 26px rgba(0, 0, 0, .35), 0 0 0 4px rgba(217, 164, 65, .25); }
+.bolinha-destino:hover .bolinha-foto i, .bolinha-destino:focus-visible .bolinha-foto i { transform: scale(1.12); }
+.bolinha-destino:hover .bolinha-nome, .bolinha-destino:focus-visible .bolinha-nome { color: var(--sol); }
+.bolinha-destino:active .bolinha-foto { transform: scale(.96); transition-duration: .15s; }
+@media (prefers-reduced-motion: reduce) { .bolinha-foto, .bolinha-foto i { transition: none; } }
+@media (max-width: 720px) {
+  .bolinha-destino { width: 76px; } .bolinha-foto { width: 66px; height: 66px; } .bolinha-nome { font-size: .78rem; }
+  .faixa-destinos-linha { gap: 1rem; justify-content: flex-start; }
+}
+
+/* menu: emojis só no menu do celular */
+.menu-emoji { display: none; }
+@media (max-width: 860px) {
+  /* topo do celular: ☰ à esquerda, logo no meio, "Conheça nossa gestão" à direita */
+  .topo { grid-template-columns: 1fr auto 1fr; }
+  .menu-btn { grid-column: 1; justify-self: start; }
+  .topo .menu, body.menu-aberto .topo .menu { display: contents; position: static; padding: 0; box-shadow: none; border: 0; background: none; }
+  .topo .menu-dir { display: flex; grid-column: 3; justify-self: end; }
+  .topo .menu-dir .btn-zap-mini { display: none !important; }
+  .topo .menu-dir .btn-gestao { display: inline-block; font-size: .74rem; line-height: 1.15; padding: .45rem .6rem; text-align: center; white-space: normal; max-width: 108px; margin: 0; color: #fff !important; border-radius: 10px; }
+  .btn-gestao .seta { display: none; }
+  .topo .menu-esq { display: none; }
+  body.menu-aberto .topo .menu-esq {
+    display: flex; flex-direction: column; gap: .2rem;
+    grid-column: 1 / -1; grid-row: 1; justify-self: stretch; border-radius: 0 0 16px 16px;
+    position: absolute; top: 100%; left: 0; right: 0; background: #fff;
+    border-bottom: 1px solid var(--borda); box-shadow: 0 14px 30px rgba(0, 0, 0, .12); padding: .6rem 1rem 1rem;
+    animation: menuDesce .35s cubic-bezier(.22, 1, .36, 1);
+  }
+  body.menu-aberto .topo .menu-esq a {
+    display: flex !important; align-items: center; gap: .8rem; padding: .85rem .8rem; border: 0; border-radius: 12px;
+    font-size: 1.08rem; font-weight: 600; color: var(--mar-escuro) !important; text-shadow: none !important; text-decoration: none;
+  }
+  body.menu-aberto .topo .menu-esq a::after { content: "›"; margin-left: auto; color: var(--sol); font-size: 1.4rem; line-height: 1; }
+  body.menu-aberto .topo .menu-esq a:active, body.menu-aberto .topo .menu-esq a[aria-current="page"] { background: #f6efe0; }
+  .menu-emoji { display: inline-grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: #f6efe0; font-size: 1.15rem; }
+}
+@keyframes menuDesce { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { body.menu-aberto .topo .menu-esq { animation: none; } }
