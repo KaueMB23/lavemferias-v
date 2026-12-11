@@ -4,6 +4,10 @@ Regra: **antes de cada atualização**, gravar a versão atual com `./salvar-ver
 (cria uma cópia em `versoes/vX.Y.Z/`), adicionar a linha em `versoes/index.html`,
 e só então fazer as mudanças. Depois, subir o número em `VERSAO` (`js/dados.js`) e anotar abaixo.
 
+## v0.11.1 (11/12/2026)
+- A página começa direto na foto da capa: a faixa amarela "Protótipo..." saiu do topo e foi para o rodapé.
+- O fundo branco do topo não aparece mais como uma meia barra branca no meio da rolagem: ele desce e vai ficando visível junto com a logo virando redonda.
+
 ## v0.11.0 (11/12/2026)
 - Faixa de números (9 hospedagens / 8 destinos / 2 estados) trocada por "Para onde vamos?": bolinhas com a foto dos 8 destinos, que levam à página de cada um. Ao passar o mouse, a bolinha cresce com um leve "pulo" e a foto dá zoom. No celular dá para arrastar para o lado.
 - Logo oficial (quadrado azul-marinho) agora aparece recortada em círculo, sobre a foto e no topo branco. Se ela não carregar, entra a cópia provisória do WhatsApp.

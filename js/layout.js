@@ -9,7 +9,6 @@
   const zap = linkWhatsApp();
 
   document.body.insertAdjacentHTML("afterbegin", `
-  <div class="aviso-prototipo">Protótipo: preços, avaliações e fotos são exemplos provisórios.</div>
   <header class="topo">
     <div class="menu" id="menuTopo">
       <nav class="menu-esq" aria-label="Menu principal">
@@ -73,6 +72,7 @@
       <p><a id="zapRodape" target="_blank" rel="noopener" href="${zap}">WhatsApp (73) 99922-2098</a></p>
       <p><a target="_blank" rel="noopener" href="${INSTAGRAM}">Instagram @lavemferias</a></p>
     </div>
+    <p class="aviso-rodape">Protótipo: preços, avaliações e fotos são exemplos provisórios.</p>
     <p class="copy">© ${new Date().getFullYear()} Lá Vem Férias · ${VERSAO} · <a href="versoes/">versões anteriores</a></p>
   </footer>
   <a class="zap-flutuante" target="_blank" rel="noopener" href="${zap}" aria-label="Falar no WhatsApp">
