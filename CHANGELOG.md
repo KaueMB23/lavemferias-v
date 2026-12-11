@@ -8,6 +8,7 @@ e só então fazer as mudanças. Depois, subir o número em `VERSAO` (`js/dados.
 - "Para onde vamos?" no computador: as bolinhas dos destinos ficaram maiores (crescem com a tela, até 210 px) e distribuídas por toda a largura da faixa. No celular continua a fileira que arrasta para o lado.
 - Topo: saiu o botão verde "WhatsApp"; fica só o botão redondo flutuante no canto de baixo.
 - Capa: saiu a frase "Seja parceiro Lá Vem Férias... Seja nosso parceiro →" embaixo da busca (o acesso continua em "Conheça nossa gestão").
+- Logo sobre a foto com os cantos levemente arredondados (continua virando redonda ao rolar).
 
 ## v0.11.4 (11/12/2026)
 - Rodapé: o nome "Lá Vem Férias" em texto foi trocado pela logo redonda, com um aro dourado.
