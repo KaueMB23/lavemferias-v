@@ -776,3 +776,18 @@ body.logo-giro.topo-sobre-foto .topo .logo-img { border-radius: calc(14% + 36% *
 @media (max-width: 720px) { .faixa-parceiros .sobretitulo { font-size: 1rem; } }
 .faixa-parceiros .sobretitulo { color: #0b2340; font-size: 1.35rem; }
 @media (max-width: 720px) { .faixa-parceiros .sobretitulo { font-size: 1.1rem; } }
+/* dev v0.20.0: contato da página de parceiro */
+.b2b-icones { list-style: none; padding: 0; margin: 1.4rem 0 0; display: grid; gap: 1.1rem; }
+.b2b-icones li { display: flex; gap: .9rem; align-items: flex-start; }
+.b2b-icones svg { flex: none; padding: .55rem; width: 48px; height: 48px; border-radius: 14px; background: #0b2340; box-sizing: border-box; }
+.b2b-icones strong { display: block; color: #0b2340; font-size: 1.05rem; }
+.b2b-icones span { color: var(--cinza); }
+.campo-inteiro { grid-column: 1 / -1; }
+.campo-inteiro small { font-weight: 400; text-transform: none; letter-spacing: 0; }
+.btn-com-icone { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; width: 100%; }
+.b2b-proximos { list-style: none; counter-reset: pp; padding: 0; margin: 1rem 0 .3rem; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .3rem .5rem; font-size: .85rem; color: var(--cinza); }
+.b2b-proximos li { counter-increment: pp; display: inline-flex; align-items: center; gap: .35rem; }
+.b2b-proximos li::before { content: counter(pp); width: 1.3rem; height: 1.3rem; display: grid; place-items: center; border-radius: 50%; background: #dca94e; color: #0b2340; font-weight: 800; font-size: .75rem; }
+.b2b-proximos li + li::after { content: none; }
+.b2b-proximos li:not(:last-child)::after { content: "→"; margin-left: .3rem; color: #dca94e; }
+.b2b-prazo { text-align: center; font-size: .8rem; color: var(--cinza); margin: 0; }
