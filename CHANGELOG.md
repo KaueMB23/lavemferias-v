@@ -4,6 +4,10 @@ Regra: **antes de cada atualização**, gravar a versão atual com `./salvar-ver
 (cria uma cópia em `versoes/vX.Y.Z/`), adicionar a linha em `versoes/index.html`,
 e só então fazer as mudanças. Depois, subir o número em `VERSAO` (`js/dados.js`) e anotar abaixo.
 
+## dev v0.21.0 (12/12/2026, só no dev)
+- Parceiro, "Quatro especialidades" (06/09): os 4 cartões viraram um CICLO. Os pilares ficam em volta de um círculo com setas douradas em sequência e "Vender melhor" no centro. Ao passar o mouse ou tocar num pilar, a descrição aparece ao lado; sem interação, o destaque gira sozinho a cada 4 s (parado com "reduzir movimento").
+- No celular vira uma linha do tempo vertical com as descrições abertas e "↻ e o ciclo recomeça" no fim.
+
 ## dev v0.20.2 (12/12/2026, só no dev)
 - Parceiro: ícone de "Com parceria" virou um aperto de mãos claro (uma mão apertando a outra), no mesmo traço dourado.
 - Voltou o "09 / 09" em "Seu próximo passo" (é a última das 9 etapas da página).
