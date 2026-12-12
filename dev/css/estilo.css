@@ -913,3 +913,11 @@ body.topo-sobre-foto .topo::before { display: none; }
   body.menu-aberto .topo .menu-esq { left: .6rem; right: .6rem; top: calc(100% + .3rem); border-radius: 18px; box-shadow: 0 14px 30px rgba(0, 0, 0, .16); border: 0; }
   body.topo-sobre-foto.menu-aberto { --ilha: 1; }
 }
+
+/* ===== dev v0.24.0: logos oficiais (Reservas e Gestão) ===== */
+/* rodapé: a marca completa (sol + ondas + nome), com fundo transparente sobre o azul-marinho */
+.logo-rodape-marca img { width: 230px; height: auto; border-radius: 0; box-shadow: none; object-fit: contain; aspect-ratio: auto; margin-bottom: .4rem; }
+@media (max-width: 860px) { .logo-rodape-marca img { width: 210px; margin: 0 auto .4rem; } }
+/* parceiro: logo de Gestão no alto do bloco azul */
+.b2b-logo-gestao { display: block; width: clamp(200px, 24vw, 290px); height: auto; margin: 0 0 1.4rem -.4rem; }
+@media (max-width: 720px) { .b2b-logo-gestao { margin: 0 auto 1.2rem; } }

@@ -4,6 +4,14 @@ Regra: **antes de cada atualização**, gravar a versão atual com `./salvar-ver
 (cria uma cópia em `versoes/vX.Y.Z/`), adicionar a linha em `versoes/index.html`,
 e só então fazer as mudanças. Depois, subir o número em `VERSAO` (`js/dados.js`) e anotar abaixo.
 
+## dev v0.24.0 (12/12/2026, só no dev)
+- Logos oficiais aplicadas (enviadas pelo pai). São duas: **Reservas** (público final, frase "Onde cada viagem se transforma em uma história única.") e **Gestão** (parceiros, frase "Gestão estratégica que transforma ocupação em lucro.").
+- Capa: o quadrado azul-marinho agora é a logo de Reservas, recortada da imagem de 1024 px (bem mais nítida que a anterior, que vinha de um print).
+- Topo ao rolar: a logo redonda mostra só o símbolo (sol + ondas), que fica legível mesmo pequeno.
+- Rodapé: a marca completa com fundo transparente (sem o quadrado), e a frase do fim virou "Onde cada viagem se transforma em uma história única.". Na página de parceiro a frase continua a de gestão.
+- Parceiro: logo de Gestão (com a frase) no alto do bloco azul.
+- Arquivos novos em img/: logo-reservas.webp, logo-gestao.webp, logo-simbolo.webp, logo-reservas-marca.webp, logo-gestao-transparente.webp. O fundo transparente foi calculado a partir do azul-marinho: serve para fundo escuro. Para fundo branco, precisa do arquivo original do designer.
+
 ## dev v0.23.0 (12/12/2026, só no dev)
 - Topo em "ilhas" flutuantes (todas as páginas): saiu a faixa branca de ponta a ponta. Agora há uma pílula branca com Destinos, Hospedagens e Quem somos à esquerda, a logo redonda sozinha no centro (com anel branco) e o botão "Conheça nossa gestão" numa pílula à direita. Cada uma tem sombra leve e desfoque, e a página aparece entre elas.
 - Nas páginas com foto (início e destinos), as ilhas se formam aos poucos com a rolagem, junto com o giro da logo. Nas outras, já ficam formadas.

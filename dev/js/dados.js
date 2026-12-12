@@ -17,7 +17,7 @@
  */
 
 // Versão atual do site (mostrada no rodapé). Veja CHANGELOG.md.
-const VERSAO = "v0.23.0-dev";
+const VERSAO = "v0.24.0-dev";
 // Qual ambiente é este: "teste" (raiz do site) ou "dev" (pasta dev/, ideias em teste). Os scripts trocam sozinhos.
 const AMBIENTE = "dev";
 // Animação da logo do topo ao rolar: "suave" (encolhe e arredonda) ou "giro" (volta completa virando círculo).
@@ -33,13 +33,17 @@ const MAPA_SIMBOLOS = true;
 const PARCEIRO_PASSOS = ["Você envia", "A gente conversa", "Proposta sob medida"];
 const PARCEIRO_PRAZO = "Respondemos em até 24 h";
 
-// Logo oficial (servida pelo site atual). Se não carregar, o topo mostra o nome em texto.
-// Logo: cópia da imagem enviada pelo usuário em 11/12 (quadrado azul-marinho). Trocar pelo arquivo oficial quando chegar.
-const LOGO = "../img/logo.webp";
-// Logo redonda do topo quando a página rola (e nas páginas sem foto grande).
-// A logo é um quadrado azul-marinho; recortada em círculo ela vira a logo redonda.
-// Se ela não carregar, entra a cópia provisória recortada do WhatsApp (img/logo-redonda.webp).
-const LOGO_REDONDA = LOGO;
+// Logos oficiais (enviadas pelo pai em 12/12/2026). São duas:
+// Reservas (público final), com a frase "Onde cada viagem se transforma em uma história única."
+// Gestão (parceiros/B2B), com a frase "Gestão estratégica que transforma ocupação em lucro."
+// Recortadas das imagens de 1024 px; o fundo transparente foi calculado a partir do azul-marinho
+// (funciona sobre fundo escuro). Trocar pelos arquivos originais do designer quando chegarem.
+const LOGO = "../img/logo-reservas.webp";              // quadrado azul-marinho sobre a foto da capa
+const LOGO_REDONDA = "../img/logo-simbolo.webp";       // só o símbolo (sol + ondas), vira círculo no topo
+const LOGO_MARCA = "../img/logo-reservas-marca.webp";  // transparente, sem a frase (rodapé)
+// Logo de gestão (transparente, com a frase): ../img/logo-gestao-transparente.webp, no topo de parceiro.html.
+const FRASE_RESERVAS = "Onde cada viagem se transforma em uma história única.";
+const FRASE_GESTAO = "Gestão estratégica que transforma ocupação em lucro.";
 
 // Ofertas, copiadas do site atual (lavemferias.com.br). Sem data de validade informada.
 const OFERTAS = [
