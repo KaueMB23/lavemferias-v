@@ -749,3 +749,5 @@ body.logo-giro.topo-sobre-foto .topo .logo-img { border-radius: calc(14% + 36% *
 @keyframes mapaTroca { from { opacity: 0; transform: scale(.98); } to { opacity: 1; transform: none; } }
 .mapa-estado-mar { fill: #1c4a7a; opacity: .35; }
 @media (prefers-reduced-motion: reduce) { .mapa-caixa.troca { animation: none; } }
+.passos-duvida { text-align: center; margin: 1.2rem 0 0; color: var(--cinza); font-size: .95rem; }
+.passos-duvida a { color: var(--mar); font-weight: 700; }

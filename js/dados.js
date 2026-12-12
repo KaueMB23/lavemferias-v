@@ -17,11 +17,13 @@
  */
 
 // Versão atual do site (mostrada no rodapé). Veja CHANGELOG.md.
-const VERSAO = "v0.14.2";
+const VERSAO = "v0.18.0";
 // Qual ambiente é este: "teste" (raiz do site) ou "dev" (pasta dev/, ideias em teste). Os scripts trocam sozinhos.
 const AMBIENTE = "teste";
 // Animação da logo do topo ao rolar: "suave" (encolhe e arredonda) ou "giro" (volta completa virando círculo).
 const ANIMACAO_LOGO = "giro";
+// Onda da logo usada como divisória: "A" simples, "B" com linha dourada, "C" três camadas (teste com ?onda=A no endereço).
+const ONDA = "B";
 
 // Logo oficial (servida pelo site atual). Se não carregar, o topo mostra o nome em texto.
 // Logo: cópia da imagem enviada pelo usuário em 11/12 (quadrado azul-marinho). Trocar pelo arquivo oficial quando chegar.
@@ -43,8 +45,13 @@ const INSTAGRAM = "https://instagram.com/lavemferias";
 
 // DESTINOS: o texto "Conheça ..." (paragrafos + convite) é o texto real enviado pelo seu pai (PDF de ajustes, out/2026).
 // "quandoIr" e "passeios" foram escritos para o protótipo: confirmar.
+// Nome do estado de cada sigla (aparece na página do destino). Destino de um estado novo: acrescente aqui.
+const UF_NOME = { BA: "Bahia", SC: "Santa Catarina", RJ: "Rio de Janeiro" };
+
+// DESTINOS: "coord" = [longitude, latitude], usada no mapa ilustrado (pega no Google Maps).
+// Um destino só aparece no site se tiver pelo menos uma hospedagem ativa.
 const DESTINOS = [
-  { id: "porto-seguro", nome: "Porto Seguro", uf: "BA", cor: ["#0e7c86", "#f2c46d"],
+  { id: "porto-seguro", coord: [-39.06, -16.44], nome: "Porto Seguro", uf: "BA", cor: ["#0e7c86", "#f2c46d"],
     resumo: "Praias animadas, barracas famosas e muita história.",
     paragrafos: [
       "Um dos destinos mais encantadores do litoral sul da Bahia, Porto Seguro reúne praias paradisíacas, águas mornas, extensos coqueirais e uma riqueza histórica e cultural que faz da cidade um dos lugares mais visitados do Brasil. Considerada um dos berços da história brasileira, a região combina natureza exuberante, tradição, alegria e a hospitalidade única do povo baiano.",
@@ -54,7 +61,7 @@ const DESTINOS = [
     convite: "Porto Seguro é um convite para descobrir a história do Brasil, celebrar a vida e viver experiências inesquecíveis em um dos destinos mais vibrantes e encantadores da Bahia.",
     quandoIr: "Ano todo. Setembro a março tem mais sol; julho e réveillon são os mais cheios.",
     passeios: ["Cidade Alta", "Passarela do Descobrimento", "Praia de Taperapuã", "Praia do Mutá", "Coroa Vermelha", "Passeio de escuna"] },
-  { id: "arraial-dajuda", nome: "Arraial d'Ajuda", uf: "BA", cor: ["#1b6f8f", "#f4a259"],
+  { id: "arraial-dajuda", coord: [-39.07, -16.5], nome: "Arraial d'Ajuda", uf: "BA", cor: ["#1b6f8f", "#f4a259"],
     resumo: "Vila charmosa, falésias e praias de água clara.",
     paragrafos: [
       "Um dos destinos mais charmosos do litoral sul da Bahia, Arraial d'Ajuda encanta com suas praias paradisíacas, falésias coloridas, mar de águas cristalinas e uma atmosfera que combina natureza, cultura e sofisticação.",
@@ -64,7 +71,7 @@ const DESTINOS = [
     convite: "Arraial d'Ajuda é um convite para desacelerar, explorar novos sabores e viver experiências únicas em um dos cenários mais encantadores da Bahia.",
     quandoIr: "Setembro a abril. No inverno o mar fica mais agitado.",
     passeios: ["Rua do Mucugê", "Praia de Pitinga", "Praia do Taípe", "Centro Histórico", "Mirantes"] },
-  { id: "imbassai", nome: "Imbassaí", uf: "BA", cor: ["#2a9d8f", "#e9c46a"],
+  { id: "imbassai", coord: [-38.0, -12.5], nome: "Imbassaí", uf: "BA", cor: ["#2a9d8f", "#e9c46a"],
     resumo: "Encontro do rio com o mar, perfeito para famílias.",
     paragrafos: [
       "Um dos destinos mais encantadores do litoral norte da Bahia, Imbassaí conquista visitantes com suas praias paradisíacas, extensos coqueirais, dunas e o encontro das águas do rio com o mar. Cercada pela natureza exuberante, a vila oferece uma atmosfera de tranquilidade, charme e beleza natural, ideal para quem busca descanso e experiências autênticas.",
@@ -74,7 +81,7 @@ const DESTINOS = [
     convite: "Imbassaí é um convite para desacelerar, se conectar com a natureza e descobrir um dos refúgios mais charmosos e preservados do litoral baiano.",
     quandoIr: "Setembro a março, com menos chuva.",
     passeios: ["Rio Imbassaí", "Encontro do rio com o mar", "Dunas", "Passeio de bicicleta", "Praia do Forte"] },
-  { id: "ilha-de-boipeba", nome: "Ilha de Boipeba", uf: "BA", cor: ["#06808a", "#a8e0d1"],
+  { id: "ilha-de-boipeba", coord: [-38.95, -13.62], nome: "Ilha de Boipeba", uf: "BA", cor: ["#06808a", "#a8e0d1"],
     resumo: "Ilha sem carros, piscinas naturais e sossego total.",
     paragrafos: [
       "Um verdadeiro paraíso preservado no litoral sul da Bahia, a Ilha de Boipeba encanta com suas praias paradisíacas, águas cristalinas, extensos coqueirais e uma atmosfera de tranquilidade. Cercada por manguezais e pela exuberante Mata Atlântica, a ilha é o destino ideal para quem deseja se desconectar da rotina e viver experiências autênticas em contato com a natureza.",
@@ -84,7 +91,7 @@ const DESTINOS = [
     convite: "Boipeba é um convite para desacelerar, descobrir a essência da Bahia e viver dias inesquecíveis em um dos destinos mais encantadores do Brasil.",
     quandoIr: "Setembro a março. Confira a tábua de marés para as piscinas naturais.",
     passeios: ["Piscinas naturais de Moreré", "Praia da Cueira", "Tassimirim e Bainema", "Passeio de barco", "Pôr do sol na Boca da Barra"] },
-  { id: "chapada-diamantina", nome: "Chapada Diamantina", uf: "BA", cor: ["#5f7a3a", "#d9a05b"],
+  { id: "chapada-diamantina", coord: [-41.39, -12.56], nome: "Chapada Diamantina", uf: "BA", cor: ["#5f7a3a", "#d9a05b"],
     resumo: "Cachoeiras, trilhas e o centrinho histórico de Lençóis.",
     paragrafos: [
       "Um dos destinos mais fascinantes do interior da Bahia, a Chapada Diamantina encanta com suas montanhas imponentes, cachoeiras exuberantes, cânions, grutas e piscinas naturais de águas cristalinas. Um verdadeiro paraíso para quem busca aventura, natureza e experiências inesquecíveis.",
@@ -94,7 +101,7 @@ const DESTINOS = [
     convite: "A Chapada Diamantina é um convite para explorar, se reconectar com a natureza e descobrir um dos tesouros mais extraordinários do Brasil.",
     quandoIr: "Abril a outubro, com menos chuva nas trilhas. Na época de chuva as cachoeiras ficam mais cheias.",
     passeios: ["Cachoeira da Fumaça", "Morro do Pai Inácio", "Gruta da Pratinha", "Poço Azul", "Poço Encantado"] },
-  { id: "guarajuba", nome: "Guarajuba", uf: "BA", cor: ["#1d7fa6", "#f6d186"],
+  { id: "guarajuba", coord: [-38.06, -12.66], nome: "Guarajuba", uf: "BA", cor: ["#1d7fa6", "#f6d186"],
     resumo: "Mar calmo e piscinas naturais pertinho de Salvador.",
     paragrafos: [
       "Um dos destinos mais encantadores do litoral norte da Bahia, Guarajuba conquista visitantes com suas praias de areia clara, águas mornas e cristalinas, extensos coqueirais e paisagens tropicais de rara beleza. Localizada no município de Camaçari, na famosa Costa dos Coqueiros, a região combina tranquilidade, natureza e uma atmosfera sofisticada, sendo ideal para quem busca descanso e momentos inesquecíveis à beira-mar.",
@@ -104,7 +111,7 @@ const DESTINOS = [
     convite: "Guarajuba é um convite para desacelerar, contemplar o mar e viver experiências especiais em um dos destinos mais charmosos e paradisíacos da Bahia.",
     quandoIr: "Setembro a março.",
     passeios: ["Piscinas naturais", "Caminhada pela orla", "Esportes aquáticos", "Itacimirim", "Praia do Forte"] },
-  { id: "praia-de-santo-antonio", nome: "Praia de Santo Antônio", uf: "BA", cor: ["#22808d", "#efc88b"],
+  { id: "praia-de-santo-antonio", coord: [-37.93, -12.43], nome: "Praia de Santo Antônio", uf: "BA", cor: ["#22808d", "#efc88b"],
     resumo: "Praia tranquila do litoral norte, longe da agitação.",
     paragrafos: [
       "Um verdadeiro refúgio de tranquilidade no litoral norte da Bahia, a Praia de Santo Antônio encanta com suas extensas faixas de areia clara, dunas, coqueiros e paisagens naturais preservadas. Localizada no município de Mata de São João, na charmosa Costa dos Coqueiros, é um destino perfeito para quem deseja fugir da agitação e descobrir um dos cenários mais autênticos do litoral baiano.",
@@ -114,7 +121,7 @@ const DESTINOS = [
     convite: "A Praia de Santo Antônio é um convite para viver a simplicidade, contemplar a natureza e descobrir um dos refúgios mais tranquilos e charmosos da Bahia.",
     quandoIr: "Setembro a março.",
     passeios: ["Dunas", "Caminhadas à beira-mar", "Piscinas naturais na maré baixa", "Imbassaí", "Costa do Sauípe"] },
-  { id: "praia-do-rosa", nome: "Praia do Rosa", uf: "SC", cor: ["#3d5a80", "#ee9b8f"],
+  { id: "praia-do-rosa", coord: [-48.64, -28.13], nome: "Praia do Rosa", uf: "SC", cor: ["#3d5a80", "#ee9b8f"],
     resumo: "Dunas, lagoas e uma das baías mais bonitas do Sul.",
     paragrafos: [
       "Um dos destinos mais encantadores do litoral de Santa Catarina, a Praia do Rosa conquista visitantes com suas paisagens deslumbrantes, praias cercadas por morros verdes, lagoas e uma natureza exuberante. Localizada no município de Imbituba, a região combina charme, tranquilidade e uma atmosfera sofisticada e descontraída, sendo um dos refúgios mais desejados do sul do Brasil.",
@@ -123,7 +130,11 @@ const DESTINOS = [
     ],
     convite: "A Praia do Rosa é um convite para viver a natureza, descobrir novos sabores e desfrutar de momentos inesquecíveis em um dos destinos mais charmosos e surpreendentes do Brasil.",
     quandoIr: "Dezembro a março para praia; julho a novembro para ver baleias.",
-    passeios: ["Trilhas com mirantes", "Lagoa do Meio", "Observação de baleias", "Rosa Norte e Rosa Sul", "Surfe"] },
+    passeios: ["Trilhas com mirantes", "Lagoa do Meio", "Observação de baleias", "Rosa Norte e Rosa Sul", "Surfe"] },,
+  // NOVO (12/12, cartão de visita airgo.bio/lavemferias). Texto provisório: falta o texto do pai sobre o Sana.
+  { id: "sana", nome: "Sana", uf: "RJ", cor: ["#2f6b4f", "#dca94e"], coord: [-42.07, -22.32],
+    resumo: "Vila de serra em Macaé, entre rios, trilhas e cachoeiras.",
+    provisorio: true },
 ];
 // Destinos sempre em ordem alfabética (faixa "Para onde vamos?", "Escolha o destino ideal...", busca e "outros destinos").
 DESTINOS.sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
@@ -161,7 +172,7 @@ const CAPAS = [
 const POUSADAS = [
   {
     id: "pousada-gauleses", nome: "Pousada Gauleses", destino: "praia-do-rosa", categorias: ["cafe", "grupos"],
-    motor: "https://book.omnibees.com/hotelresults?c=10242&q=19444",
+    reserva: { tipo: "omnibees", link: "https://book.omnibees.com/hotelresults?c=10242&q=19444" },
     precoDesde: 420, capacidade: 5, nota: 4.9,
     acomodacao: "Suítes para 2, 3, 4 e 5 pessoas",
     chamada: "Suítes aconchegantes, piscina aquecida e jacuzzi no Rosa.",
@@ -184,7 +195,7 @@ const POUSADAS = [
   },
   {
     id: "chale-paraiso-do-arraial", nome: "Chalés Paraíso do Arraial", destino: "arraial-dajuda", categorias: ["cafe", "pet", "casas"],
-    motor: "https://hbook.hsystem.com.br/Booking?companyId=69c2844df815c7fca5412180",
+    reserva: { tipo: "hsystem", link: "https://hbook.hsystem.com.br/Booking?companyId=69c2844df815c7fca5412180" },
     precoDesde: 290, capacidade: 3, nota: 4.8,
     acomodacao: "Até 3 pessoas · 30 m²",
     chamada: "Chalés privativos no verde, com café da manhã na varanda.",
@@ -204,7 +215,7 @@ const POUSADAS = [
   },
   {
     id: "villa-do-cajueiro", nome: "Villa do Cajueiro", destino: "imbassai", categorias: ["cozinha"],
-    motor: "https://hbook.hsystem.com.br/Booking?companyId=68b5ee8fa9480727f2a94f66",
+    reserva: { tipo: "hsystem", link: "https://hbook.hsystem.com.br/Booking?companyId=68b5ee8fa9480727f2a94f66" },
     precoDesde: 260, capacidade: 3, nota: 4.8,
     acomodacao: "Lofts e suítes para até 3 pessoas",
     chamada: "Lofts com cozinha e piscina, cercados pelo verde.",
@@ -225,7 +236,7 @@ const POUSADAS = [
   },
   {
     id: "pousada-mar-a-vista", nome: "Pousada Mar à Vista", destino: "ilha-de-boipeba", categorias: ["cafe"],
-    motor: "https://hbook.hsystem.com.br/Booking?companyId=67a279d6f90182ae44ebd555",
+    reserva: { tipo: "hsystem", link: "https://hbook.hsystem.com.br/Booking?companyId=67a279d6f90182ae44ebd555" },
     precoDesde: 350, capacidade: 3, nota: 4.9,
     acomodacao: "Suítes duplas e triplas",
     chamada: "Em frente ao cais de chegada, com vista para o mar.",
@@ -247,6 +258,7 @@ const POUSADAS = [
     fotos: ["pousadas/pousada-mar-a-vista-1.webp", "pousadas/pousada-mar-a-vista-2.webp", "pousadas/pousada-mar-a-vista-3.webp", "pousadas/pousada-mar-a-vista-4.webp", "pousadas/pousada-mar-a-vista-5.webp"],
   },
   {
+    reserva: { tipo: "ayrton" },  // link do Ayrton ainda não saiu: enquanto isso, WhatsApp
     id: "casa-do-renato", nome: "Casa do Renato Lençóis", destino: "chapada-diamantina", categorias: ["casas", "cozinha", "grupos"],
     precoDesde: 380, capacidade: 6, nota: 4.9,
     acomodacao: "Casa de 3 quartos · até 6 pessoas",
@@ -267,6 +279,7 @@ const POUSADAS = [
     fotos: ["pousadas/casa-do-renato-1.webp", "pousadas/casa-do-renato-2.webp", "pousadas/casa-do-renato-3.webp", "pousadas/casa-do-renato-4.webp", "pousadas/casa-do-renato-5.webp"],
   },
   {
+    reserva: { tipo: "ayrton" },  // link do Ayrton ainda não saiu: enquanto isso, WhatsApp
     id: "casa-rosado", nome: "Casa Rosado Guest House", destino: "guarajuba", categorias: ["pe-na-areia", "casas", "grupos"],
     precoDesde: 330, capacidade: 6, capacidadeExemplo: true, nota: 4.8,
     acomodacao: "Suítes privativas",
@@ -287,7 +300,7 @@ const POUSADAS = [
   },
   {
     id: "pousada-praia-de-santo-antonio", nome: "Pousada Praia de Santo Antônio", destino: "praia-de-santo-antonio", categorias: ["pe-na-areia", "cozinha"],
-    motor: "https://hbook.hsystem.com.br/Booking?companyId=6a5f816abc6bbe7651440378",
+    reserva: { tipo: "hsystem", link: "https://hbook.hsystem.com.br/Booking?companyId=6a5f816abc6bbe7651440378" },
     precoDesde: 280, capacidade: 4, nota: 4.7,
     acomodacao: "Studios para até 4 pessoas",
     chamada: "Studios com cozinha, à beira-mar.",
@@ -308,7 +321,7 @@ const POUSADAS = [
   },
   {
     id: "pousada-sky-dream", nome: "Pousada Sky Dream", destino: "porto-seguro", categorias: ["pe-na-areia", "cafe", "pet"],
-    motor: "https://hbook.hsystem.com.br/Booking?companyId=6a734bd992614a621dc3b691",
+    reserva: { tipo: "hsystem", link: "https://hbook.hsystem.com.br/Booking?companyId=6a734bd992614a621dc3b691" },
     precoDesde: 310, capacidade: 3, nota: 4.8,
     acomodacao: "Suítes para até 3 pessoas",
     chamada: "Beira-mar na Praia do Mutá, com tema de aviação.",
@@ -331,8 +344,8 @@ const POUSADAS = [
   {
     // Os 4 apartamentos que apareciam soltos em Porto Seguro no site atual são do Mestre Lord:
     // agora aparecem só aqui, em "Acomodações" (capacidade de cada um a confirmar). Fotos do Mestre Lord ainda não chegaram.
-    id: "mestre-lord", nome: "Mestre Lord Apart Hotel", destino: "porto-seguro", categorias: ["cozinha", "pet", "grupos"],
-    motor: "https://hbook.hsystem.com.br/Booking?companyId=69e2356fca10327af5cfed81",
+    id: "mestre-lord", nome: "Mestre & Lord Apart Hotel", destino: "porto-seguro", categorias: ["cozinha", "pet", "grupos"],
+    reserva: { tipo: "hsystem", link: "https://hbook.hsystem.com.br/Booking?companyId=69e2356fca10327af5cfed81" },
     precoDesde: 450, capacidade: 6, nota: 4.7,
     acomodacao: "Apartamentos para até 6 pessoas",
     chamada: "Apartamentos com cozinha a 300 m da praia de Taperapuã.",
@@ -343,9 +356,9 @@ const POUSADAS = [
       { nome: "Apartamento 2 Quartos Varanda" },
       { nome: "Apartamento 3 Quartos Térreo" },
     ],
-    sobreTitulo: "Mestre Lord Apart Hotel – Porto Seguro | Bahia",
+    sobreTitulo: "Mestre & Lord Apart Hotel – Porto Seguro | Bahia",
     sobre: [
-      "Localizado na charmosa região de Taperapuã, em Porto Seguro, o **Mestre Lord Apart Hotel** combina conforto, praticidade e lazer em um dos destinos mais procurados do litoral baiano.",
+      "Localizado na charmosa região de Taperapuã, em Porto Seguro, o **Mestre & Lord Apart Hotel** combina conforto, praticidade e lazer em um dos destinos mais procurados do litoral baiano.",
       "A apenas 300 metros da praia, próximo às famosas barracas Axé Moi e Toa Toa, o empreendimento oferece apartamentos amplos e equipados com cozinha privativa, ideais para casais, famílias e grupos de amigos.",
       "Sua estrutura conta com piscina, jardim e uma agradável área gourmet, proporcionando momentos de descanso e descontração em um ambiente acolhedor.",
     ],
@@ -357,7 +370,111 @@ const POUSADAS = [
     },
     fotos: ["pousadas/mestre-lord-1.webp", "pousadas/mestre-lord-2.webp", "pousadas/mestre-lord-3.webp", "pousadas/mestre-lord-4.webp", "pousadas/mestre-lord-5.webp", "pousadas/mestre-lord-6.webp", "pousadas/mestre-lord-7.webp", "pousadas/mestre-lord-8.webp", "pousadas/mestre-lord-9.webp", "pousadas/mestre-lord-10.webp", "pousadas/mestre-lord-11.webp", "pousadas/mestre-lord-12.webp", "pousadas/mestre-lord-13.webp", "pousadas/mestre-lord-14.webp", "pousadas/mestre-lord-15.webp", "pousadas/mestre-lord-16.webp"],
   },
+  // ===== NOVAS (12/12): vieram do cartão de visita airgo.bio/lavemferias, não estavam no Drive. =====
+  // Textos resumidos do cartão; FOTOS são links para as fotos do cartão (trocar por arquivos em img/pousadas/ quando o pai mandar).
+  // Faltam com o pai: capacidade, preço, comodidades completas e motor de reservas (hoje vão para o WhatsApp, como no cartão).
+  {
+    reserva: { tipo: "ayrton" },  // link do Ayrton ainda não saiu: enquanto isso, WhatsApp
+    id: "casa-mae-imbassai", nome: "Casa Mãe", destino: "imbassai", categorias: ["casas", "cozinha", "grupos"],
+    acomodacao: "Casa com 3 suítes",
+    chamada: "Casa com piscina e 3 suítes, a poucos passos do mar.",
+    destaques: ["3 suítes", "Suíte com hidromassagem", "Piscina", "Área gourmet", "Fogueira"],
+    sobre: [
+      "A poucos passos do mar, na vila de Imbassaí, a **Casa Mãe** tem três suítes, uma delas com hidromassagem, e uma sala de pé-direito alto com janelões.",
+      "Do lado de fora, piscina, área gourmet e um espaço para fogueira completam a casa.",
+    ],
+    fotos: ["https://meuairgo.com.br/assets/uploads/images/catalog-products/produto-img-20260825-wa0020-20-10-2026-19-50.png", "https://meuairgo.com.br/assets/uploads/images/catalog-products/produto-img-20260825-wa0027-20-10-2026-19-50.png", "https://meuairgo.com.br/assets/uploads/images/catalog-products/produto-img-20260825-wa0015-20-10-2026-19-51.png", "https://meuairgo.com.br/assets/uploads/images/catalog-products/produto-img-20260825-wa0011-20-10-2026-19-51.png", "https://meuairgo.com.br/assets/uploads/images/catalog-products/produto-dbeac596-e043-4e71-9093-6ab235957bd4-20-10-2026-19-52.png"],
+  },
+  {
+    reserva: { tipo: "ayrton" },  // link do Ayrton ainda não saiu: enquanto isso, WhatsApp
+    id: "casa-filha-imbassai", nome: "Casa Filha", destino: "imbassai", categorias: ["casas", "cozinha"],
+    acomodacao: "Casa com 2 suítes",
+    chamada: "Duas suítes, lareira externa e espaço gourmet numa vila tranquila.",
+    destaques: ["2 suítes com ar-condicionado", "Lareira externa", "Espaço gourmet", "Praia a poucos minutos a pé"],
+    sobre: [
+      "Na vila preservada de Imbassaí, a **Casa Filha** tem duas suítes com ar-condicionado, lareira externa e espaço gourmet.",
+      "A praia fica a poucos minutos de caminhada.",
+    ],
+    fotos: ["https://meuairgo.com.br/assets/uploads/images/catalog-products/produto-img-20260825-wa0005-20-10-2026-19-43.png", "https://meuairgo.com.br/assets/uploads/images/catalog-products/produto-img-20260825-wa0003-20-10-2026-19-46.png", "https://meuairgo.com.br/assets/uploads/images/catalog-products/produto-ee6db810-6326-4c17-9070-909ffbdbb8fd-20-10-2026-19-47.png", "https://meuairgo.com.br/assets/uploads/images/catalog-products/produto-fea7b3d3-f7ba-4cd2-ba70-85d4f6e6cf68-20-10-2026-19-47.png", "https://meuairgo.com.br/assets/uploads/images/catalog-products/produto-6bb294ac-4a5f-48a5-8d65-bef0c957cc76-20-10-2026-19-47.png"],
+  },
+  // Da lista oficial do pai (12/12), ainda sem fotos nem textos: só nome e destino (o resto aparece "a confirmar").
+  { id: "village-da-mata", nome: "Village da Mata", destino: "arraial-dajuda" },
+  { id: "casa-brisa-do-mar", nome: "Casa Brisa do Mar", destino: "imbassai", categorias: ["casas"], reserva: { tipo: "ayrton" } },
+  {
+    // Fora da lista oficial do pai (12/12): escondido, mas guardado. Para voltar, apague a linha "ativa: false".
+    ativa: false,
+    id: "rancho-do-limao", nome: "Rancho do Limão", destino: "sana", categorias: ["casas", "cozinha", "grupos"],
+    acomodacao: "Duas casas rústicas: Casa da Montanha e Casa do Rio",
+    chamada: "Duas casas rústicas à beira do rio, com jacuzzi e pomar.",
+    destaques: ["À beira do rio", "Jacuzzi", "Lareira externa", "Mais de 25 árvores frutíferas", "Perto de trilhas e cachoeiras"],
+    quartos: [{ nome: "Casa da Montanha" }, { nome: "Casa do Rio" }],
+    sobre: [
+      "No Sana, na serra de Macaé (RJ), o **Rancho do Limão** é um terreno de 2.300 m² com mais de 25 árvores frutíferas, deck e gazebo à beira do rio, jacuzzi e lareira externa.",
+      "São duas casas rústicas, a Casa da Montanha e a Casa do Rio, perto de trilhas e cachoeiras.",
+    ],
+    fotos: ["https://meuairgo.com.br/assets/uploads/images/catalog-products/produto-imagemgerada-1791206657213-20-10-2026-19-55.png", "https://meuairgo.com.br/assets/uploads/images/catalog-products/produto-imagemgerada-1791207744497-20-10-2026-19-56.png", "https://meuairgo.com.br/assets/uploads/images/catalog-products/produto-imagemgerada-1791205026504-20-10-2026-19-56.png", "https://meuairgo.com.br/assets/uploads/images/catalog-products/produto-imagemgerada-1790814421421-20-10-2026-19-57.png", "https://meuairgo.com.br/assets/uploads/images/catalog-products/produto-imagemgerada-1791207222477-20-10-2026-19-57.png"],
+  },
 ];
+
+/*
+ * ===== COMO ADICIONAR OU RETIRAR UMA HOSPEDAGEM =====
+ * ADICIONAR: copie o modelo abaixo para dentro da lista POUSADAS e preencha. Só id, nome e destino são obrigatórios;
+ *   o resto pode ficar de fora (o site mostra "Valores sob consulta", "Capacidade a confirmar", fundo colorido sem foto...).
+ *   Destino novo: acrescente em DESTINOS (e o estado em UF_NOME). Filtros, busca, rodapé, esteira e mapa se atualizam sozinhos.
+ * RETIRAR por um tempo: coloque  ativa: false  (some de todo o site, mas os dados ficam guardados).
+ * RETIRAR de vez: apague o bloco { ... } dela.
+ *
+ *  {
+ *    id: "nome-sem-acento",            // vira o endereço: pousada.html?id=nome-sem-acento
+ *    nome: "Nome da Hospedagem",
+ *    destino: "imbassai",              // id de um destino da lista DESTINOS
+ *    categorias: ["cafe", "pet"],      // ids da lista CATEGORIAS (filtros)
+ *    reserva: { tipo: "hsystem", link: "https://..." },  // tipos: hsystem, omnibees, ayrton, proprio, whatsapp
+ *                                      // sem reserva (ou sem link), o botão vai para o WhatsApp
+ *    precoDesde: 300,                  // "a partir de R$ 300" (vitrine). Sem preço, o valor some e fica só o botão
+ *    capacidade: 4, nota: 4.8,
+ *    acomodacao: "Suítes para até 4 pessoas",
+ *    chamada: "Frase curta do cartão.",
+ *    destaques: ["Piscina", "Café da manhã"],
+ *    sobre: ["Parágrafo 1", "Parágrafo 2"], convite: "Frase final.",
+ *    comodidades: { principais: [], quarto: [], lazer: [] },
+ *    fotos: ["pousadas/nome-1.webp"],  // arquivos em img/pousadas/ ou links https://
+ *  },
+ */
+
+// Preenche o que faltar em cada hospedagem e destino, e tira do site o que estiver desativado.
+(function organizarDados() {
+  const ids = new Set(DESTINOS.map((d) => d.id));
+  const cats = new Set(CATEGORIAS.map((c) => c.id));
+  const ativas = POUSADAS.filter((p) => p.ativa !== false && (ids.has(p.destino) || console.warn(`[dados] ${p.nome}: destino "${p.destino}" não existe em DESTINOS`)));
+  ativas.forEach((p) => {
+    const d = DESTINOS.find((x) => x.id === p.destino);
+    p.categorias = (p.categorias || []).filter((c) => cats.has(c) || console.warn(`[dados] ${p.nome}: categoria "${c}" não existe`));
+    p.fotos = p.fotos || [];
+    p.destaques = p.destaques || [];
+    p.etiquetas = p.etiquetas || p.destaques.slice(0, 3);
+    p.sobre = p.sobre || [];
+    p.chamada = p.chamada || "";
+    p.acomodacao = p.acomodacao || (p.capacidade ? `Até ${p.capacidade} hóspedes` : "Capacidade a confirmar");
+    if (!p.reserva) p.reserva = p.motor ? { tipo: /omnibees/.test(p.motor) ? "omnibees" : "hsystem", link: p.motor } : { tipo: "whatsapp" };
+    p.sobreTitulo = p.sobreTitulo || `${p.nome} – ${d.nome} | ${UF_NOME[d.uf] || d.uf}`;
+  });
+  POUSADAS.splice(0, POUSADAS.length, ...ativas);
+  const comHospedagem = DESTINOS.filter((d) => d.sempreMostrar || POUSADAS.some((p) => p.destino === d.id));
+  comHospedagem.forEach((d) => {
+    d.paragrafos = d.paragrafos || [];
+    d.passeios = d.passeios || [];
+    d.quandoIr = d.quandoIr || "Fale com a gente pelo WhatsApp.";
+    d.resumo = d.resumo || "";
+    d.cor = d.cor || ["#0b2340", "#dca94e"];
+    // Destino sem foto própria usa a primeira foto de uma hospedagem dele.
+    if (!d.foto) {
+      const p = POUSADAS.find((x) => x.destino === d.id && x.fotos.length);
+      if (p && d.provisorio) d.foto = p.fotos[0];
+    }
+  });
+  DESTINOS.splice(0, DESTINOS.length, ...comHospedagem);
+})();
 
 // Depoimentos de EXEMPLO (trocar por avaliações reais de hóspedes)
 const AVALIACOES_EXEMPLO = [

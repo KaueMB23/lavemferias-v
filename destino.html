@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Destino · Lá Vem Férias</title>
-  <link rel="stylesheet" href="css/estilo.css?v=0.14.2">
+  <link rel="stylesheet" href="css/estilo.css?v=0.18.0">
 </head>
 <body data-pagina="destinos">
   <main id="pagina"></main>
 
-  <script src="js/dados.js?v=0.14.2"></script>
-  <script src="js/app.js?v=0.14.2"></script>
-  <script src="js/layout.js?v=0.14.2"></script>
+  <script src="js/dados.js?v=0.18.0"></script>
+  <script src="js/app.js?v=0.18.0"></script>
+  <script src="js/layout.js?v=0.18.0"></script>
   <script>
     const d = destinoPorId(new URLSearchParams(location.search).get("id"));
     const pagina = $("#pagina");
@@ -25,7 +25,7 @@
       pagina.innerHTML = `
       <section class="hero hero-destino foto" style="${fundoFoto(fotoDestino(d), d)}">
         <div class="hero-conteudo">
-          <p class="card-local hero-local">${d.uf === "BA" ? "Bahia" : "Santa Catarina"}</p>
+          <p class="card-local hero-local">${esc(UF_NOME[d.uf] || d.uf)}</p>
           <h1>${esc(d.nome)}</h1>
           <p>${esc(d.resumo)}</p>
         </div>
