@@ -4,6 +4,9 @@ Regra: **antes de cada atualização**, gravar a versão atual com `./salvar-ver
 (cria uma cópia em `versoes/vX.Y.Z/`), adicionar a linha em `versoes/index.html`,
 e só então fazer as mudanças. Depois, subir o número em `VERSAO` (`js/dados.js`) e anotar abaixo.
 
+## v0.14.1 (12/12/2026)
+- Correção: logo depois da publicação, o navegador podia juntar a página nova com o estilo antigo guardado no cache, e a esteira aparecia quebrada (bolinhas empilhadas em coluna). Agora os arquivos de estilo e script levam a versão no endereço (`?v=0.14.1`), então cada versão nova força o navegador a baixar tudo de novo.
+
 ## v0.14.0 (11/12/2026)
 - "Para onde vamos?" virou uma esteira contínua: as bolinhas dos destinos andam devagar para o lado, em loop sem fim (uma volta leva 70 s no computador e 45 s no celular), com as bordas se desfazendo suavemente.
 - Ela para quando o mouse passa por cima (e a bolinha continua crescendo) ou quando o dedo toca no celular; volta a andar 2,5 s depois de soltar.
