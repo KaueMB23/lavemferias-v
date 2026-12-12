@@ -4,6 +4,10 @@ Regra: **antes de cada atualização**, gravar a versão atual com `./salvar-ver
 (cria uma cópia em `versoes/vX.Y.Z/`), adicionar a linha em `versoes/index.html`,
 e só então fazer as mudanças. Depois, subir o número em `VERSAO` (`js/dados.js`) e anotar abaixo.
 
+## dev v0.21.1 (12/12/2026, só no dev)
+- Pilares (06/09): título encurtado para "Quatro especialidades. Uma só direção." (o centro do ciclo, "Vender melhor", responde qual é a direção).
+- No computador, lado a lado: título, texto, descrição do pilar e transparência + botão à esquerda; o círculo à direita. No celular continua empilhado (título, ciclo, transparência).
+
 ## dev v0.21.0 (12/12/2026, só no dev)
 - Parceiro, "Quatro especialidades" (06/09): os 4 cartões viraram um CICLO. Os pilares ficam em volta de um círculo com setas douradas em sequência e "Vender melhor" no centro. Ao passar o mouse ou tocar num pilar, a descrição aparece ao lado; sem interação, o destaque gira sozinho a cada 4 s (parado com "reduzir movimento").
 - No celular vira uma linha do tempo vertical com as descrições abertas e "↻ e o ciclo recomeça" no fim.

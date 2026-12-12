@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hospedagem · Lá Vem Férias</title>
+  <link rel="stylesheet" href="css/estilo.css?v=0.21.0-dev">
+</head>
+<body data-pagina="hospedagens">
+
+  <main id="pagina" class="pagina-pousada"></main>
+
+  <script src="js/dados.js?v=0.21.0-dev"></script>
+  <script src="js/app.js?v=0.21.0-dev"></script>
+  <script src="js/layout.js?v=0.21.0-dev"></script>
+  <script>
+    const q = new URLSearchParams(location.search);
+    const p = pousadaPorId(q.get("id"));
+    const pagina = $("#pagina");
+    if (p) $("#zapRodape").href = linkWhatsApp({ pousada: p });
+
+    if (!p) {
+      pagina.innerHTML = `<section class="secao vazio"><h1>Hospedagem não encontrada</h1>
+        <p><a class="btn" href="index.html#pousadas">Ver todas as hospedagens</a></p></section>`;
+    } else {
+      const d = destinoPorId(p.destino);
+      document.title = `${p.nome} em ${d.nome} · Lá Vem Férias`;
+      const outras = POUSADAS.filter((o) => o.id !== p.id && (o.destino === p.destino)).concat(
+        POUSADAS.filter((o) => o.id !== p.id && o.destino !== p.destino)).slice(0, 3);
+      const rv = reservar(p);
+      const mapa = `https://maps.google.com/maps?q=${encodeURIComponent(`${d.nome}, ${d.uf}, Brasil`)}&z=13&output=embed`;
+
+      pagina.innerHTML = `
+      <nav class="migalha"><a href="index.html">Início</a> › <a href="destino.html?id=${d.id}">${esc(d.nome)}</a> › ${esc(p.nome)}</nav>
+
+      <div class="galeria">
+        ${(p.fotos.length ? p.fotos : [""]).slice(0, 3).map((f, i) => `<button type="button" class="foto g${i}" data-foto="${i}" style="${fundoFoto(f, d)}" aria-label="Ampliar foto ${i + 1} da ${esc(p.nome)}"></button>`).join("")}
+        ${p.fotos.length > 3 ? `<button type="button" class="btn-galeria" data-foto="0">Ver as ${p.fotos.length} fotos</button>` : ""}
+      </div>
+      <dialog class="lightbox" id="lightbox" aria-label="Fotos da ${esc(p.nome)}">
+        <button type="button" class="lightbox-fechar" id="fecharLightbox" aria-label="Fechar">×</button>
+        <div class="lightbox-fotos">${p.fotos.map((f, i) => `<img loading="lazy" src="${srcImg(f)}" alt="Foto ${i + 1} da ${esc(p.nome)}" id="lf${i}" onerror="this.remove()">`).join("")}</div>
+      </dialog>
+
+      <div class="pousada-layout">
+        <article>
+          <p class="card-local">${esc(d.nome)} · ${d.uf}</p>
+          <div class="pousada-nome"><h1>${esc(p.nome)}</h1>${p.logo ? `<img class="logo-propriedade" src="${srcImg(p.logo)}" alt="Logo da ${esc(p.nome)}">` : ""}</div>
+          ${p.nota ? `<p class="nota-linha">${seloNota(p)} <span class="etiqueta-exemplo">nota de exemplo</span></p>` : ""}
+          <p class="card-capacidade">${esc(p.acomodacao)}</p>
+          <ul class="tags tags-grandes">${p.destaques.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+
+          <h2>Sobre a propriedade</h2>
+          <h3 class="sobre-titulo">${esc(p.sobreTitulo)}</h3>
+          <div class="descricao texto-sobre">${p.sobre.length ? paragrafos(p.sobre, p.convite) : `<p class="etiqueta-exemplo">Fotos e descrição em breve.</p>`}</div>
+
+          ${p.quartos ? `<h2>Acomodações</h2>
+          <div class="quartos">${p.quartos.map((q) => `<div class="quarto"><strong>${esc(q.nome)}</strong>${q.detalhe ? `<span>${esc(q.detalhe)}</span>` : ""}<span>${q.capacidade ? `Até ${q.capacidade} hóspedes` : "Capacidade a confirmar"}</span></div>`).join("")}</div>` : ""}
+
+          ${blocoComodidades(p)}
+
+          <h2>Localização</h2>
+          <iframe class="mapa" title="Mapa de ${esc(d.nome)}" loading="lazy" src="${mapa}"></iframe>
+          <p class="etiqueta-exemplo">O mapa mostra a cidade. Trocar pelo endereço exato da hospedagem.</p>
+
+          <h2>Avaliações</h2>
+          <div class="grade-depoimentos">${AVALIACOES_EXEMPLO.slice(0, 2).map((a) =>
+            `<figure class="depoimento"><div class="estrelas">★★★★★</div><blockquote>“${esc(a.texto)}”</blockquote><figcaption>${esc(a.nome)} · ${esc(a.cidade)}</figcaption></figure>`).join("")}</div>
+          <p class="etiqueta-exemplo">Avaliações de exemplo</p>
+        </article>
+
+        <aside class="caixa-reserva" id="reserva">
+          ${p.precoDesde ? `<p class="preco">${precoTexto(p)}</p>` : `<p class="preco"><strong>Faça sua reserva</strong></p>`}
+          <form id="formReserva">
+            <div class="duas">
+              <label><span>Entrada</span><input type="date" id="rEntrada"></label>
+              <label><span>Saída</span><input type="date" id="rSaida"></label>
+            </div>
+            <label><span>Hóspedes</span>
+              <select id="rHospedes">${Array.from({ length: Math.max(p.capacidade || 6, 1) }, (_, i) =>
+                `<option value="${i + 1}">${i + 1} ${i ? "hóspedes" : "hóspede"}</option>`).join("")}</select>
+            </label>
+            <p class="contagem" id="contagem" role="status" hidden></p>
+            <p class="estimativa" id="estimativa"></p>
+            ${!rv.viaWhatsApp
+              ? `<a class="btn btn-reservar" id="btnReservar" ${rv.externo ? 'target="_blank" rel="noopener"' : ""} href="${rv.href}">Reservar agora</a>
+            <a class="btn btn-zap-linha" id="btnDuvidas" target="_blank" rel="noopener" href="#">Tirar dúvidas pelo WhatsApp</a>`
+              : `<a class="btn btn-zap" id="btnReservar" target="_blank" rel="noopener" href="#">Reservar pelo WhatsApp</a>`}
+            <p class="miudo">${!rv.viaWhatsApp ? "Você confere preço e disponibilidade e confirma a reserva no sistema de reservas. Dúvidas? A gente responde no WhatsApp." : "Você será atendido por uma pessoa da nossa equipe, que confirma a disponibilidade e o valor final."}</p>
+          </form>
+        </aside>
+      </div>
+
+      <section class="secao">
+        <div class="secao-titulo"><h2>Você também pode gostar</h2></div>
+        <div class="grade">${outras.map((o) => cartaoPousada(o)).join("")}</div>
+      </section>
+
+      <div class="barra-reserva-celular">
+        <p class="preco">${precoTexto(p) || `<strong>${esc(p.nome)}</strong>`}</p>
+        <a class="btn ${!rv.viaWhatsApp ? "btn-reservar" : "btn-zap"}" ${!rv.viaWhatsApp ? `href="${rv.href}"${rv.externo ? ' target="_blank" rel="noopener"' : ""}` : 'href="#reserva"'}>Reservar</a>
+      </div>`;
+
+      // Galeria: clicar em uma foto abre todas em tela cheia
+      const lb = $("#lightbox");
+      document.querySelectorAll("[data-foto]").forEach((b) => b.addEventListener("click", () => {
+        lb.showModal();
+        const alvo = $("#lf" + b.dataset.foto);
+        if (alvo) alvo.scrollIntoView({ block: "start" });
+      }));
+      $("#fecharLightbox").addEventListener("click", () => lb.close());
+      lb.addEventListener("click", (e) => { if (e.target === lb) lb.close(); });
+
+      const rE = $("#rEntrada"), rS = $("#rSaida"), rH = $("#rHospedes");
+      ligarDatas(rE, rS);
+      if (q.get("entrada")) rE.value = q.get("entrada");
+      contagemFerias(rE, $("#contagem"));
+      if (q.get("saida")) rS.value = q.get("saida");
+      const h = Math.min(+q.get("hospedes") || 2, p.capacidade || 6);
+      rH.value = String(h);
+
+      function atualizar() {
+        const n = noites(rE.value, rS.value);
+        $("#estimativa").textContent = n
+          ? `${n} ${n === 1 ? "noite" : "noites"}${p.precoDesde ? ` · estimativa a partir de ${reais(n * p.precoDesde)}` : ""}`
+          : "Escolha as datas para ver uma estimativa.";
+        const r = { entrada: rE.value, saida: rS.value, hospedes: rH.value };
+        const zapMsg = linkWhatsApp(Object.assign({ pousada: p }, r));
+        if (!rv.viaWhatsApp) { $("#btnDuvidas").href = zapMsg; $("#btnReservar").href = reservar(p, r).href; } else $("#btnReservar").href = zapMsg;
+      }
+      [rE, rS, rH].forEach((el) => el.addEventListener("change", atualizar));
+      atualizar();
+    }
+  </script>
+</body>
+</html>
