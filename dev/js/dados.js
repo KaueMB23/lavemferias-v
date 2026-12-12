@@ -17,7 +17,7 @@
  */
 
 // Versão atual do site (mostrada no rodapé). Veja CHANGELOG.md.
-const VERSAO = "v0.19.0-dev";
+const VERSAO = "v0.19.1-dev";
 // Qual ambiente é este: "teste" (raiz do site) ou "dev" (pasta dev/, ideias em teste). Os scripts trocam sozinhos.
 const AMBIENTE = "dev";
 // Animação da logo do topo ao rolar: "suave" (encolhe e arredonda) ou "giro" (volta completa virando círculo).
@@ -26,7 +26,7 @@ const ANIMACAO_LOGO = "giro";
 const ONDA = "B";
 // Selo com o símbolo da hospedagem nos cartões: "canto" (no canto da foto), "nome" (junto do nome) ou "nenhum".
 // Para comparar: ?selo=canto ou ?selo=nome no endereço.
-const SELO_HOSPEDAGEM = "canto";
+const SELO_HOSPEDAGEM = "nome";
 // No mapa ilustrado, mostrar o símbolo das hospedagens no lugar do pino dourado (teste com ?mapa=pinos).
 const MAPA_SIMBOLOS = true;
 
