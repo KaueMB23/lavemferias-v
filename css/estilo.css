@@ -700,3 +700,54 @@ body.logo-giro.topo-sobre-foto .topo .logo-img { border-radius: calc(14% + 36% *
   .esteira-trilha { animation: none; padding: 0 1rem; }
   .esteira [aria-hidden="true"] { display: none; }
 }
+
+/* ===== DEV v0.15.0: ondas, sol nascendo, mapa ilustrado, contagem regressiva ===== */
+.onda-divisoria { line-height: 0; }
+.onda { display: block; width: 100%; }
+.sol-nasce { position: absolute; left: 50%; top: -30px; width: 236px; height: 236px; margin-left: -118px; border-radius: 50%; pointer-events: none; z-index: 1;
+  background: radial-gradient(circle, #ffe7a8 0 30%, #f3c868 46%, #dca94e 62%, rgba(220, 169, 78, 0) 72%); box-shadow: 0 0 90px 40px rgba(245, 190, 90, .55);
+  animation: solNasce 3.4s cubic-bezier(.2, .7, .2, 1) both; }
+.sol-calor { position: absolute; inset: 0; pointer-events: none; z-index: 1; background: radial-gradient(ellipse at 50% 10%, rgba(255, 196, 100, .55), rgba(255, 170, 80, .18) 45%, transparent 75%); animation: solCalor 3.8s ease-out both; }
+@keyframes solNasce { 0% { transform: translateY(520px) scale(.7); opacity: 0; } 20% { opacity: 1; } 100% { transform: none; opacity: 1; } }
+@keyframes solCalor { 0% { opacity: 0; } 40% { opacity: 1; } 100% { opacity: .35; } }
+@media (max-width: 720px) { .sol-nasce { width: 150px; height: 150px; margin-left: -75px; top: -13px; box-shadow: 0 0 50px 20px rgba(245, 190, 90, .5); } }
+@media (prefers-reduced-motion: reduce) { .sol-nasce, .sol-calor { display: none; } }
+
+.mapa-caixa { max-width: 720px; margin: 0 auto; border-radius: 22px; overflow: hidden; box-shadow: 0 10px 30px rgba(11, 35, 64, .18); }
+.mapa-svg { display: block; width: 100%; height: auto; font-family: inherit; }
+.mapa-pino circle { fill: #dca94e; stroke: #fff; stroke-width: 2.5; transition: r .2s; }
+.mapa-pino line { stroke: #dca94e; stroke-width: 1; opacity: .6; }
+.mapa-pino text { font-size: 17px; font-weight: 700; }
+.mapa-pino text.terra { fill: #fff; }
+.mapa-pino text.mar { fill: #0b2340; paint-order: stroke; stroke: #eaf3fa; stroke-width: 5px; }
+.mapa-pino:hover circle, .mapa-pino:focus circle { r: 10; }
+.mapa-pino:hover text { text-decoration: underline; }
+.mapa-estado { fill: #1c4a7a; font-size: 42px; font-weight: 800; letter-spacing: .3em; }
+.mapa-oceano { fill: #1c4a7a; font-size: 18px; letter-spacing: .35em; opacity: .6; }
+.mapa-sol circle { fill: #dca94e; } .mapa-sol line { stroke: #dca94e; stroke-width: 3; }
+.mapa-quadro { fill: #0b2340; stroke: #dca94e; stroke-width: 1.5; }
+.mapa-quadro-titulo { fill: #f0cf8a; font-size: 16px; font-weight: 700; }
+
+.contagem { display: inline-flex; align-items: center; gap: .6rem; margin-top: .9rem; padding: .55rem 1.1rem .55rem .6rem; background: rgba(11, 35, 64, .82); color: #fff; border: 1.5px solid #dca94e; border-radius: 999px; font-size: 1rem; backdrop-filter: blur(6px); }
+.contagem[hidden] { display: none; }
+.contagem b { color: #f0cf8a; font-size: 1.15rem; }
+.contagem-sol { width: 34px; height: 34px; border-radius: 50%; background: radial-gradient(circle, #f6d27e 0 45%, #dca94e 46%); display: grid; place-items: center; color: #0b2340; font-size: .95rem; box-shadow: 0 0 14px rgba(220, 169, 78, .7); }
+.contagem.entra { animation: contagemEntra .6s ease-out both; }
+.caixa-reserva .contagem { display: flex; border-radius: 12px; background: #0b2340; margin: .2rem 0 .8rem; }
+.caixa-reserva .contagem[hidden] { display: none; }
+@keyframes contagemEntra { from { opacity: 0; transform: translateY(8px) scale(.96); } to { opacity: 1; transform: none; } }
+.preco-consulta { font-size: 1rem; }
+
+.selo-dev { position: fixed; left: 12px; bottom: 12px; z-index: 60; background: #dca94e; color: #0b2340; font-weight: 800; font-size: .8rem; padding: .35rem .7rem; border-radius: 999px; box-shadow: 0 4px 14px rgba(0, 0, 0, .25); text-decoration: none; }
+/* dev v0.17.0: mapa com abas por região */
+.mapa-abas { display: flex; justify-content: center; gap: .5rem; margin: 0 auto 1rem; flex-wrap: wrap; }
+.mapa-aba { font: inherit; font-weight: 700; padding: .55rem 1.2rem; border-radius: 999px; border: 1.5px solid #0b2340; background: #fff; color: #0b2340; cursor: pointer; transition: background .2s, color .2s; }
+.mapa-aba small { font-size: .75rem; opacity: .7; margin-left: .2rem; }
+.mapa-aba[aria-selected="true"] { background: #0b2340; color: #fff; border-color: #0b2340; box-shadow: inset 0 -3px 0 #dca94e; }
+.mapa-aba:hover { border-color: #dca94e; }
+.mapa-caixa.troca { animation: mapaTroca .45s ease-out; }
+@keyframes mapaTroca { from { opacity: 0; transform: scale(.98); } to { opacity: 1; transform: none; } }
+.mapa-estado-mar { fill: #1c4a7a; opacity: .35; }
+@media (prefers-reduced-motion: reduce) { .mapa-caixa.troca { animation: none; } }
+.passos-duvida { text-align: center; margin: 1.2rem 0 0; color: var(--cinza); font-size: .95rem; }
+.passos-duvida a { color: var(--mar); font-weight: 700; }

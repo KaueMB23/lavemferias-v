@@ -4,13 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lá Vem Férias · Central de reservas de pousadas na Bahia e em Santa Catarina</title>
-  <meta name="description" content="Pousadas, chalés e casas selecionadas em Porto Seguro, Arraial d'Ajuda, Boipeba, Chapada Diamantina, Praia do Rosa e mais. Reserve pelo WhatsApp.">
-  <link rel="stylesheet" href="css/estilo.css?v=0.14.2">
+  <meta name="description" content="Pousadas, chalés e casas selecionadas em Porto Seguro, Arraial d'Ajuda, Boipeba, Chapada Diamantina, Praia do Rosa e mais. Reserve online, direto com a pousada.">
+  <link rel="stylesheet" href="css/estilo.css?v=0.18.0">
 </head>
 <body data-pagina="inicio">
 
   <section class="hero foto" id="hero">
     <div class="hero-slides" id="heroSlides" aria-hidden="true"></div>
+    <div class="sol-calor" aria-hidden="true"></div><div class="sol-nasce" aria-hidden="true"></div>
     <div class="hero-conteudo">
       <h1>Destinos incríveis começam com a hospedagem certa</h1>
       <p>Pousadas, chalés e casas que a gente conhece de perto, na Bahia e em Santa Catarina. Você escolhe, a gente cuida da reserva.</p>
@@ -43,6 +44,7 @@
         </label>
         <button type="submit" class="btn">Buscar</button>
       </form>
+      <p class="contagem" id="contagem" role="status" hidden></p>
       <div class="hero-rodape">
         <a class="hero-legenda" id="heroLegenda" href="#" hidden></a>
         <div class="hero-pontos" id="heroPontos" role="group" aria-label="Fotos de capa"></div>
@@ -54,6 +56,7 @@
     <p class="sobretitulo dourado">Para onde vamos?</p>
     <div class="faixa-destinos-linha" id="faixaDestinos"></div>
   </section>
+  <div class="onda-divisoria" id="ondaDestinos"></div>
 
   <section class="secao" id="pousadas">
     <div class="secao-titulo">
@@ -77,6 +80,15 @@
     <div class="grade" id="listaOfertas"></div>
   </section>
 
+  <section class="secao fundo-claro" id="mapa">
+    <div class="secao-titulo">
+      <p class="sobretitulo">Nosso litoral</p>
+      <h2>Onde a gente está</h2>
+      <p>Toque num destino para ver as hospedagens.</p>
+    </div>
+    <div class="mapa-regioes" id="mapaDestinos"></div>
+  </section>
+
   <section class="secao fundo-claro" id="destinos">
     <div class="secao-titulo">
       <h2>Escolha o destino ideal para sua próxima viagem</h2>
@@ -88,10 +100,11 @@
   <section class="secao como-funciona">
     <div class="secao-titulo"><h2>Como funciona</h2></div>
     <ol class="passos">
-      <li><strong>Escolha</strong><span>Veja fotos, comodidades e o preço de cada hospedagem.</span></li>
-      <li><strong>Chame no WhatsApp</strong><span>A mensagem já vai pronta com a pousada, as datas e os hóspedes.</span></li>
-      <li><strong>Pronto, é só curtir</strong><span>A gente confirma a disponibilidade e cuida de tudo com a pousada.</span></li>
+      <li><strong>Escolha</strong><span>Veja fotos, comodidades e o valor "a partir de" de cada hospedagem.</span></li>
+      <li><strong>Reserve online</strong><span>Você vai para o site oficial de reservas da pousada, com calendário, valores e pagamento por cartão ou Pix, conforme a pousada.</span></li>
+      <li><strong>Pronto, é só curtir</strong><span>Reserva confirmada na hora. Agora é só arrumar a mala.</span></li>
     </ol>
+    <p class="passos-duvida">Ficou com dúvida? <a id="zapComoFunciona" target="_blank" rel="noopener" href="#">Fale com a gente no WhatsApp</a></p>
   </section>
 
   <section class="secao fundo-claro">
@@ -117,9 +130,9 @@
     </div>
   </section>
 
-  <script src="js/dados.js?v=0.14.2"></script>
-  <script src="js/app.js?v=0.14.2"></script>
-  <script src="js/layout.js?v=0.14.2"></script>
+  <script src="js/dados.js?v=0.18.0"></script>
+  <script src="js/app.js?v=0.18.0"></script>
+  <script src="js/layout.js?v=0.18.0"></script>
   <script>
     // Contadores calculados dos dados (nunca mostram "0")
     // v0.14.0: esteira contínua. A lista vai duas vezes (a 2ª é cópia escondida dos leitores de tela),
@@ -129,6 +142,8 @@
         <span class="bolinha-foto"><i style="${fundoFoto(fotoDestino(d), d)}"></i></span>
         <span class="bolinha-nome">${esc(d.nome)}</span>
       </a>`).join("");
+    $("#ondaDestinos").innerHTML = ondaSVG(ONDA);
+    montarMapa($("#mapaDestinos"));
     const faixa = $("#faixaDestinos");
     faixa.classList.add("esteira");
     faixa.innerHTML = `<div class="esteira-trilha">${bolinhas(false)}${bolinhas(true)}</div>`;
@@ -137,6 +152,7 @@
     faixa.addEventListener("touchstart", () => { clearTimeout(retomar); faixa.classList.add("pausada"); }, { passive: true });
     faixa.addEventListener("touchend", () => { retomar = setTimeout(() => faixa.classList.remove("pausada"), 2500); }, { passive: true });
 
+    $("#zapComoFunciona").href = linkWhatsApp();
     // Links de WhatsApp e Instagram
     $("#zapSemResultado").href = linkWhatsApp();
 
@@ -173,14 +189,13 @@
     // Ofertas (copiadas do site atual)
     $("#listaOfertas").innerHTML = OFERTAS.map((o) => {
       const p = pousadaPorId(o.pousada), d = destinoPorId(p.destino);
-      const zap = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Olá, Lá Vem Férias! Quero aproveitar a oferta "${o.texto}" da ${p.nome} (${d.nome} - ${d.uf}).`)}`;
       return `<div class="card oferta">
         <a class="card-foto foto" href="pousada.html?id=${p.id}" style="${fundoFoto(fotoPequena(p.fotos[0]), d)}" aria-label="Ver a ${esc(p.nome)}"><span class="selo-oferta">${esc(o.selo)}</span></a>
         <div class="card-corpo">
           <p class="card-local">${esc(d.nome)} · ${d.uf}</p>
           <h3>${esc(p.nome)}</h3>
           <p class="oferta-texto">${esc(o.texto)}</p>
-          <a class="btn" target="_blank" rel="noopener" href="${zap}">Aproveitar oferta</a>
+          <a class="btn" href="pousada.html?id=${p.id}#reserva">Aproveitar oferta</a>
         </div>
       </div>`;
     }).join("");
@@ -211,6 +226,7 @@
     // Busca: lê da URL e filtra a lista
     const bEntrada = $("#bEntrada"), bSaida = $("#bSaida"), bHospedes = $("#bHospedes");
     ligarDatas(bEntrada, bSaida);
+    contagemFerias(bEntrada, $("#contagem"));
 
     function aplicarBusca() {
       const q = new URLSearchParams(location.search);
@@ -227,7 +243,7 @@
 
       const filtrando = destino || hospedes || cat;
       const lista = POUSADAS.filter((p) =>
-        (!destino || p.destino === destino) && (!hospedes || p.capacidade >= +hospedes) &&
+        (!destino || p.destino === destino) && (!hospedes || !p.capacidade || p.capacidade >= +hospedes) &&
         (!cat || p.categorias.includes(cat)));
 
       const repassa = new URLSearchParams();

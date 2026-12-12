@@ -4,6 +4,14 @@ Regra: **antes de cada atualização**, gravar a versão atual com `./salvar-ver
 (cria uma cópia em `versoes/vX.Y.Z/`), adicionar a linha em `versoes/index.html`,
 e só então fazer as mudanças. Depois, subir o número em `VERSAO` (`js/dados.js`) e anotar abaixo.
 
+## v0.18.0 (12/12/2026): o dev passou para o teste
+Aprovado pelo usuário. v0.14.2 gravada antes em `versoes/v0.14.2/`. O teste agora tem tudo que estava no dev:
+- Ondas da logo, sol nascendo, mapa ilustrado com abas (Bahia, Sul) e contagem regressiva.
+- As 13 hospedagens da lista oficial (Village da Mata e Casa Brisa do Mar "em breve").
+- Reservas numa camada única (motor de cada pousada; WhatsApp só como apoio) e preço só como vitrine "a partir de".
+- "Como funciona" corrigido: 1 Escolha, 2 Reserve online (site oficial de reservas da pousada, cartão ou Pix), 3 Pronto. WhatsApp ficou só para dúvidas, embaixo.
+- Outros textos que tratavam o WhatsApp como caminho da reserva revisados (descrição do site, "Quem somos", botão das ofertas agora leva à hospedagem).
+
 ## dev v0.17.0 (12/12/2026, só no dev)
 - Mapa ilustrado com abas por região ("Bahia" e "Sul"), no lugar do quadrinho de outros estados. A Praia do Rosa ganhou o desenho do litoral de Santa Catarina.
 - As abas saem sozinhas do campo `uf` de cada destino. Estado novo sem desenho ainda aparece (pinos sobre o mar, pelas coordenadas); o litoral dele pode ser acrescentado em `MAPA_REGIOES` (`dev/js/app.js`).

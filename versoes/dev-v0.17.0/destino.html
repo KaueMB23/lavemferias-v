@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Destino · Lá Vem Férias</title>
+  <link rel="stylesheet" href="css/estilo.css?v=0.17.0-dev">
+</head>
+<body data-pagina="destinos">
+  <main id="pagina"></main>
+
+  <script src="js/dados.js?v=0.17.0-dev"></script>
+  <script src="js/app.js?v=0.17.0-dev"></script>
+  <script src="js/layout.js?v=0.17.0-dev"></script>
+  <script>
+    const d = destinoPorId(new URLSearchParams(location.search).get("id"));
+    const pagina = $("#pagina");
+    if (!d) {
+      pagina.innerHTML = `<section class="secao vazio"><h1>Destino não encontrado</h1>
+        <p><a class="btn" href="index.html#destinos">Ver todos os destinos</a></p></section>`;
+    } else {
+      document.title = `Pousadas em ${d.nome} · Lá Vem Férias`;
+      const lista = POUSADAS.filter((p) => p.destino === d.id);
+      const outros = DESTINOS.filter((o) => o.id !== d.id);
+      pagina.innerHTML = `
+      <section class="hero hero-destino foto" style="${fundoFoto(fotoDestino(d), d)}">
+        <div class="hero-conteudo">
+          <p class="card-local hero-local">${esc(UF_NOME[d.uf] || d.uf)}</p>
+          <h1>${esc(d.nome)}</h1>
+          <p>${esc(d.resumo)}</p>
+        </div>
+      </section>
+
+      <section class="secao destino-intro">
+        <div>
+          <h2>Conheça ${esc(d.nome)}</h2>
+          <div class="descricao texto-sobre">${paragrafos(d.paragrafos, d.convite)}</div>
+        </div>
+        <aside class="caixa-reserva">
+          <h3>O que fazer</h3>
+          <ul class="tags">${d.passeios.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+          <p><strong>Quando ir:</strong> ${esc(d.quandoIr)}</p>
+          <a class="btn btn-zap" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Olá, Lá Vem Férias! Quero ajuda para escolher uma hospedagem em ${d.nome} - ${d.uf}.`)}">Pedir ajuda pelo WhatsApp</a>
+        </aside>
+      </section>
+
+      <section class="secao fundo-azul-claro">
+        <div class="secao-titulo"><p class="sobretitulo">Acomodações</p><h2>Hospedagens em ${esc(d.nome)}</h2></div>
+        <div class="lista-propriedades">${lista.map((p) => `
+          <article class="propriedade">
+            <a class="propriedade-foto foto" href="pousada.html?id=${p.id}" style="${fundoFoto(fotoPequena(p.fotos[0]), d)}" aria-label="Fotos da ${esc(p.nome)}"></a>
+            <div class="propriedade-info">
+              <h3>${esc(p.nome)}</h3>
+              <p class="card-capacidade">${esc(p.acomodacao)}</p>
+              <ul class="lista-check">${p.destaques.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+              <a class="btn" href="pousada.html?id=${p.id}">Reservar agora</a>
+            </div>
+            <div class="propriedade-sobre">
+              <h4>Sobre a propriedade</h4>
+              <div class="texto-sobre">${paragrafos(p.sobre, p.convite)}</div>
+            </div>
+          </article>`).join("")}</div>
+      </section>
+
+      <section class="secao fundo-claro">
+        <div class="secao-titulo"><h2>Outros destinos</h2></div>
+        <div class="grade-destinos">${outros.map(cartaoDestino).join("")}</div>
+      </section>`;
+    }
+  </script>
+</body>
+</html>
