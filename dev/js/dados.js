@@ -17,7 +17,7 @@
  */
 
 // Versão atual do site (mostrada no rodapé). Veja CHANGELOG.md.
-const VERSAO = "v0.19.2-dev";
+const VERSAO = "v0.20.1-dev";
 // Qual ambiente é este: "teste" (raiz do site) ou "dev" (pasta dev/, ideias em teste). Os scripts trocam sozinhos.
 const AMBIENTE = "dev";
 // Animação da logo do topo ao rolar: "suave" (encolhe e arredonda) ou "giro" (volta completa virando círculo).
@@ -29,6 +29,9 @@ const ONDA = "B";
 const SELO_HOSPEDAGEM = "nome";
 // No mapa ilustrado, mostrar o símbolo das hospedagens no lugar do pino dourado (teste com ?mapa=pinos).
 const MAPA_SIMBOLOS = true;
+// Página de parceiro: o que acontece depois de enviar o formulário. EXEMPLO: confirmar com o pai (principalmente o prazo).
+const PARCEIRO_PASSOS = ["Você envia", "A gente conversa", "Proposta sob medida"];
+const PARCEIRO_PRAZO = "Respondemos em até 24 h";
 
 // Logo oficial (servida pelo site atual). Se não carregar, o topo mostra o nome em texto.
 // Logo: cópia da imagem enviada pelo usuário em 11/12 (quadrado azul-marinho). Trocar pelo arquivo oficial quando chegar.

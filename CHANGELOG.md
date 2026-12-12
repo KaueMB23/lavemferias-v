@@ -4,6 +4,16 @@ Regra: **antes de cada atualização**, gravar a versão atual com `./salvar-ver
 (cria uma cópia em `versoes/vX.Y.Z/`), adicionar a linha em `versoes/index.html`,
 e só então fazer as mudanças. Depois, subir o número em `VERSAO` (`js/dados.js`) e anotar abaixo.
 
+## dev v0.20.1 (12/12/2026, só no dev)
+- "Link da propriedade" agora é OBRIGATÓRIO (será usado para verificar a propriedade). Saiu o "(opcional)"; embaixo do campo explica que pode ser site, Instagram ou Booking.
+- Aceita link com ou sem https:// e também @perfil do Instagram (vira instagram.com/perfil). Sem link válido, o formulário avisa e não envia.
+
+## dev v0.20.0 (12/12/2026, só no dev)
+- Parceiro, "Seu próximo passo": formulário mais curto (saíram tipo e número de unidades; entrou "Link da propriedade", opcional). A mensagem do WhatsApp leva o link.
+- Os 3 pontos da esquerda viraram ícones dourados com título curto.
+- Embaixo do botão: "Você envia → A gente conversa → Proposta sob medida" e "Respondemos em até 24 h". É EXEMPLO, a confirmar com o pai: muda em `PARCEIRO_PASSOS` e `PARCEIRO_PRAZO` (`dev/js/dados.js`).
+- Botão com o ícone do WhatsApp; saiu o "09 / 09" do canto.
+
 ## dev v0.19.2 (12/12/2026, só no dev)
 - "Quem já está com a gente" em azul-marinho (o dourado ficava apagado no branco) e com a fonte um pouco maior.
 

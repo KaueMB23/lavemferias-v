@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Seja nosso parceiro · Gestão comercial hoteleira · Lá Vem Férias</title>
   <meta name="description" content="Gestão comercial hoteleira para pousadas, hotéis independentes, chalés, guest houses e casas de temporada. Sua hospedagem cuida de receber; nossa gestão cuida de vender.">
-  <link rel="stylesheet" href="css/estilo.css?v=0.19.2-dev">
+  <link rel="stylesheet" href="css/estilo.css?v=0.20.1-dev">
 </head>
 <body data-pagina="parceiro" class="pagina-b2b">
   <!-- Textos tirados da prévia enviada pelo seu pai (PREVIA_PAGINA_COMPLETA.png, out/2026).
@@ -173,16 +173,19 @@
 
     <section class="b2b-secao fundo-creme" id="contato">
       <div class="b2b-wrap">
-        <p class="b2b-rotulo"><span>Seu próximo passo</span><span>09 / 09</span></p>
+        <p class="b2b-rotulo"><span>Seu próximo passo</span></p>
         <p class="sobretitulo">Vamos conversar?</p>
         <h2>Sua próxima oportunidade comercial pode começar aqui.</h2>
         <div class="b2b-duas">
           <div>
             <p class="b2b-lead escuro">Quer fortalecer seus canais de venda, profissionalizar suas reservas e contar com uma equipe que conhece hotelaria? Queremos conhecer sua propriedade.</p>
-            <ul class="b2b-lista">
-              <li><strong>Para pousadas, hotéis independentes, chalés, guest houses</strong> e casas de temporada.</li>
-              <li><strong>Sem operação direta:</strong> sua equipe local e seus serviços permanecem sob sua responsabilidade.</li>
-              <li><strong>Com parceria:</strong> planejamento, transparência, tecnologia e gestão comercial especializada.</li>
+            <ul class="b2b-icones">
+              <li><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#dca94e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6M9 11h.01M15 11h.01"/></svg>
+                <div><strong>Para quem é</strong><span>Pousadas, hotéis independentes, chalés, guest houses e casas de temporada.</span></div></li>
+              <li><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#dca94e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+                <div><strong>Sem operação direta</strong><span>Sua equipe local e seus serviços continuam sob sua responsabilidade.</span></div></li>
+              <li><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#dca94e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12l3 3a2 2 0 003 0l5-5"/><path d="M3 10l4-4 4 2 3-2 7 5-3 3"/><path d="M3 10l4 7 2 1"/></svg>
+                <div><strong>Com parceria</strong><span>Planejamento, transparência, tecnologia e gestão comercial especializada.</span></div></li>
             </ul>
           </div>
           <form class="b2b-form" id="formParceiro">
@@ -193,27 +196,49 @@
               <label><span>WhatsApp</span><input name="zap" inputmode="tel" placeholder="(DDD) 00000-0000"></label>
               <label><span>Propriedade</span><input name="prop" required placeholder="Nome da hospedagem"></label>
               <label><span>Cidade / UF</span><input name="cidade" placeholder="Ex.: Porto Seguro / BA"></label>
-              <label><span>Tipo de hospedagem</span><select name="tipo"><option value="">Selecione...</option><option>Pousada</option><option>Hotel independente</option><option>Chalés</option><option>Guest house</option><option>Casa de temporada</option></select></label>
-              <label><span>Número de unidades</span><input name="unid" inputmode="numeric" placeholder="Ex.: 8"></label>
+              <label class="campo-inteiro"><span>Link da propriedade</span><input name="link" required inputmode="url" autocomplete="url" placeholder="Ex.: instagram.com/suapousada" aria-describedby="dicaLink"><small class="campo-dica" id="dicaLink">Pode ser o site, o Instagram ou a página no Booking. Usamos para conhecer a propriedade antes de conversar.</small></label>
             </div>
-            <button class="btn" type="submit">Quero ser parceiro →</button>
+            <button class="btn btn-zap btn-com-icone" type="submit"><svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.2c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.7 12.7-12.7S23 3 16 3zm0 23.2c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.3 1.3-4-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.7C5.4 9.8 10.2 5 16 5s10.6 4.8 10.6 10.6S21.8 26.2 16 26.2zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.5-1.8-1.7-2.1s0-.5.1-.6l.5-.6c.2-.2.2-.4.3-.6s0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.8 1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg>Quero ser parceiro</button>
+            <ol class="b2b-proximos" id="proximosPassos"></ol>
+            <p class="b2b-prazo" id="prazoResposta"></p>
           </form>
         </div>
       </div>
     </section>
   </main>
 
-  <script src="js/dados.js?v=0.19.2-dev"></script>
-  <script src="js/app.js?v=0.19.2-dev"></script>
-  <script src="js/layout.js?v=0.19.2-dev"></script>
+  <script src="js/dados.js?v=0.20.1-dev"></script>
+  <script src="js/app.js?v=0.20.1-dev"></script>
+  <script src="js/layout.js?v=0.20.1-dev"></script>
   <script>
     $("#parceirosLogos").innerHTML = faixaParceiros();
+    $("#proximosPassos").innerHTML = PARCEIRO_PASSOS.map((t) => `<li>${esc(t)}</li>`).join("");
+    $("#prazoResposta").textContent = PARCEIRO_PRAZO;
+    // Link obrigatório (usado para verificar a propriedade). Aceita site, @instagram ou Booking.
+    function normalizarLink(v) {
+      v = (v || "").trim();
+      if (/^@[\w.]{2,}$/.test(v)) return `https://instagram.com/${v.slice(1)}`;
+      if (!/^https?:\/\//i.test(v)) v = `https://${v}`;
+      try {
+        const u = new URL(v);
+        return /\.[a-z]{2,}$/i.test(u.hostname) ? u.href : "";
+      } catch { return ""; }
+    }
+    $("#formParceiro").elements.link.addEventListener("input", (e) => e.target.setCustomValidity(""));
     $("#formParceiro").addEventListener("submit", (e) => {
       e.preventDefault();
       const f = Object.fromEntries(new FormData(e.target));
+      const link = normalizarLink(f.link);
+      const campoLink = e.target.elements.link;
+      if (!link) {
+        campoLink.setCustomValidity("Coloque o link do site, do Instagram ou do Booking da propriedade.");
+        campoLink.reportValidity();
+        return;
+      }
+      f.link = link;
       const linhas = ["Olá, Lá Vem Férias! Quero conhecer a gestão comercial para a minha hospedagem.",
         `Nome: ${f.nome}`, f.zap && `WhatsApp: ${f.zap}`, `Propriedade: ${f.prop}`,
-        f.cidade && `Cidade/UF: ${f.cidade}`, f.tipo && `Tipo: ${f.tipo}`, f.unid && `Unidades: ${f.unid}`].filter(Boolean);
+        f.cidade && `Cidade/UF: ${f.cidade}`, f.link && `Link: ${f.link}`].filter(Boolean);
       window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(linhas.join("\n"))}`, "_blank", "noopener");
     });
   </script>
