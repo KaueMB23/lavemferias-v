@@ -4,6 +4,11 @@ Regra: **antes de cada atualização**, gravar a versão atual com `./salvar-ver
 (cria uma cópia em `versoes/vX.Y.Z/`), adicionar a linha em `versoes/index.html`,
 e só então fazer as mudanças. Depois, subir o número em `VERSAO` (`js/dados.js`) e anotar abaixo.
 
+## dev v0.23.0 (12/12/2026, só no dev)
+- Topo em "ilhas" flutuantes (todas as páginas): saiu a faixa branca de ponta a ponta. Agora há uma pílula branca com Destinos, Hospedagens e Quem somos à esquerda, a logo redonda sozinha no centro (com anel branco) e o botão "Conheça nossa gestão" numa pílula à direita. Cada uma tem sombra leve e desfoque, e a página aparece entre elas.
+- Nas páginas com foto (início e destinos), as ilhas se formam aos poucos com a rolagem, junto com o giro da logo. Nas outras, já ficam formadas.
+- No celular: ☰ numa ilha redonda à esquerda, a logo no centro e o botão à direita. O menu aberto vira um cartão arredondado.
+
 ## dev v0.22.1 (12/12/2026, só no dev)
 - Antes × depois: as respostas douradas agora acendem AOS POUCOS conforme a tela desce e voltam a apagar quando sobe, ligadas à rolagem como a logo (antes acendiam uma vez só). Com "reduzir movimento", ficam sempre acesas.
 
