@@ -1,6 +1,6 @@
 # Logos das hospedagens
 
-Recebidas em 11/12/2026 (WhatsApp). **Guardadas, ainda não usadas no site**: o usuário tem ideias para elas e vai combinar depois.
+Recebidas em 11/12/2026 (WhatsApp). Usadas no **dev** desde a v0.19.0 (selo dos cartões, página da hospedagem, parceiro e mapa). Os `.webp` são as versões leves usadas pelo site; `simbolos/` tem os recortes redondos.
 
 | Arquivo | Hospedagem |
 |---|---|
