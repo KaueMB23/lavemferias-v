@@ -4,6 +4,10 @@ Regra: **antes de cada atualização**, gravar a versão atual com `./salvar-ver
 (cria uma cópia em `versoes/vX.Y.Z/`), adicionar a linha em `versoes/index.html`,
 e só então fazer as mudanças. Depois, subir o número em `VERSAO` (`js/dados.js`) e anotar abaixo.
 
+## dev v0.20.2 (12/12/2026, só no dev)
+- Parceiro: ícone de "Com parceria" virou um aperto de mãos claro (uma mão apertando a outra), no mesmo traço dourado.
+- Voltou o "09 / 09" em "Seu próximo passo" (é a última das 9 etapas da página).
+
 ## dev v0.20.1 (12/12/2026, só no dev)
 - "Link da propriedade" agora é OBRIGATÓRIO (será usado para verificar a propriedade). Saiu o "(opcional)"; embaixo do campo explica que pode ser site, Instagram ou Booking.
 - Aceita link com ou sem https:// e também @perfil do Instagram (vira instagram.com/perfil). Sem link válido, o formulário avisa e não envia.
