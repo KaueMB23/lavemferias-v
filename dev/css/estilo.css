@@ -847,3 +847,34 @@ body.logo-giro.topo-sobre-foto .topo .logo-img { border-radius: calc(14% + 36% *
   .pilares-detalhe { display: none; }
   .pilares-lado .ciclo { width: 100%; }
 }
+
+/* ===== dev v0.22.0: desafios em "antes × depois" que acende ao rolar (parceiro) ===== */
+.viradas-cabeca { display: grid; grid-template-columns: 1fr 3rem 1fr; margin: 2.2rem 0 .7rem; font-size: .72rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+.viradas-cabeca span:first-child { color: var(--cinza); }
+.viradas-cabeca span:last-child { color: #b48a2e; }
+.viradas { list-style: none; padding: 0; margin: 0; display: grid; gap: .7rem; }
+.virada { display: grid; grid-template-columns: 1fr 3rem 1fr; align-items: stretch; }
+.virada-antes, .virada-depois { display: flex; gap: .9rem; align-items: flex-start; padding: 1rem 1.2rem; border-radius: 12px; }
+.virada-antes { background: #f2f4f5; color: #8a94a3; }
+.virada-antes h3 { color: #6b7686; text-decoration: line-through; text-decoration-color: rgba(107, 118, 134, .45); }
+.virada-depois { background: #fff; border: 1px solid #ecdfc2; border-left: 4px solid #dca94e; color: #b48a2e; box-shadow: 0 6px 18px rgba(11, 35, 64, .06); }
+.virada-depois h3 { color: #0b2340; }
+.virada h3 { font-size: 1rem; margin: 0 0 .2rem; }
+.virada p { margin: 0; font-size: .88rem; color: var(--cinza); }
+.virada svg { flex: none; margin-top: .1rem; }
+.virada-seta { display: flex; align-items: center; justify-content: center; color: #dca94e; font-size: 1.4rem; font-weight: 700; }
+.vai-acender .virada-depois { opacity: .25; filter: grayscale(1); transform: translateX(-10px); transition: opacity .7s ease, filter .7s ease, transform .7s ease; }
+.vai-acender .virada-seta { opacity: .2; transition: opacity .5s ease .15s; }
+.vai-acender .virada.acesa .virada-depois { opacity: 1; filter: none; transform: none; }
+.vai-acender .virada.acesa .virada-seta { opacity: 1; }
+.faixa-link { font-family: system-ui, sans-serif; font-size: .85rem; font-weight: 700; color: #dca94e; text-decoration: none; white-space: nowrap; border-bottom: 1px solid rgba(220, 169, 78, .5); padding-bottom: 2px; }
+.faixa-link:hover { color: #f0c873; }
+@media (max-width: 760px) {
+  .viradas-cabeca { display: none; }
+  .virada { grid-template-columns: 1fr; }
+  .virada-antes { padding: .8rem 1rem; border-radius: 12px 12px 0 0; }
+  .virada-antes p { display: none; }
+  .virada-seta { display: none; }
+  .virada-depois { border-radius: 0 0 12px 12px; border-left-width: 1px; border-top: 3px solid #dca94e; }
+  .vai-acender .virada-depois { transform: translateY(-6px); }
+}

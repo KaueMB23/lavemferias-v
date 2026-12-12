@@ -4,6 +4,11 @@ Regra: **antes de cada atualização**, gravar a versão atual com `./salvar-ver
 (cria uma cópia em `versoes/vX.Y.Z/`), adicionar a linha em `versoes/index.html`,
 e só então fazer as mudanças. Depois, subir o número em `VERSAO` (`js/dados.js`) e anotar abaixo.
 
+## dev v0.22.0 (12/12/2026, só no dev)
+- Parceiro: saiu a numeração "0X / 09" de todas as seções.
+- "Seu tempo está na operação": os 5 cartões viraram ANTES × DEPOIS. Cada linha mostra a dor (cinza, riscada) → a resposta da Lá Vem Férias (branco com dourado), e a resposta "acende" quando a linha entra na tela (todas acesas com "reduzir movimento"). Ícones de teclado trocados por ícones de linha (olho, etiqueta, rede, relógio, gráfico). As respostas usam só o que a própria página já promete (seções de tecnologia, apresentação e pilares).
+- A faixa azul ganhou "Veja como fazemos →", que leva aos 4 pilares.
+
 ## dev v0.21.1 (12/12/2026, só no dev)
 - Pilares (06/09): título encurtado para "Quatro especialidades. Uma só direção." (o centro do ciclo, "Vender melhor", responde qual é a direção).
 - No computador, lado a lado: título, texto, descrição do pilar e transparência + botão à esquerda; o círculo à direita. No celular continua empilhado (título, ciclo, transparência).
