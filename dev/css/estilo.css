@@ -774,3 +774,5 @@ body.logo-giro.topo-sobre-foto .topo .logo-img { border-radius: calc(14% + 36% *
 .parceiro-logo img, .logo-propriedade { object-fit: contain; background: #fff; }
 .faixa-parceiros .sobretitulo { font-size: 1.15rem; letter-spacing: .14em; }
 @media (max-width: 720px) { .faixa-parceiros .sobretitulo { font-size: 1rem; } }
+.faixa-parceiros .sobretitulo { color: #0b2340; font-size: 1.35rem; }
+@media (max-width: 720px) { .faixa-parceiros .sobretitulo { font-size: 1.1rem; } }

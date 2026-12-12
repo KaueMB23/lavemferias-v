@@ -4,6 +4,9 @@ Regra: **antes de cada atualização**, gravar a versão atual com `./salvar-ver
 (cria uma cópia em `versoes/vX.Y.Z/`), adicionar a linha em `versoes/index.html`,
 e só então fazer as mudanças. Depois, subir o número em `VERSAO` (`js/dados.js`) e anotar abaixo.
 
+## dev v0.19.2 (12/12/2026, só no dev)
+- "Quem já está com a gente" em azul-marinho (o dourado ficava apagado no branco) e com a fonte um pouco maior.
+
 ## dev v0.19.1 (12/12/2026, só no dev)
 - Escolha do usuário: selo do símbolo **junto do nome** nos cartões é o padrão (`SELO_HOSPEDAGEM = "nome"`).
 - "Quem já está com a gente" (parceiro) com a fonte um pouco maior.
