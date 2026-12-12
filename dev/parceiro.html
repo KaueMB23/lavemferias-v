@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Seja nosso parceiro · Gestão comercial hoteleira · Lá Vem Férias</title>
   <meta name="description" content="Gestão comercial hoteleira para pousadas, hotéis independentes, chalés, guest houses e casas de temporada. Sua hospedagem cuida de receber; nossa gestão cuida de vender.">
-  <link rel="stylesheet" href="css/estilo.css?v=0.20.1-dev">
+  <link rel="stylesheet" href="css/estilo.css?v=0.21.0-dev">
 </head>
 <body data-pagina="parceiro" class="pagina-b2b">
   <!-- Textos tirados da prévia enviada pelo seu pai (PREVIA_PAGINA_COMPLETA.png, out/2026).
@@ -125,11 +125,38 @@
           <div><p class="sobretitulo">Uma gestão comercial integrada</p><h2>Quatro especialidades. Uma mesma direção: vender melhor.</h2></div>
           <p class="b2b-nota">Combinamos planejamento, execução comercial e acompanhamento para valorizar o potencial de cada hospedagem.</p>
         </div>
-        <div class="b2b-pilares">
-          <div><p class="sobretitulo">Pilar 01</p><h3>Gestão comercial</h3><p>Estudo de mercado, estratégia tarifária, calendário de oportunidades e acompanhamento dos resultados.</p><span>Estratégia</span></div>
-          <div><p class="sobretitulo">Pilar 02</p><h3>Gestão de reservas</h3><p>Atendimento comercial, orçamentos, acompanhamento de consultas e organização das reservas.</p><span>Conversão</span></div>
-          <div><p class="sobretitulo">Pilar 03</p><h3>Tecnologia e distribuição</h3><p>Implantação e aperfeiçoamento de canais de venda, PMS, channel manager e motor de reservas.</p><span>Eficiência</span></div>
-          <div><p class="sobretitulo">Pilar 04</p><h3>Marketing comercial</h3><p>Campanhas segmentadas, posicionamento digital e estratégias para estimular oportunidades diretas.</p><span>Visibilidade</span></div>
+        <div class="ciclo-area">
+          <div class="ciclo" id="ciclo">
+            <svg class="ciclo-anel" viewBox="0 0 400 400" aria-hidden="true">
+              <defs><marker id="cicloSeta" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dca94e"/></marker></defs>
+              <circle cx="200" cy="200" r="150" class="ciclo-trilho"/>
+              <g class="ciclo-setas"><path d="M270.4 67.6 A150 150 0 0 1 332.4 129.6" marker-end="url(#cicloSeta)"/><path d="M332.4 270.4 A150 150 0 0 1 270.4 332.4" marker-end="url(#cicloSeta)"/><path d="M129.6 332.4 A150 150 0 0 1 67.6 270.4" marker-end="url(#cicloSeta)"/><path d="M67.6 129.6 A150 150 0 0 1 129.6 67.6" marker-end="url(#cicloSeta)"/></g>
+            </svg>
+            <div class="ciclo-centro"><span>Gestão integrada</span><strong>Vender melhor</strong></div>
+            <button type="button" class="ciclo-no ciclo-topo ativo" data-i="0" aria-pressed="true">
+              <span class="ciclo-num">01</span><strong>Gestão comercial</strong><em>Estratégia</em>
+              <span class="ciclo-desc">Estudo de mercado, estratégia tarifária, calendário de oportunidades e acompanhamento dos resultados.</span>
+            </button>
+            <button type="button" class="ciclo-no ciclo-direita" data-i="1" aria-pressed="false">
+              <span class="ciclo-num">02</span><strong>Gestão de reservas</strong><em>Conversão</em>
+              <span class="ciclo-desc">Atendimento comercial, orçamentos, acompanhamento de consultas e organização das reservas.</span>
+            </button>
+            <button type="button" class="ciclo-no ciclo-baixo" data-i="2" aria-pressed="false">
+              <span class="ciclo-num">03</span><strong>Tecnologia e distribuição</strong><em>Eficiência</em>
+              <span class="ciclo-desc">Implantação e aperfeiçoamento de canais de venda, PMS, channel manager e motor de reservas.</span>
+            </button>
+            <button type="button" class="ciclo-no ciclo-esquerda" data-i="3" aria-pressed="false">
+              <span class="ciclo-num">04</span><strong>Marketing comercial</strong><em>Visibilidade</em>
+              <span class="ciclo-desc">Campanhas segmentadas, posicionamento digital e estratégias para estimular oportunidades diretas.</span>
+            </button>
+          </div>
+          <div class="ciclo-detalhe" aria-live="polite">
+            <p class="sobretitulo">Pilar <span id="cicloNum">01</span> · <span id="cicloChave">Estratégia</span></p>
+            <h3 id="cicloTitulo">Gestão comercial</h3>
+            <p id="cicloTexto">Estudo de mercado, estratégia tarifária, calendário de oportunidades e acompanhamento dos resultados.</p>
+            <p class="ciclo-dica">Passe o mouse ou toque em cada pilar. Um alimenta o outro, e o ciclo recomeça.</p>
+          </div>
+          <p class="ciclo-recomeca" aria-hidden="true">↻ e o ciclo recomeça</p>
         </div>
         <div class="b2b-transparencia">
           <p><strong>Transparência:</strong> o investimento em mídia paga e as mensalidades de sistemas contratados são definidos com o proprietário e custeados por ele. Não assumimos atividades operacionais presenciais.</p>
@@ -173,7 +200,7 @@
 
     <section class="b2b-secao fundo-creme" id="contato">
       <div class="b2b-wrap">
-        <p class="b2b-rotulo"><span>Seu próximo passo</span></p>
+        <p class="b2b-rotulo"><span>Seu próximo passo</span><span>09 / 09</span></p>
         <p class="sobretitulo">Vamos conversar?</p>
         <h2>Sua próxima oportunidade comercial pode começar aqui.</h2>
         <div class="b2b-duas">
@@ -184,7 +211,7 @@
                 <div><strong>Para quem é</strong><span>Pousadas, hotéis independentes, chalés, guest houses e casas de temporada.</span></div></li>
               <li><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#dca94e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
                 <div><strong>Sem operação direta</strong><span>Sua equipe local e seus serviços continuam sob sua responsabilidade.</span></div></li>
-              <li><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#dca94e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12l3 3a2 2 0 003 0l5-5"/><path d="M3 10l4-4 4 2 3-2 7 5-3 3"/><path d="M3 10l4 7 2 1"/></svg>
+              <li><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#dca94e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg>
                 <div><strong>Com parceria</strong><span>Planejamento, transparência, tecnologia e gestão comercial especializada.</span></div></li>
             </ul>
           </div>
@@ -207,10 +234,35 @@
     </section>
   </main>
 
-  <script src="js/dados.js?v=0.20.1-dev"></script>
-  <script src="js/app.js?v=0.20.1-dev"></script>
-  <script src="js/layout.js?v=0.20.1-dev"></script>
+  <script src="js/dados.js?v=0.21.0-dev"></script>
+  <script src="js/app.js?v=0.21.0-dev"></script>
+  <script src="js/layout.js?v=0.21.0-dev"></script>
   <script>
+    // Ciclo dos 4 pilares (parceiro): destaca um pilar e mostra a descrição ao lado.
+    (() => {
+      const nos = [...document.querySelectorAll(".ciclo-no")];
+      if (!nos.length) return;
+      let atual = 0, auto = null;
+      const mostrar = (i) => {
+        atual = i;
+        nos.forEach((n, j) => { n.classList.toggle("ativo", j === i); n.setAttribute("aria-pressed", j === i); });
+        const n = nos[i];
+        $("#cicloNum").textContent = n.querySelector(".ciclo-num").textContent;
+        $("#cicloChave").textContent = n.querySelector("em").textContent;
+        $("#cicloTitulo").textContent = n.querySelector("strong").textContent;
+        $("#cicloTexto").textContent = n.querySelector(".ciclo-desc").textContent;
+      };
+      const parar = () => { clearInterval(auto); auto = null; };
+      nos.forEach((n, i) => {
+        n.addEventListener("mouseenter", () => { parar(); mostrar(i); });
+        n.addEventListener("focus", () => { parar(); mostrar(i); });
+        n.addEventListener("click", () => { parar(); mostrar(i); });
+      });
+      // Gira sozinho devagar até a pessoa interagir (não gira com "reduzir movimento").
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        auto = setInterval(() => mostrar((atual + 1) % nos.length), 4000);
+      }
+    })();
     $("#parceirosLogos").innerHTML = faixaParceiros();
     $("#proximosPassos").innerHTML = PARCEIRO_PASSOS.map((t) => `<li>${esc(t)}</li>`).join("");
     $("#prazoResposta").textContent = PARCEIRO_PRAZO;
