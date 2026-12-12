@@ -2,15 +2,33 @@
 
 Protótipo do site de reservas [lavemferias.com.br](https://lavemferias.com.br), feito em HTML, CSS e JavaScript puros (sem instalar nada).
 
-## Link para acessar e validar
+## Links para acessar e validar
 
-**https://kauemb23.github.io/lavemferias-v/**
+| Ambiente | Link | Para quê |
+|---|---|---|
+| **Teste** | **https://kauemb23.github.io/lavemferias-v/** | Versão estável, que o pai valida |
+| **Dev** | **https://kauemb23.github.io/lavemferias-v/dev/** | Ideias maiores em teste (selo dourado "DEV" no canto) |
 
-O site é publicado pelo GitHub Pages a partir da branch `main`: tudo que entra na `main` aparece no link em 1 ou 2 minutos.
+O site é publicado pelo GitHub Pages a partir da branch `main`: tudo que entra na `main` aparece nos links em 1 ou 2 minutos.
 
 Versões anteriores ficam em **https://kauemb23.github.io/lavemferias-v/versoes/**
 
-Sem o link, dá para ver baixando o repositório e abrindo o `index.html` no navegador.
+Sem o link, dá para ver baixando o repositório e abrindo o `index.html` (ou `dev/index.html`) no navegador.
+
+## Teste e dev
+
+- O **dev** (pasta `dev/`) é onde as ideias novas entram primeiro. As fotos são as mesmas da pasta `img/`.
+- O que ficar bom e o pai aprovar passa para o **teste** com `./promover-dev.sh vX.Y.Z` (grava a versão atual do teste antes, como sempre).
+- Para começar o dev de novo a partir do teste: `./criar-dev.sh --recriar` (apaga o que está no dev).
+
+## Adicionar ou retirar uma hospedagem
+
+Tudo fica na lista `POUSADAS` em `js/dados.js` (no dev: `dev/js/dados.js`), com um modelo comentado logo abaixo da lista.
+
+- **Adicionar:** copiar o modelo e preencher. Só `id`, `nome` e `destino` são obrigatórios; o que faltar aparece como "Valores sob consulta", "Capacidade a confirmar" ou fundo colorido sem foto.
+- **Retirar por um tempo:** `ativa: false` (some do site inteiro, os dados ficam guardados).
+- **Destino novo:** acrescentar em `DESTINOS` (com `coord` para o mapa). Um destino sem hospedagem ativa some sozinho.
+- Busca, filtros, esteira "Para onde vamos?", mapa, rodapé e páginas de destino se atualizam sozinhos.
 
 ## Versões
 

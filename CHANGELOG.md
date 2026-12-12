@@ -4,6 +4,10 @@ Regra: **antes de cada atualização**, gravar a versão atual com `./salvar-ver
 (cria uma cópia em `versoes/vX.Y.Z/`), adicionar a linha em `versoes/index.html`,
 e só então fazer as mudanças. Depois, subir o número em `VERSAO` (`js/dados.js`) e anotar abaixo.
 
+## v0.14.2 (12/12/2026)
+- Corrigido o link de reserva da Pousada Mar à Vista: faltava o último caractere do código da pousada no sistema de reservas (conferido no cartão de visita airgo.bio/lavemferias).
+- Novo ambiente **dev** em `dev/` (veja o README): ideias maiores são testadas lá antes de vir para cá.
+
 ## v0.14.1 (12/12/2026)
 - Correção: logo depois da publicação, o navegador podia juntar a página nova com o estilo antigo guardado no cache, e a esteira aparecia quebrada (bolinhas empilhadas em coluna). Agora os arquivos de estilo e script levam a versão no endereço (`?v=0.14.1`), então cada versão nova força o navegador a baixar tudo de novo.
 

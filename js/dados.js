@@ -17,7 +17,9 @@
  */
 
 // Versão atual do site (mostrada no rodapé). Veja CHANGELOG.md.
-const VERSAO = "v0.14.1";
+const VERSAO = "v0.14.2";
+// Qual ambiente é este: "teste" (raiz do site) ou "dev" (pasta dev/, ideias em teste). Os scripts trocam sozinhos.
+const AMBIENTE = "teste";
 // Animação da logo do topo ao rolar: "suave" (encolhe e arredonda) ou "giro" (volta completa virando círculo).
 const ANIMACAO_LOGO = "giro";
 
@@ -223,7 +225,7 @@ const POUSADAS = [
   },
   {
     id: "pousada-mar-a-vista", nome: "Pousada Mar à Vista", destino: "ilha-de-boipeba", categorias: ["cafe"],
-    motor: "https://hbook.hsystem.com.br/Booking?companyId=67a279d6f90182ae44ebd55",
+    motor: "https://hbook.hsystem.com.br/Booking?companyId=67a279d6f90182ae44ebd555",
     precoDesde: 350, capacidade: 3, nota: 4.9,
     acomodacao: "Suítes duplas e triplas",
     chamada: "Em frente ao cais de chegada, com vista para o mar.",
