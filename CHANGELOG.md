@@ -4,6 +4,9 @@ Regra: **antes de cada atualização**, gravar a versão atual com `./salvar-ver
 (cria uma cópia em `versoes/vX.Y.Z/`), adicionar a linha em `versoes/index.html`,
 e só então fazer as mudanças. Depois, subir o número em `VERSAO` (`js/dados.js`) e anotar abaixo.
 
+## dev v0.22.1 (12/12/2026, só no dev)
+- Antes × depois: as respostas douradas agora acendem AOS POUCOS conforme a tela desce e voltam a apagar quando sobe, ligadas à rolagem como a logo (antes acendiam uma vez só). Com "reduzir movimento", ficam sempre acesas.
+
 ## dev v0.22.0 (12/12/2026, só no dev)
 - Parceiro: saiu a numeração "0X / 09" de todas as seções.
 - "Seu tempo está na operação": os 5 cartões viraram ANTES × DEPOIS. Cada linha mostra a dor (cinza, riscada) → a resposta da Lá Vem Férias (branco com dourado), e a resposta "acende" quando a linha entra na tela (todas acesas com "reduzir movimento"). Ícones de teclado trocados por ícones de linha (olho, etiqueta, rede, relógio, gráfico). As respostas usam só o que a própria página já promete (seções de tecnologia, apresentação e pilares).
