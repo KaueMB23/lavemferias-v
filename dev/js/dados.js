@@ -17,13 +17,18 @@
  */
 
 // Versão atual do site (mostrada no rodapé). Veja CHANGELOG.md.
-const VERSAO = "v0.18.0-dev";
+const VERSAO = "v0.19.0-dev";
 // Qual ambiente é este: "teste" (raiz do site) ou "dev" (pasta dev/, ideias em teste). Os scripts trocam sozinhos.
 const AMBIENTE = "dev";
 // Animação da logo do topo ao rolar: "suave" (encolhe e arredonda) ou "giro" (volta completa virando círculo).
 const ANIMACAO_LOGO = "giro";
 // Onda da logo usada como divisória: "A" simples, "B" com linha dourada, "C" três camadas (teste com ?onda=A no endereço).
 const ONDA = "B";
+// Selo com o símbolo da hospedagem nos cartões: "canto" (no canto da foto), "nome" (junto do nome) ou "nenhum".
+// Para comparar: ?selo=canto ou ?selo=nome no endereço.
+const SELO_HOSPEDAGEM = "canto";
+// No mapa ilustrado, mostrar o símbolo das hospedagens no lugar do pino dourado (teste com ?mapa=pinos).
+const MAPA_SIMBOLOS = true;
 
 // Logo oficial (servida pelo site atual). Se não carregar, o topo mostra o nome em texto.
 // Logo: cópia da imagem enviada pelo usuário em 11/12 (quadrado azul-marinho). Trocar pelo arquivo oficial quando chegar.
@@ -171,7 +176,7 @@ const CAPAS = [
 // Continua sendo EXEMPLO: precoDesde, nota e "chamada" (frase curta do cartão).
 const POUSADAS = [
   {
-    id: "pousada-gauleses", nome: "Pousada Gauleses", destino: "praia-do-rosa", categorias: ["cafe", "grupos"],
+    id: "pousada-gauleses", logo: "logos-hospedagens/pousada-gauleses.webp", simbolo: "logos-hospedagens/simbolos/pousada-gauleses.webp", nome: "Pousada Gauleses", destino: "praia-do-rosa", categorias: ["cafe", "grupos"],
     reserva: { tipo: "omnibees", link: "https://book.omnibees.com/hotelresults?c=10242&q=19444" },
     precoDesde: 420, capacidade: 5, nota: 4.9,
     acomodacao: "Suítes para 2, 3, 4 e 5 pessoas",
@@ -194,7 +199,7 @@ const POUSADAS = [
     fotos: ["pousadas/pousada-gauleses-1.webp", "pousadas/pousada-gauleses-2.webp", "pousadas/pousada-gauleses-3.webp", "pousadas/pousada-gauleses-4.webp", "pousadas/pousada-gauleses-5.webp", "pousadas/pousada-gauleses-6.webp"],
   },
   {
-    id: "chale-paraiso-do-arraial", nome: "Chalés Paraíso do Arraial", destino: "arraial-dajuda", categorias: ["cafe", "pet", "casas"],
+    id: "chale-paraiso-do-arraial", logo: "logos-hospedagens/chales-paraiso-do-arraial.webp", simbolo: "logos-hospedagens/simbolos/chales-paraiso-do-arraial.webp", nome: "Chalés Paraíso do Arraial", destino: "arraial-dajuda", categorias: ["cafe", "pet", "casas"],
     reserva: { tipo: "hsystem", link: "https://hbook.hsystem.com.br/Booking?companyId=69c2844df815c7fca5412180" },
     precoDesde: 290, capacidade: 3, nota: 4.8,
     acomodacao: "Até 3 pessoas · 30 m²",
@@ -214,7 +219,7 @@ const POUSADAS = [
     fotos: ["pousadas/chale-paraiso-do-arraial-1.webp", "pousadas/chale-paraiso-do-arraial-2.webp", "pousadas/chale-paraiso-do-arraial-3.webp", "pousadas/chale-paraiso-do-arraial-4.webp", "pousadas/chale-paraiso-do-arraial-5.webp"],
   },
   {
-    id: "villa-do-cajueiro", nome: "Villa do Cajueiro", destino: "imbassai", categorias: ["cozinha"],
+    id: "villa-do-cajueiro", logo: "logos-hospedagens/villa-do-cajueiro.webp", simbolo: "logos-hospedagens/simbolos/villa-do-cajueiro.webp", nome: "Villa do Cajueiro", destino: "imbassai", categorias: ["cozinha"],
     reserva: { tipo: "hsystem", link: "https://hbook.hsystem.com.br/Booking?companyId=68b5ee8fa9480727f2a94f66" },
     precoDesde: 260, capacidade: 3, nota: 4.8,
     acomodacao: "Lofts e suítes para até 3 pessoas",
@@ -235,7 +240,7 @@ const POUSADAS = [
     fotos: ["pousadas/villa-do-cajueiro-1.webp", "pousadas/villa-do-cajueiro-2.webp", "pousadas/villa-do-cajueiro-3.webp", "pousadas/villa-do-cajueiro-4.webp"],
   },
   {
-    id: "pousada-mar-a-vista", nome: "Pousada Mar à Vista", destino: "ilha-de-boipeba", categorias: ["cafe"],
+    id: "pousada-mar-a-vista", logo: "logos-hospedagens/pousada-mar-a-vista.webp", simbolo: "logos-hospedagens/simbolos/pousada-mar-a-vista.webp", nome: "Pousada Mar à Vista", destino: "ilha-de-boipeba", categorias: ["cafe"],
     reserva: { tipo: "hsystem", link: "https://hbook.hsystem.com.br/Booking?companyId=67a279d6f90182ae44ebd555" },
     precoDesde: 350, capacidade: 3, nota: 4.9,
     acomodacao: "Suítes duplas e triplas",
@@ -259,7 +264,7 @@ const POUSADAS = [
   },
   {
     reserva: { tipo: "ayrton" },  // link do Ayrton ainda não saiu: enquanto isso, WhatsApp
-    id: "casa-do-renato", nome: "Casa do Renato Lençóis", destino: "chapada-diamantina", categorias: ["casas", "cozinha", "grupos"],
+    id: "casa-do-renato", logo: "logos-hospedagens/casa-do-renato.webp", simbolo: "logos-hospedagens/simbolos/casa-do-renato.webp", nome: "Casa do Renato Lençóis", destino: "chapada-diamantina", categorias: ["casas", "cozinha", "grupos"],
     precoDesde: 380, capacidade: 6, nota: 4.9,
     acomodacao: "Casa de 3 quartos · até 6 pessoas",
     chamada: "Casa rústica a 400 m do centro histórico de Lençóis.",
@@ -280,7 +285,7 @@ const POUSADAS = [
   },
   {
     reserva: { tipo: "ayrton" },  // link do Ayrton ainda não saiu: enquanto isso, WhatsApp
-    id: "casa-rosado", nome: "Casa Rosado Guest House", destino: "guarajuba", categorias: ["pe-na-areia", "casas", "grupos"],
+    id: "casa-rosado", logo: "logos-hospedagens/casa-rosado.webp", simbolo: "logos-hospedagens/simbolos/casa-rosado.webp", nome: "Casa Rosado Guest House", destino: "guarajuba", categorias: ["pe-na-areia", "casas", "grupos"],
     precoDesde: 330, capacidade: 6, capacidadeExemplo: true, nota: 4.8,
     acomodacao: "Suítes privativas",
     chamada: "Pé na areia, de frente para o mar de Guarajuba.",
@@ -299,7 +304,7 @@ const POUSADAS = [
     fotos: ["pousadas/casa-rosado-1.webp", "pousadas/casa-rosado-2.webp", "pousadas/casa-rosado-3.webp", "pousadas/casa-rosado-4.webp", "pousadas/casa-rosado-5.webp"],
   },
   {
-    id: "pousada-praia-de-santo-antonio", nome: "Pousada Praia de Santo Antônio", destino: "praia-de-santo-antonio", categorias: ["pe-na-areia", "cozinha"],
+    id: "pousada-praia-de-santo-antonio", logo: "logos-hospedagens/pousada-praia-de-santo-antonio.webp", simbolo: "logos-hospedagens/simbolos/pousada-praia-de-santo-antonio.webp", nome: "Pousada Praia de Santo Antônio", destino: "praia-de-santo-antonio", categorias: ["pe-na-areia", "cozinha"],
     reserva: { tipo: "hsystem", link: "https://hbook.hsystem.com.br/Booking?companyId=6a5f816abc6bbe7651440378" },
     precoDesde: 280, capacidade: 4, nota: 4.7,
     acomodacao: "Studios para até 4 pessoas",
@@ -320,7 +325,7 @@ const POUSADAS = [
     fotos: ["pousadas/pousada-praia-de-santo-antonio-1.webp", "pousadas/pousada-praia-de-santo-antonio-2.webp", "pousadas/pousada-praia-de-santo-antonio-3.webp", "pousadas/pousada-praia-de-santo-antonio-4.webp", "pousadas/pousada-praia-de-santo-antonio-5.webp"],
   },
   {
-    id: "pousada-sky-dream", nome: "Pousada Sky Dream", destino: "porto-seguro", categorias: ["pe-na-areia", "cafe", "pet"],
+    id: "pousada-sky-dream", logo: "logos-hospedagens/pousada-sky-dream.webp", simbolo: "logos-hospedagens/simbolos/pousada-sky-dream.webp", nome: "Pousada Sky Dream", destino: "porto-seguro", categorias: ["pe-na-areia", "cafe", "pet"],
     reserva: { tipo: "hsystem", link: "https://hbook.hsystem.com.br/Booking?companyId=6a734bd992614a621dc3b691" },
     precoDesde: 310, capacidade: 3, nota: 4.8,
     acomodacao: "Suítes para até 3 pessoas",
@@ -344,7 +349,8 @@ const POUSADAS = [
   {
     // Os 4 apartamentos que apareciam soltos em Porto Seguro no site atual são do Mestre Lord:
     // agora aparecem só aqui, em "Acomodações" (capacidade de cada um a confirmar). Fotos do Mestre Lord ainda não chegaram.
-    id: "mestre-lord", nome: "Mestre & Lord Apart Hotel", destino: "porto-seguro", categorias: ["cozinha", "pet", "grupos"],
+    // Logo só de texto: sem símbolo, o selo usa as iniciais.
+    id: "mestre-lord", logo: "logos-hospedagens/mestre-lord.webp", simbolo: null, nome: "Mestre & Lord Apart Hotel", destino: "porto-seguro", categorias: ["cozinha", "pet", "grupos"],
     reserva: { tipo: "hsystem", link: "https://hbook.hsystem.com.br/Booking?companyId=69e2356fca10327af5cfed81" },
     precoDesde: 450, capacidade: 6, nota: 4.7,
     acomodacao: "Apartamentos para até 6 pessoas",
@@ -375,7 +381,7 @@ const POUSADAS = [
   // Faltam com o pai: capacidade, preço, comodidades completas e motor de reservas (hoje vão para o WhatsApp, como no cartão).
   {
     reserva: { tipo: "ayrton" },  // link do Ayrton ainda não saiu: enquanto isso, WhatsApp
-    id: "casa-mae-imbassai", nome: "Casa Mãe", destino: "imbassai", categorias: ["casas", "cozinha", "grupos"],
+    id: "casa-mae-imbassai", logo: "logos-hospedagens/casa-mae-e-casa-filha.webp", simbolo: "logos-hospedagens/simbolos/casa-mae-e-casa-filha.webp", nome: "Casa Mãe", destino: "imbassai", categorias: ["casas", "cozinha", "grupos"],
     acomodacao: "Casa com 3 suítes",
     chamada: "Casa com piscina e 3 suítes, a poucos passos do mar.",
     destaques: ["3 suítes", "Suíte com hidromassagem", "Piscina", "Área gourmet", "Fogueira"],
@@ -387,7 +393,7 @@ const POUSADAS = [
   },
   {
     reserva: { tipo: "ayrton" },  // link do Ayrton ainda não saiu: enquanto isso, WhatsApp
-    id: "casa-filha-imbassai", nome: "Casa Filha", destino: "imbassai", categorias: ["casas", "cozinha"],
+    id: "casa-filha-imbassai", logo: "logos-hospedagens/casa-mae-e-casa-filha.webp", simbolo: "logos-hospedagens/simbolos/casa-mae-e-casa-filha.webp", nome: "Casa Filha", destino: "imbassai", categorias: ["casas", "cozinha"],
     acomodacao: "Casa com 2 suítes",
     chamada: "Duas suítes, lareira externa e espaço gourmet numa vila tranquila.",
     destaques: ["2 suítes com ar-condicionado", "Lareira externa", "Espaço gourmet", "Praia a poucos minutos a pé"],
@@ -439,6 +445,8 @@ const POUSADAS = [
  *    sobre: ["Parágrafo 1", "Parágrafo 2"], convite: "Frase final.",
  *    comodidades: { principais: [], quarto: [], lazer: [] },
  *    fotos: ["pousadas/nome-1.webp"],  // arquivos em img/pousadas/ ou links https://
+ *    logo: "logos-hospedagens/nome.webp",              // logo completa (página da hospedagem e página de parceiro)
+ *    simbolo: "logos-hospedagens/simbolos/nome.webp",  // recorte redondo (selo do cartão e mapa). Sem símbolo: iniciais
  *  },
  */
 

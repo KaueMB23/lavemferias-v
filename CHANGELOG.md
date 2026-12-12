@@ -4,6 +4,13 @@ Regra: **antes de cada atualização**, gravar a versão atual com `./salvar-ver
 (cria uma cópia em `versoes/vX.Y.Z/`), adicionar a linha em `versoes/index.html`,
 e só então fazer as mudanças. Depois, subir o número em `VERSAO` (`js/dados.js`) e anotar abaixo.
 
+## dev v0.19.0 (12/12/2026, só no dev)
+- Logos das hospedagens em uso. Símbolos recortados em `img/logos-hospedagens/simbolos/`; campos `logo` e `simbolo` em cada hospedagem (sem símbolo, aparecem as iniciais).
+- Selo nos cartões: no canto da foto (`SELO_HOSPEDAGEM = "canto"`) ou junto do nome ("nome"); dá para comparar com `?selo=canto` / `?selo=nome`.
+- Logo completa ao lado do nome na página da hospedagem.
+- Página de parceiro: faixa "Quem já está com a gente" com as logos.
+- Mapa: símbolos das hospedagens ao lado de cada destino (`?mapa=pinos` mostra o mapa sem eles).
+
 ## v0.18.0 (12/12/2026): o dev passou para o teste
 Aprovado pelo usuário. v0.14.2 gravada antes em `versoes/v0.14.2/`. O teste agora tem tudo que estava no dev:
 - Ondas da logo, sol nascendo, mapa ilustrado com abas (Bahia, Sul) e contagem regressiva.

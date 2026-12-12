@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Seja nosso parceiro · Gestão comercial hoteleira · Lá Vem Férias</title>
   <meta name="description" content="Gestão comercial hoteleira para pousadas, hotéis independentes, chalés, guest houses e casas de temporada. Sua hospedagem cuida de receber; nossa gestão cuida de vender.">
-  <link rel="stylesheet" href="css/estilo.css?v=0.18.0-dev">
+  <link rel="stylesheet" href="css/estilo.css?v=0.19.0-dev">
 </head>
 <body data-pagina="parceiro" class="pagina-b2b">
   <!-- Textos tirados da prévia enviada pelo seu pai (PREVIA_PAGINA_COMPLETA.png, out/2026).
@@ -24,6 +24,13 @@
           <p class="b2b-tipos">Pousadas e hotéis · Chalés e guest houses · Casas de temporada</p>
         </div>
         <div class="b2b-foto foto" style="background-image:url('../img/pousadas/pousada-sky-dream-1.webp')" role="img" aria-label="Piscina da Pousada Sky Dream, parceira em Porto Seguro"></div>
+      </div>
+    </section>
+
+    <section class="b2b-secao faixa-parceiros">
+      <div class="b2b-wrap">
+        <p class="sobretitulo dourado">Quem já está com a gente</p>
+        <div class="parceiros-logos" id="parceirosLogos"></div>
       </div>
     </section>
 
@@ -196,10 +203,11 @@
     </section>
   </main>
 
-  <script src="js/dados.js?v=0.18.0-dev"></script>
-  <script src="js/app.js?v=0.18.0-dev"></script>
-  <script src="js/layout.js?v=0.18.0-dev"></script>
+  <script src="js/dados.js?v=0.19.0-dev"></script>
+  <script src="js/app.js?v=0.19.0-dev"></script>
+  <script src="js/layout.js?v=0.19.0-dev"></script>
   <script>
+    $("#parceirosLogos").innerHTML = faixaParceiros();
     $("#formParceiro").addEventListener("submit", (e) => {
       e.preventDefault();
       const f = Object.fromEntries(new FormData(e.target));

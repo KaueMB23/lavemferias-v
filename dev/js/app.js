@@ -17,6 +17,16 @@ function fundoFoto(arquivo, destino) {
 }
 // Preço é só vitrine ("a partir de"): o valor real, o calendário e o pagamento ficam no motor de reservas. Sem preço, não mostra nada.
 const precoTexto = (p) => (p.precoDesde ? `a partir de <strong>${reais(p.precoDesde)}</strong><span>/noite</span>` : "");
+// Símbolo da hospedagem (recorte da logo) num círculo; sem símbolo, as iniciais.
+const PALAVRAS_FRACAS = /^(pousada|casa|hotel|apart|apart-hotel|guest|house|do|da|de|dos|das|e|&|lençóis|imbassaí)$/i;
+function iniciais(nome) {
+  const fortes = nome.split(/\s+/).filter((w) => !PALAVRAS_FRACAS.test(w));
+  return (fortes.length ? fortes : nome.split(/\s+/)).slice(0, 2).map((w) => w[0].toUpperCase()).join("");
+}
+const simboloHTML = (p, cls = "") => p.simbolo
+  ? `<span class="simbolo ${cls}"><img src="${srcImg(p.simbolo)}" alt="" loading="lazy"></span>`
+  : `<span class="simbolo simbolo-iniciais ${cls}" aria-hidden="true">${esc(iniciais(p.nome))}</span>`;
+const modoSelo = () => new URLSearchParams(location.search).get("selo") || SELO_HOSPEDAGEM;
 const seloNota = (p) => (p.nota ? `<span class="selo-nota">★ ${p.nota.toFixed(1)}</span>` : "");
 
 function dataBR(iso) {
@@ -72,11 +82,12 @@ function cartaoPousada(p, params = "") {
   return `
   <a class="card" href="pousada.html?id=${p.id}${params}">
     <div class="card-foto foto" style="${fundoFoto(fotoPequena(p.fotos[0]), d)}" role="img" aria-label="Foto da ${esc(p.nome)}">
+      ${modoSelo() === "canto" ? simboloHTML(p, "simbolo-canto") : ""}
       ${seloNota(p)}
     </div>
     <div class="card-corpo">
       <p class="card-local">${esc(d.nome)} · ${d.uf}</p>
-      <h3>${esc(p.nome)}</h3>
+      ${modoSelo() === "nome" ? `<h3 class="com-simbolo">${simboloHTML(p, "simbolo-nome")}<span>${esc(p.nome)}</span></h3>` : `<h3>${esc(p.nome)}</h3>`}
       <p class="card-chamada">${esc(p.chamada)}</p>
       <p class="card-capacidade">${esc(p.acomodacao || `Até ${p.capacidade} hóspedes`)}</p>
       <ul class="tags">${etiquetasCartao(p).map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
@@ -217,8 +228,15 @@ function mapaDestinos(uf) {
     const interior = reg.interiorAte != null && d.coord[0] < reg.interiorAte;
     const ly = interior ? y - 14 : Math.max(y - 4, ultimo + 26);
     if (!interior) ultimo = ly;
-    const lx = interior ? x + 14 : x + 38;
-    return `<a href="destino.html?id=${d.id}" class="mapa-pino"><line x1="${x}" y1="${y}" x2="${lx - 4}" y2="${ly - 5}"/><circle cx="${x}" cy="${y}" r="7"/><text x="${lx}" y="${ly}" class="${interior || !reg.costa ? (reg.costa ? "terra" : "mar") : "mar"}">${esc(d.nome)}</text></a>`;
+    const lx = interior ? x + 22 : x + 42;
+    const usarSimbolos = (new URLSearchParams(location.search).get("mapa") || (MAPA_SIMBOLOS ? "simbolos" : "pinos")) === "simbolos";
+    const hs = usarSimbolos ? POUSADAS.filter((h) => h.destino === d.id).filter((h, i, l) => !h.simbolo || l.findIndex((o) => o.simbolo === h.simbolo) === i).slice(0, 4) : [];
+    const x0 = lx + 8;
+    const simbolos = hs.map((h, i) => { const cx = x0 + i * 26, cy = ly - 6, id = `c${d.id}${i}`;
+      return h.simbolo
+        ? `<g class="mapa-simbolo"><clipPath id="${id}"><circle cx="${cx}" cy="${cy}" r="11"/></clipPath><circle cx="${cx}" cy="${cy}" r="12.5" class="mapa-simbolo-borda"/><image href="${srcImg(h.simbolo)}" x="${cx - 11}" y="${cy - 11}" width="22" height="22" clip-path="url(#${id})"/><title>${esc(h.nome)}</title></g>`
+        : `<g class="mapa-simbolo"><circle cx="${cx}" cy="${cy}" r="12.5" class="mapa-simbolo-iniciais"/><text x="${cx}" y="${cy + 4}" text-anchor="middle" class="mapa-simbolo-texto">${esc(iniciais(h.nome))}</text><title>${esc(h.nome)}</title></g>`; }).join("");
+    return `<a href="destino.html?id=${d.id}" class="mapa-pino"><line x1="${x}" y1="${y}" x2="${lx - 4}" y2="${ly - 5}"/><circle cx="${x}" cy="${y}" r="7"/>${simbolos}<text x="${lx + (hs.length ? hs.length * 26 + 4 : 0)}" y="${ly}" class="${interior || !reg.costa ? (reg.costa ? "terra" : "mar") : "mar"}">${esc(d.nome)}</text></a>`;
   }).join("");
   const raios = Array.from({ length: 12 }, (_, i) => `<line x1="0" y1="-48" x2="0" y2="-60" transform="rotate(${i * 30})"/>`).join("");
   return `<svg viewBox="0 0 ${W} ${H}" class="mapa-svg" role="img" aria-label="Mapa ilustrado: destinos em ${esc(UF_NOME[uf] || uf)}">
@@ -263,4 +281,12 @@ function contagemFerias(entradaEl, alvo) {
   entradaEl.addEventListener("change", mostrar);
   entradaEl.addEventListener("input", mostrar);
   mostrar();
+}
+
+// Faixa "Quem já está com a gente": logos completas das hospedagens (uma vez cada logo).
+function faixaParceiros() {
+  const vistas = new Set();
+  return POUSADAS.filter((p) => p.logo && !vistas.has(p.logo) && vistas.add(p.logo))
+    .sort((x, y) => x.nome.localeCompare(y.nome, "pt-BR"))
+    .map((p) => `<a class="parceiro-logo" href="pousada.html?id=${p.id}" title="${esc(p.nome)}"><img src="${srcImg(p.logo)}" alt="${esc(p.nome)}" loading="lazy"></a>`).join("");
 }
