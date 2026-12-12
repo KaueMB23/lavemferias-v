@@ -17,7 +17,7 @@
  */
 
 // Versão atual do site (mostrada no rodapé). Veja CHANGELOG.md.
-const VERSAO = "v0.15.1-dev";
+const VERSAO = "v0.16.0-dev";
 // Qual ambiente é este: "teste" (raiz do site) ou "dev" (pasta dev/, ideias em teste). Os scripts trocam sozinhos.
 const AMBIENTE = "dev";
 // Animação da logo do topo ao rolar: "suave" (encolhe e arredonda) ou "giro" (volta completa virando círculo).
@@ -172,7 +172,7 @@ const CAPAS = [
 const POUSADAS = [
   {
     id: "pousada-gauleses", nome: "Pousada Gauleses", destino: "praia-do-rosa", categorias: ["cafe", "grupos"],
-    motor: "https://book.omnibees.com/hotelresults?c=10242&q=19444",
+    reserva: { tipo: "omnibees", link: "https://book.omnibees.com/hotelresults?c=10242&q=19444" },
     precoDesde: 420, capacidade: 5, nota: 4.9,
     acomodacao: "Suítes para 2, 3, 4 e 5 pessoas",
     chamada: "Suítes aconchegantes, piscina aquecida e jacuzzi no Rosa.",
@@ -195,7 +195,7 @@ const POUSADAS = [
   },
   {
     id: "chale-paraiso-do-arraial", nome: "Chalés Paraíso do Arraial", destino: "arraial-dajuda", categorias: ["cafe", "pet", "casas"],
-    motor: "https://hbook.hsystem.com.br/Booking?companyId=69c2844df815c7fca5412180",
+    reserva: { tipo: "hsystem", link: "https://hbook.hsystem.com.br/Booking?companyId=69c2844df815c7fca5412180" },
     precoDesde: 290, capacidade: 3, nota: 4.8,
     acomodacao: "Até 3 pessoas · 30 m²",
     chamada: "Chalés privativos no verde, com café da manhã na varanda.",
@@ -215,7 +215,7 @@ const POUSADAS = [
   },
   {
     id: "villa-do-cajueiro", nome: "Villa do Cajueiro", destino: "imbassai", categorias: ["cozinha"],
-    motor: "https://hbook.hsystem.com.br/Booking?companyId=68b5ee8fa9480727f2a94f66",
+    reserva: { tipo: "hsystem", link: "https://hbook.hsystem.com.br/Booking?companyId=68b5ee8fa9480727f2a94f66" },
     precoDesde: 260, capacidade: 3, nota: 4.8,
     acomodacao: "Lofts e suítes para até 3 pessoas",
     chamada: "Lofts com cozinha e piscina, cercados pelo verde.",
@@ -236,7 +236,7 @@ const POUSADAS = [
   },
   {
     id: "pousada-mar-a-vista", nome: "Pousada Mar à Vista", destino: "ilha-de-boipeba", categorias: ["cafe"],
-    motor: "https://hbook.hsystem.com.br/Booking?companyId=67a279d6f90182ae44ebd555",
+    reserva: { tipo: "hsystem", link: "https://hbook.hsystem.com.br/Booking?companyId=67a279d6f90182ae44ebd555" },
     precoDesde: 350, capacidade: 3, nota: 4.9,
     acomodacao: "Suítes duplas e triplas",
     chamada: "Em frente ao cais de chegada, com vista para o mar.",
@@ -258,6 +258,7 @@ const POUSADAS = [
     fotos: ["pousadas/pousada-mar-a-vista-1.webp", "pousadas/pousada-mar-a-vista-2.webp", "pousadas/pousada-mar-a-vista-3.webp", "pousadas/pousada-mar-a-vista-4.webp", "pousadas/pousada-mar-a-vista-5.webp"],
   },
   {
+    reserva: { tipo: "ayrton" },  // link do Ayrton ainda não saiu: enquanto isso, WhatsApp
     id: "casa-do-renato", nome: "Casa do Renato Lençóis", destino: "chapada-diamantina", categorias: ["casas", "cozinha", "grupos"],
     precoDesde: 380, capacidade: 6, nota: 4.9,
     acomodacao: "Casa de 3 quartos · até 6 pessoas",
@@ -278,6 +279,7 @@ const POUSADAS = [
     fotos: ["pousadas/casa-do-renato-1.webp", "pousadas/casa-do-renato-2.webp", "pousadas/casa-do-renato-3.webp", "pousadas/casa-do-renato-4.webp", "pousadas/casa-do-renato-5.webp"],
   },
   {
+    reserva: { tipo: "ayrton" },  // link do Ayrton ainda não saiu: enquanto isso, WhatsApp
     id: "casa-rosado", nome: "Casa Rosado Guest House", destino: "guarajuba", categorias: ["pe-na-areia", "casas", "grupos"],
     precoDesde: 330, capacidade: 6, capacidadeExemplo: true, nota: 4.8,
     acomodacao: "Suítes privativas",
@@ -298,7 +300,7 @@ const POUSADAS = [
   },
   {
     id: "pousada-praia-de-santo-antonio", nome: "Pousada Praia de Santo Antônio", destino: "praia-de-santo-antonio", categorias: ["pe-na-areia", "cozinha"],
-    motor: "https://hbook.hsystem.com.br/Booking?companyId=6a5f816abc6bbe7651440378",
+    reserva: { tipo: "hsystem", link: "https://hbook.hsystem.com.br/Booking?companyId=6a5f816abc6bbe7651440378" },
     precoDesde: 280, capacidade: 4, nota: 4.7,
     acomodacao: "Studios para até 4 pessoas",
     chamada: "Studios com cozinha, à beira-mar.",
@@ -319,7 +321,7 @@ const POUSADAS = [
   },
   {
     id: "pousada-sky-dream", nome: "Pousada Sky Dream", destino: "porto-seguro", categorias: ["pe-na-areia", "cafe", "pet"],
-    motor: "https://hbook.hsystem.com.br/Booking?companyId=6a734bd992614a621dc3b691",
+    reserva: { tipo: "hsystem", link: "https://hbook.hsystem.com.br/Booking?companyId=6a734bd992614a621dc3b691" },
     precoDesde: 310, capacidade: 3, nota: 4.8,
     acomodacao: "Suítes para até 3 pessoas",
     chamada: "Beira-mar na Praia do Mutá, com tema de aviação.",
@@ -343,7 +345,7 @@ const POUSADAS = [
     // Os 4 apartamentos que apareciam soltos em Porto Seguro no site atual são do Mestre Lord:
     // agora aparecem só aqui, em "Acomodações" (capacidade de cada um a confirmar). Fotos do Mestre Lord ainda não chegaram.
     id: "mestre-lord", nome: "Mestre & Lord Apart Hotel", destino: "porto-seguro", categorias: ["cozinha", "pet", "grupos"],
-    motor: "https://hbook.hsystem.com.br/Booking?companyId=69e2356fca10327af5cfed81",
+    reserva: { tipo: "hsystem", link: "https://hbook.hsystem.com.br/Booking?companyId=69e2356fca10327af5cfed81" },
     precoDesde: 450, capacidade: 6, nota: 4.7,
     acomodacao: "Apartamentos para até 6 pessoas",
     chamada: "Apartamentos com cozinha a 300 m da praia de Taperapuã.",
@@ -372,6 +374,7 @@ const POUSADAS = [
   // Textos resumidos do cartão; FOTOS são links para as fotos do cartão (trocar por arquivos em img/pousadas/ quando o pai mandar).
   // Faltam com o pai: capacidade, preço, comodidades completas e motor de reservas (hoje vão para o WhatsApp, como no cartão).
   {
+    reserva: { tipo: "ayrton" },  // link do Ayrton ainda não saiu: enquanto isso, WhatsApp
     id: "casa-mae-imbassai", nome: "Casa Mãe", destino: "imbassai", categorias: ["casas", "cozinha", "grupos"],
     acomodacao: "Casa com 3 suítes",
     chamada: "Casa com piscina e 3 suítes, a poucos passos do mar.",
@@ -383,6 +386,7 @@ const POUSADAS = [
     fotos: ["https://meuairgo.com.br/assets/uploads/images/catalog-products/produto-img-20260825-wa0020-20-10-2026-19-50.png", "https://meuairgo.com.br/assets/uploads/images/catalog-products/produto-img-20260825-wa0027-20-10-2026-19-50.png", "https://meuairgo.com.br/assets/uploads/images/catalog-products/produto-img-20260825-wa0015-20-10-2026-19-51.png", "https://meuairgo.com.br/assets/uploads/images/catalog-products/produto-img-20260825-wa0011-20-10-2026-19-51.png", "https://meuairgo.com.br/assets/uploads/images/catalog-products/produto-dbeac596-e043-4e71-9093-6ab235957bd4-20-10-2026-19-52.png"],
   },
   {
+    reserva: { tipo: "ayrton" },  // link do Ayrton ainda não saiu: enquanto isso, WhatsApp
     id: "casa-filha-imbassai", nome: "Casa Filha", destino: "imbassai", categorias: ["casas", "cozinha"],
     acomodacao: "Casa com 2 suítes",
     chamada: "Duas suítes, lareira externa e espaço gourmet numa vila tranquila.",
@@ -395,7 +399,7 @@ const POUSADAS = [
   },
   // Da lista oficial do pai (12/12), ainda sem fotos nem textos: só nome e destino (o resto aparece "a confirmar").
   { id: "village-da-mata", nome: "Village da Mata", destino: "arraial-dajuda" },
-  { id: "casa-brisa-do-mar", nome: "Casa Brisa do Mar", destino: "imbassai", categorias: ["casas"] },
+  { id: "casa-brisa-do-mar", nome: "Casa Brisa do Mar", destino: "imbassai", categorias: ["casas"], reserva: { tipo: "ayrton" } },
   {
     // Fora da lista oficial do pai (12/12): escondido, mas guardado. Para voltar, apague a linha "ativa: false".
     ativa: false,
@@ -425,8 +429,10 @@ const POUSADAS = [
  *    nome: "Nome da Hospedagem",
  *    destino: "imbassai",              // id de um destino da lista DESTINOS
  *    categorias: ["cafe", "pet"],      // ids da lista CATEGORIAS (filtros)
- *    motor: "https://...",             // link do sistema de reservas; sem motor, o botão vai para o WhatsApp
- *    precoDesde: 300, capacidade: 4, nota: 4.8,
+ *    reserva: { tipo: "hsystem", link: "https://..." },  // tipos: hsystem, omnibees, ayrton, proprio, whatsapp
+ *                                      // sem reserva (ou sem link), o botão vai para o WhatsApp
+ *    precoDesde: 300,                  // "a partir de R$ 300" (vitrine). Sem preço, o valor some e fica só o botão
+ *    capacidade: 4, nota: 4.8,
  *    acomodacao: "Suítes para até 4 pessoas",
  *    chamada: "Frase curta do cartão.",
  *    destaques: ["Piscina", "Café da manhã"],
@@ -450,6 +456,7 @@ const POUSADAS = [
     p.sobre = p.sobre || [];
     p.chamada = p.chamada || "";
     p.acomodacao = p.acomodacao || (p.capacidade ? `Até ${p.capacidade} hóspedes` : "Capacidade a confirmar");
+    if (!p.reserva) p.reserva = p.motor ? { tipo: /omnibees/.test(p.motor) ? "omnibees" : "hsystem", link: p.motor } : { tipo: "whatsapp" };
     p.sobreTitulo = p.sobreTitulo || `${p.nome} – ${d.nome} | ${UF_NOME[d.uf] || d.uf}`;
   });
   POUSADAS.splice(0, POUSADAS.length, ...ativas);

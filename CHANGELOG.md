@@ -4,6 +4,13 @@ Regra: **antes de cada atualização**, gravar a versão atual com `./salvar-ver
 (cria uma cópia em `versoes/vX.Y.Z/`), adicionar a linha em `versoes/index.html`,
 e só então fazer as mudanças. Depois, subir o número em `VERSAO` (`js/dados.js`) e anotar abaixo.
 
+## dev v0.16.0 (12/12/2026, só no dev)
+- Reservas numa camada única: `reservar(hospedagem, { entrada, saida, hospedes })` em `dev/js/app.js`. Cada hospedagem diz o motor em `dev/js/dados.js`: `reserva: { tipo, link }`, com tipos hsystem, omnibees, ayrton, proprio e whatsapp.
+- Casas marcadas como "ayrton"; sem link ainda, vão sozinhas para o WhatsApp.
+- Tipo "proprio" abre a página `reservar.html` ("Reserva direta pelo site: em breve"), que é o lugar do futuro motor próprio.
+- Lugar reservado (`DATAS_NO_LINK`) para mandar as datas no link do HSystem/Omnibees quando os parâmetros forem confirmados.
+- Preço é só vitrine: "a partir de R$ X" (campo `precoDesde`). Sem preço, o valor some e fica só o botão.
+
 ## dev v0.15.1 (12/12/2026, só no dev)
 - Hospedagens iguais à lista oficial do pai (13): entraram Village da Mata (Arraial d'Ajuda) e Casa Brisa do Mar (Imbassaí), ainda só com nome e destino ("Fotos e descrição em breve").
 - Rancho do Limão escondido com `ativa: false` (não está na lista); com isso o destino Sana saiu sozinho.

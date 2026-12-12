@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hospedagem · Lá Vem Férias</title>
-  <link rel="stylesheet" href="css/estilo.css?v=0.15.1-dev">
+  <link rel="stylesheet" href="css/estilo.css?v=0.16.0-dev">
 </head>
 <body data-pagina="hospedagens">
 
   <main id="pagina" class="pagina-pousada"></main>
 
-  <script src="js/dados.js?v=0.15.1-dev"></script>
-  <script src="js/app.js?v=0.15.1-dev"></script>
-  <script src="js/layout.js?v=0.15.1-dev"></script>
+  <script src="js/dados.js?v=0.16.0-dev"></script>
+  <script src="js/app.js?v=0.16.0-dev"></script>
+  <script src="js/layout.js?v=0.16.0-dev"></script>
   <script>
     const q = new URLSearchParams(location.search);
     const p = pousadaPorId(q.get("id"));
@@ -27,6 +27,7 @@
       document.title = `${p.nome} em ${d.nome} · Lá Vem Férias`;
       const outras = POUSADAS.filter((o) => o.id !== p.id && (o.destino === p.destino)).concat(
         POUSADAS.filter((o) => o.id !== p.id && o.destino !== p.destino)).slice(0, 3);
+      const rv = reservar(p);
       const mapa = `https://maps.google.com/maps?q=${encodeURIComponent(`${d.nome}, ${d.uf}, Brasil`)}&z=13&output=embed`;
 
       pagina.innerHTML = `
@@ -69,7 +70,7 @@
         </article>
 
         <aside class="caixa-reserva" id="reserva">
-          <p class="preco">${precoTexto(p)}</p>
+          ${p.precoDesde ? `<p class="preco">${precoTexto(p)}</p>` : `<p class="preco"><strong>Faça sua reserva</strong></p>`}
           <form id="formReserva">
             <div class="duas">
               <label><span>Entrada</span><input type="date" id="rEntrada"></label>
@@ -81,11 +82,11 @@
             </label>
             <p class="contagem" id="contagem" role="status" hidden></p>
             <p class="estimativa" id="estimativa"></p>
-            ${p.motor
-              ? `<a class="btn btn-reservar" id="btnReservar" target="_blank" rel="noopener" href="${p.motor}">Reservar agora</a>
+            ${!rv.viaWhatsApp
+              ? `<a class="btn btn-reservar" id="btnReservar" ${rv.externo ? 'target="_blank" rel="noopener"' : ""} href="${rv.href}">Reservar agora</a>
             <a class="btn btn-zap-linha" id="btnDuvidas" target="_blank" rel="noopener" href="#">Tirar dúvidas pelo WhatsApp</a>`
               : `<a class="btn btn-zap" id="btnReservar" target="_blank" rel="noopener" href="#">Reservar pelo WhatsApp</a>`}
-            <p class="miudo">${p.motor ? "Você escolhe as datas e confirma a reserva no sistema de reservas da pousada. Dúvidas? A gente responde no WhatsApp." : "Você será atendido por uma pessoa da nossa equipe, que confirma a disponibilidade e o valor final."}</p>
+            <p class="miudo">${!rv.viaWhatsApp ? "Você confere preço e disponibilidade e confirma a reserva no sistema de reservas. Dúvidas? A gente responde no WhatsApp." : "Você será atendido por uma pessoa da nossa equipe, que confirma a disponibilidade e o valor final."}</p>
           </form>
         </aside>
       </div>
@@ -96,8 +97,8 @@
       </section>
 
       <div class="barra-reserva-celular">
-        <p class="preco">${precoTexto(p)}</p>
-        <a class="btn ${p.motor ? "btn-reservar" : "btn-zap"}" ${p.motor ? `href="${p.motor}" target="_blank" rel="noopener"` : 'href="#reserva"'}>Reservar</a>
+        <p class="preco">${precoTexto(p) || `<strong>${esc(p.nome)}</strong>`}</p>
+        <a class="btn ${!rv.viaWhatsApp ? "btn-reservar" : "btn-zap"}" ${!rv.viaWhatsApp ? `href="${rv.href}"${rv.externo ? ' target="_blank" rel="noopener"' : ""}` : 'href="#reserva"'}>Reservar</a>
       </div>`;
 
       // Galeria: clicar em uma foto abre todas em tela cheia
@@ -121,10 +122,11 @@
       function atualizar() {
         const n = noites(rE.value, rS.value);
         $("#estimativa").textContent = n
-          ? `${n} ${n === 1 ? "noite" : "noites"}${p.precoDesde ? ` · estimativa a partir de ${reais(n * p.precoDesde)}` : " · valor sob consulta"}`
+          ? `${n} ${n === 1 ? "noite" : "noites"}${p.precoDesde ? ` · estimativa a partir de ${reais(n * p.precoDesde)}` : ""}`
           : "Escolha as datas para ver uma estimativa.";
-        const zapMsg = linkWhatsApp({ pousada: p, entrada: rE.value, saida: rS.value, hospedes: rH.value });
-        if (p.motor) $("#btnDuvidas").href = zapMsg; else $("#btnReservar").href = zapMsg;
+        const r = { entrada: rE.value, saida: rS.value, hospedes: rH.value };
+        const zapMsg = linkWhatsApp(Object.assign({ pousada: p }, r));
+        if (!rv.viaWhatsApp) { $("#btnDuvidas").href = zapMsg; $("#btnReservar").href = reservar(p, r).href; } else $("#btnReservar").href = zapMsg;
       }
       [rE, rS, rH].forEach((el) => el.addEventListener("change", atualizar));
       atualizar();

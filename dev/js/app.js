@@ -15,7 +15,8 @@ function fundoFoto(arquivo, destino) {
   const [a, b] = destino.cor;
   return `${arquivo ? `background-image: url('${srcImg(arquivo)}'), ` : "background-image: "}linear-gradient(135deg, ${a} 0%, ${b} 100%);`;
 }
-const precoTexto = (p) => (p.precoDesde ? `a partir de <strong>${reais(p.precoDesde)}</strong><span>/noite</span>` : `<strong class="preco-consulta">Valores sob consulta</strong>`);
+// Preço é só vitrine ("a partir de"): o valor real, o calendário e o pagamento ficam no motor de reservas. Sem preço, não mostra nada.
+const precoTexto = (p) => (p.precoDesde ? `a partir de <strong>${reais(p.precoDesde)}</strong><span>/noite</span>` : "");
 const seloNota = (p) => (p.nota ? `<span class="selo-nota">★ ${p.nota.toFixed(1)}</span>` : "");
 
 function dataBR(iso) {
@@ -79,7 +80,7 @@ function cartaoPousada(p, params = "") {
       <p class="card-chamada">${esc(p.chamada)}</p>
       <p class="card-capacidade">${esc(p.acomodacao || `Até ${p.capacidade} hóspedes`)}</p>
       <ul class="tags">${etiquetasCartao(p).map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
-      <p class="preco">${precoTexto(p)}</p>
+      ${p.precoDesde ? `<p class="preco">${precoTexto(p)}</p>` : ""}
     </div>
   </a>`;
 }
@@ -118,10 +119,37 @@ function cartaoDestino(d) {
   </a>`;
 }
 
-// Link do botão "Reservar": motor de reservas da pousada (como no site atual) ou, sem motor, o WhatsApp.
-function linkReserva(p, extra) {
-  return p.motor || linkWhatsApp(Object.assign({ pousada: p }, extra || {}));
+/* ===== RESERVAS: tudo passa por aqui =====
+ * Cada hospedagem diz em dados.js qual motor usa:  reserva: { tipo: "hsystem", link: "https://..." }
+ * Tipos: hsystem, omnibees, ayrton (casas), proprio (motor próprio, futuro) e whatsapp.
+ * Para trocar o motor de uma hospedagem (ex.: quando o motor próprio existir), muda só o "tipo" dela.
+ * Sem link (ex.: Ayrton que ainda não saiu), cai sozinho no WhatsApp.
+ */
+const MOTORES = {
+  hsystem:  { nome: "HSystem",  externo: true },
+  omnibees: { nome: "Omnibees", externo: true },
+  ayrton:   { nome: "Ayrton",   externo: true },
+  // Motor próprio: por enquanto abre a página reservar.html ("em breve"). É aqui que ele vai ser ligado.
+  proprio:  { nome: "Lá Vem Férias", externo: false, link: (p, r) => `reservar.html?${new URLSearchParams(Object.assign({ id: p.id }, limpo(r)))}` },
+  whatsapp: { nome: "WhatsApp", externo: true, link: (p, r) => linkWhatsApp(Object.assign({ pousada: p }, r)) },
+};
+const limpo = (r) => Object.fromEntries(Object.entries(r || {}).filter(([, v]) => v));
+
+// Datas no link do motor externo: só quando confirmarmos os parâmetros com cada sistema (teste com o HSystem depois).
+// Ex. futuro: hsystem: (url, r) => url + "&checkin=" + r.entrada ...  Até lá, o link vai sem datas.
+const DATAS_NO_LINK = {};
+
+// reservar(hospedagem, { entrada, saida, hospedes }) -> { href, externo, tipo, nomeMotor, viaWhatsApp }
+function reservar(p, r = {}) {
+  let tipo = (p.reserva && p.reserva.tipo) || "whatsapp";
+  let m = MOTORES[tipo] || MOTORES.whatsapp;
+  let href = m.link ? m.link(p, r) : p.reserva.link;
+  if (href && DATAS_NO_LINK[tipo]) href = DATAS_NO_LINK[tipo](href, r);
+  if (!href) { tipo = "whatsapp"; m = MOTORES.whatsapp; href = m.link(p, r); }
+  return { href, externo: m.externo, tipo, nomeMotor: m.nome, viaWhatsApp: tipo === "whatsapp" };
 }
+// Compatível com o código antigo
+const linkReserva = (p, extra) => reservar(p, extra).href;
 
 /* ===== DEV v0.15.0: visual da logo (ondas, sol, mapa) e contagem regressiva ===== */
 
