@@ -877,3 +877,39 @@ body.logo-giro.topo-sobre-foto .topo .logo-img { border-radius: calc(14% + 36% *
   .virada-depois { border-radius: 0 0 12px 12px; border-left-width: 1px; border-top: 3px solid #dca94e; }
   .vai-acender .virada-depois { transform: translateY(calc((1 - var(--p)) * -8px)); }
 }
+
+/* ===== dev v0.23.0: topo em "ilhas" flutuantes =====
+   Em vez da faixa branca de ponta a ponta: uma pílula com o menu à esquerda, a logo redonda sozinha
+   no centro e o botão à direita, cada uma solta, com sombra leve e desfoque; a página aparece entre elas.
+   --ilha vai de 0 (sobre a foto, sem ilhas) a 1 (ilhas formadas). Nas páginas com foto segue a rolagem (--p);
+   nas outras, as ilhas já ficam formadas. */
+body { --ilha: 1; }
+body.topo-sobre-foto { --ilha: var(--p); }
+.topo { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; border-bottom: 0; padding-top: .7rem; padding-bottom: .7rem; }
+body.topo-sobre-foto .topo::before { display: none; }
+.topo .menu-esq, .topo .menu-dir, .topo .menu-btn {
+  background: rgba(255, 255, 255, calc(.88 * var(--ilha)));
+  backdrop-filter: blur(calc(12px * var(--ilha))) saturate(calc(1 + .4 * var(--ilha)));
+  -webkit-backdrop-filter: blur(calc(12px * var(--ilha))) saturate(calc(1 + .4 * var(--ilha)));
+  box-shadow: 0 8px 24px rgba(11, 35, 64, calc(.14 * var(--ilha))), 0 0 0 1px rgba(11, 35, 64, calc(.06 * var(--ilha)));
+  border-radius: 999px;
+}
+@media (min-width: 861px) {
+  .topo .menu-esq { gap: .2rem; padding: .35rem; }
+  .topo .menu-esq a { padding: .5rem 1rem; border-radius: 999px; transition: background .2s; }
+  .topo .menu-esq a:hover { background: rgba(246, 239, 224, calc(.95 * var(--ilha))); }
+  .topo .menu-esq a[aria-current="page"] { background: #f6efe0; text-decoration: none; }
+  .topo .menu-dir { padding: .35rem; }
+  .topo .menu-dir .btn-gestao { border-radius: 999px; }
+}
+/* a logo redonda vira a ilha do meio: anel branco e sombra */
+.topo .logo-redonda { box-shadow: 0 0 0 calc(5px * var(--ilha)) rgba(255, 255, 255, calc(.92 * var(--ilha))), 0 8px 22px rgba(11, 35, 64, calc(.22 * var(--ilha))); }
+@media (max-width: 860px) {
+  .topo { padding-top: .55rem; padding-bottom: .55rem; }
+  .topo .menu-esq { background: #fff; backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none; border-radius: 0; }
+  .topo .menu-btn { border: 0; width: 46px; height: 46px; }
+  .topo .menu-dir { padding: .3rem; }
+  .topo .menu-dir .btn-gestao { border-radius: 999px; padding: .45rem .75rem; }
+  body.menu-aberto .topo .menu-esq { left: .6rem; right: .6rem; top: calc(100% + .3rem); border-radius: 18px; box-shadow: 0 14px 30px rgba(0, 0, 0, .16); border: 0; }
+  body.topo-sobre-foto.menu-aberto { --ilha: 1; }
+}

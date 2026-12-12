@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reserva · Lá Vem Férias</title>
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="css/estilo.css?v=0.22.1-dev">
+</head>
+<body data-pagina="hospedagens">
+  <!-- Lugar do MOTOR DE RESERVAS PRÓPRIO. Hoje é só uma página "em breve" com o resumo do pedido e o WhatsApp.
+       Chega aqui quando uma hospedagem tem  reserva: { tipo: "proprio" }  em js/dados.js. -->
+  <main class="secao pagina-texto" id="paginaReserva"></main>
+  <script src="js/dados.js?v=0.22.1-dev"></script>
+  <script src="js/app.js?v=0.22.1-dev"></script>
+  <script src="js/layout.js?v=0.22.1-dev"></script>
+  <script>
+    const q = new URLSearchParams(location.search);
+    const p = pousadaPorId(q.get("id"));
+    const r = { entrada: q.get("entrada") || "", saida: q.get("saida") || "", hospedes: q.get("hospedes") || "" };
+    if (!p) {
+      $("#paginaReserva").innerHTML = `<h1>Reserva</h1><p>Hospedagem não encontrada.</p><p><a class="btn" href="index.html#pousadas">Ver hospedagens</a></p>`;
+    } else {
+      const d = destinoPorId(p.destino);
+      const n = noites(r.entrada, r.saida);
+      $("#paginaReserva").innerHTML = `
+        <p class="card-local">${esc(d.nome)} · ${d.uf}</p>
+        <h1>Reservar ${esc(p.nome)}</h1>
+        <p class="etiqueta-exemplo">Reserva direta pelo site: em breve</p>
+        <p class="descricao">Logo você vai poder escolher as datas, ver o valor e pagar aqui mesmo. Enquanto isso, a nossa equipe faz a reserva pelo WhatsApp.</p>
+        ${r.entrada || r.hospedes ? `<ul class="lista-check">
+          ${r.entrada ? `<li>Entrada: ${dataBR(r.entrada)}</li>` : ""}${r.saida ? `<li>Saída: ${dataBR(r.saida)}${n ? ` (${n} ${n === 1 ? "noite" : "noites"})` : ""}</li>` : ""}
+          ${r.hospedes ? `<li>${r.hospedes} ${+r.hospedes === 1 ? "hóspede" : "hóspedes"}</li>` : ""}</ul>` : ""}
+        <p><a class="btn btn-zap" target="_blank" rel="noopener" href="${linkWhatsApp(Object.assign({ pousada: p }, r))}">Continuar pelo WhatsApp</a>
+           <a class="btn btn-zap-linha" href="pousada.html?id=${p.id}">Voltar para a hospedagem</a></p>`;
+    }
+  </script>
+</body>
+</html>
