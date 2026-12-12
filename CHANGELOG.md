@@ -4,6 +4,10 @@ Regra: **antes de cada atualização**, gravar a versão atual com `./salvar-ver
 (cria uma cópia em `versoes/vX.Y.Z/`), adicionar a linha em `versoes/index.html`,
 e só então fazer as mudanças. Depois, subir o número em `VERSAO` (`js/dados.js`) e anotar abaixo.
 
+## dev v0.19.1 (12/12/2026, só no dev)
+- Escolha do usuário: selo do símbolo **junto do nome** nos cartões é o padrão (`SELO_HOSPEDAGEM = "nome"`).
+- "Quem já está com a gente" (parceiro) com a fonte um pouco maior.
+
 ## dev v0.19.0 (12/12/2026, só no dev)
 - Logos das hospedagens em uso. Símbolos recortados em `img/logos-hospedagens/simbolos/`; campos `logo` e `simbolo` em cada hospedagem (sem símbolo, aparecem as iniciais).
 - Selo nos cartões: no canto da foto (`SELO_HOSPEDAGEM = "canto"`) ou junto do nome ("nome"); dá para comparar com `?selo=canto` / `?selo=nome`.
