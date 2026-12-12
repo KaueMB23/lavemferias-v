@@ -122,12 +122,20 @@
   <script src="js/layout.js"></script>
   <script>
     // Contadores calculados dos dados (nunca mostram "0")
-    $("#faixaDestinos").style.setProperty("--n", DESTINOS.length);
-    $("#faixaDestinos").innerHTML = DESTINOS.map((d) => `
-      <a class="bolinha-destino" href="destino.html?id=${d.id}">
+    // v0.14.0: esteira contínua. A lista vai duas vezes (a 2ª é cópia escondida dos leitores de tela),
+    // e a trilha anda metade da largura em loop, então a volta emenda sem pulo.
+    const bolinhas = (copia) => DESTINOS.map((d) => `
+      <a class="bolinha-destino" href="destino.html?id=${d.id}"${copia ? ' tabindex="-1" aria-hidden="true"' : ""}>
         <span class="bolinha-foto"><i style="${fundoFoto(fotoDestino(d), d)}"></i></span>
         <span class="bolinha-nome">${esc(d.nome)}</span>
       </a>`).join("");
+    const faixa = $("#faixaDestinos");
+    faixa.classList.add("esteira");
+    faixa.innerHTML = `<div class="esteira-trilha">${bolinhas(false)}${bolinhas(true)}</div>`;
+    // no celular: o toque pausa a esteira, e ela volta a andar 2,5 s depois de soltar
+    let retomar;
+    faixa.addEventListener("touchstart", () => { clearTimeout(retomar); faixa.classList.add("pausada"); }, { passive: true });
+    faixa.addEventListener("touchend", () => { retomar = setTimeout(() => faixa.classList.remove("pausada"), 2500); }, { passive: true });
 
     // Links de WhatsApp e Instagram
     $("#zapSemResultado").href = linkWhatsApp();

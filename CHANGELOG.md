@@ -4,6 +4,11 @@ Regra: **antes de cada atualização**, gravar a versão atual com `./salvar-ver
 (cria uma cópia em `versoes/vX.Y.Z/`), adicionar a linha em `versoes/index.html`,
 e só então fazer as mudanças. Depois, subir o número em `VERSAO` (`js/dados.js`) e anotar abaixo.
 
+## v0.14.0 (11/12/2026)
+- "Para onde vamos?" virou uma esteira contínua: as bolinhas dos destinos andam devagar para o lado, em loop sem fim (uma volta leva 70 s no computador e 45 s no celular), com as bordas se desfazendo suavemente.
+- Ela para quando o mouse passa por cima (e a bolinha continua crescendo) ou quando o dedo toca no celular; volta a andar 2,5 s depois de soltar.
+- Ordem alfabética mantida. Com "reduzir movimento" ativado no aparelho, as bolinhas ficam paradas.
+
 ## v0.13.0 (11/12/2026)
 - Transição da logo do topo mais lenta e macia: precisa rolar quase o dobro (420 px no computador, 260 px no celular) e a logo acompanha a rolagem com um leve atraso.
 - Escolhida a animação "giro": a logo dá uma volta completa (360°) enquanto vira círculo. Dá para voltar para a versão sem giro trocando ANIMACAO_LOGO para "suave" em js/dados.js.

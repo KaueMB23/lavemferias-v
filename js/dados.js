@@ -17,7 +17,7 @@
  */
 
 // Versão atual do site (mostrada no rodapé). Veja CHANGELOG.md.
-const VERSAO = "v0.13.0";
+const VERSAO = "v0.14.0";
 // Animação da logo do topo ao rolar: "suave" (encolhe e arredonda) ou "giro" (volta completa virando círculo).
 const ANIMACAO_LOGO = "giro";
 

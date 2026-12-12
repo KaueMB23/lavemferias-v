@@ -674,3 +674,29 @@ body.topo-sobre-foto .hero { padding-top: 13.5rem; }
 body.logo-giro.topo-sobre-foto .topo .logo { transform: rotate(calc(360deg * var(--p))); }
 body.logo-giro.topo-sobre-foto .topo .logo-redonda { transform: translate(-50%, -50%) scale(calc(.55 + .45 * var(--p))); }
 body.logo-giro.topo-sobre-foto .topo .logo-img { border-radius: calc(14% + 36% * min(1, var(--p) * 1.4)); }
+
+/* ===== v0.14.0: "Para onde vamos?" vira uma esteira contínua ===== */
+.faixa-destinos-linha.esteira {
+  display: block; overflow: hidden; padding: 1.2rem 0 .6rem; max-width: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+          mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+}
+.esteira-trilha { display: flex; width: max-content; animation: esteiraAnda 70s linear infinite; }
+.esteira .bolinha-destino { width: 190px; margin-right: 0; flex: none; }
+.esteira .bolinha-foto { width: 150px; height: 150px; padding: 4px; }
+.esteira .bolinha-nome { font-size: 1rem; }
+/* para quando o mouse passa por cima, quando algo recebe foco ou quando o dedo toca */
+.esteira:hover .esteira-trilha, .esteira:focus-within .esteira-trilha, .esteira.pausada .esteira-trilha { animation-play-state: paused; }
+@keyframes esteiraAnda { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (max-width: 720px) {
+  .esteira-trilha { animation-duration: 45s; }
+  .esteira .bolinha-destino { width: 110px; }
+  .esteira .bolinha-foto { width: 84px; height: 84px; padding: 3px; }
+  .esteira .bolinha-nome { font-size: .8rem; }
+}
+/* quem pediu para reduzir animações: bolinhas paradas, uma lista só, que dá para arrastar */
+@media (prefers-reduced-motion: reduce) {
+  .faixa-destinos-linha.esteira { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  .esteira-trilha { animation: none; padding: 0 1rem; }
+  .esteira [aria-hidden="true"] { display: none; }
+}
