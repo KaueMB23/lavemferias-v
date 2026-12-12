@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lá Vem Férias · Central de reservas de pousadas na Bahia e em Santa Catarina</title>
+  <meta name="description" content="Pousadas, chalés e casas selecionadas em Porto Seguro, Arraial d'Ajuda, Boipeba, Chapada Diamantina, Praia do Rosa e mais. Reserve pelo WhatsApp.">
+  <link rel="stylesheet" href="css/estilo.css?v=0.16.0-dev">
+</head>
+<body data-pagina="inicio">
+
+  <section class="hero foto" id="hero">
+    <div class="hero-slides" id="heroSlides" aria-hidden="true"></div>
+    <div class="sol-calor" aria-hidden="true"></div><div class="sol-nasce" aria-hidden="true"></div>
+    <div class="hero-conteudo">
+      <h1>Destinos incríveis começam com a hospedagem certa</h1>
+      <p>Pousadas, chalés e casas que a gente conhece de perto, na Bahia e em Santa Catarina. Você escolhe, a gente cuida da reserva.</p>
+
+      <form class="busca" id="busca">
+        <label>
+          <span>Destino</span>
+          <select name="destino" id="bDestino">
+            <option value="">Todos os destinos</option>
+          </select>
+        </label>
+        <label>
+          <span>Entrada</span>
+          <input type="date" name="entrada" id="bEntrada">
+        </label>
+        <label>
+          <span>Saída</span>
+          <input type="date" name="saida" id="bSaida">
+        </label>
+        <label>
+          <span>Hóspedes</span>
+          <select name="hospedes" id="bHospedes">
+            <option value="1">1 hóspede</option>
+            <option value="2" selected>2 hóspedes</option>
+            <option value="3">3 hóspedes</option>
+            <option value="4">4 hóspedes</option>
+            <option value="5">5 hóspedes</option>
+            <option value="6">6 hóspedes</option>
+          </select>
+        </label>
+        <button type="submit" class="btn">Buscar</button>
+      </form>
+      <p class="contagem" id="contagem" role="status" hidden></p>
+      <div class="hero-rodape">
+        <a class="hero-legenda" id="heroLegenda" href="#" hidden></a>
+        <div class="hero-pontos" id="heroPontos" role="group" aria-label="Fotos de capa"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="faixa-destinos" aria-label="Destinos">
+    <p class="sobretitulo dourado">Para onde vamos?</p>
+    <div class="faixa-destinos-linha" id="faixaDestinos"></div>
+  </section>
+  <div class="onda-divisoria" id="ondaDestinos"></div>
+
+  <section class="secao" id="pousadas">
+    <div class="secao-titulo">
+      <h2 id="tituloResultados">Nossas hospedagens</h2>
+      <p id="resumoBusca"></p>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Filtrar hospedagens"></div>
+    <div class="grade" id="listaPousadas"></div>
+    <div class="vazio" id="semResultado" hidden>
+      <p>Não encontramos uma hospedagem com esses filtros no site, mas a gente pode ajudar a achar.</p>
+      <a class="btn" id="zapSemResultado" target="_blank" rel="noopener" href="#">Falar no WhatsApp</a>
+      <button class="btn-link" id="limparBusca" type="button">Ver todas as hospedagens</button>
+    </div>
+  </section>
+
+  <section class="secao" id="ofertas">
+    <div class="secao-titulo">
+      <h2>Ofertas Lá Vem Férias</h2>
+      <p>Destinos incríveis com condições especiais.</p>
+    </div>
+    <div class="grade" id="listaOfertas"></div>
+  </section>
+
+  <section class="secao fundo-claro" id="mapa">
+    <div class="secao-titulo">
+      <p class="sobretitulo">Nosso litoral</p>
+      <h2>Onde a gente está</h2>
+      <p>Toque num destino para ver as hospedagens.</p>
+    </div>
+    <div class="mapa-caixa" id="mapaDestinos"></div>
+  </section>
+
+  <section class="secao fundo-claro" id="destinos">
+    <div class="secao-titulo">
+      <h2>Escolha o destino ideal para sua próxima viagem</h2>
+      <p>Explore nossos destinos e encontre a hospedagem ideal para viver experiências inesquecíveis.</p>
+    </div>
+    <div class="grade-destinos" id="listaDestinos"></div>
+  </section>
+
+  <section class="secao como-funciona">
+    <div class="secao-titulo"><h2>Como funciona</h2></div>
+    <ol class="passos">
+      <li><strong>Escolha</strong><span>Veja fotos, comodidades e o preço de cada hospedagem.</span></li>
+      <li><strong>Chame no WhatsApp</strong><span>A mensagem já vai pronta com a pousada, as datas e os hóspedes.</span></li>
+      <li><strong>Pronto, é só curtir</strong><span>A gente confirma a disponibilidade e cuida de tudo com a pousada.</span></li>
+    </ol>
+  </section>
+
+  <section class="secao fundo-claro">
+    <div class="secao-titulo">
+      <h2>Quem viajou com a gente</h2>
+      <p class="etiqueta-exemplo">Depoimentos de exemplo, trocar por avaliações reais</p>
+    </div>
+    <div class="grade-depoimentos" id="listaDepoimentos"></div>
+  </section>
+
+  <section class="secao" id="parceiro">
+    <div class="bloco-b2b">
+      <p class="sobretitulo dourado">Lá Vem Férias | Gestão comercial hoteleira</p>
+      <h2>Sua hospedagem tem potencial para ir mais longe.</h2>
+      <p>Transformamos estratégia comercial, tecnologia e experiência em hotelaria em uma gestão de reservas mais eficiente para o seu negócio.</p>
+      <div class="b2b-itens">
+        <div><span class="b2b-icone" aria-hidden="true">↗</span><strong>Estratégia comercial</strong><span>Tarifas inteligentes e foco em resultados</span></div>
+        <div><span class="b2b-icone" aria-hidden="true">◎</span><strong>Canais de venda</strong><span>Distribuição estruturada e anúncios otimizados</span></div>
+        <div><span class="b2b-icone" aria-hidden="true">✆</span><strong>Gestão de reservas</strong><span>Atendimento profissional com IA 24 horas</span></div>
+      </div>
+      <a class="btn" href="parceiro.html">Conheça nossa gestão →</a>
+      <p class="miudo">Conheça nossos diferenciais e descubra como podemos trabalhar juntos.</p>
+    </div>
+  </section>
+
+  <script src="js/dados.js?v=0.16.0-dev"></script>
+  <script src="js/app.js?v=0.16.0-dev"></script>
+  <script src="js/layout.js?v=0.16.0-dev"></script>
+  <script>
+    // Contadores calculados dos dados (nunca mostram "0")
+    // v0.14.0: esteira contínua. A lista vai duas vezes (a 2ª é cópia escondida dos leitores de tela),
+    // e a trilha anda metade da largura em loop, então a volta emenda sem pulo.
+    const bolinhas = (copia) => DESTINOS.map((d) => `
+      <a class="bolinha-destino" href="destino.html?id=${d.id}"${copia ? ' tabindex="-1" aria-hidden="true"' : ""}>
+        <span class="bolinha-foto"><i style="${fundoFoto(fotoDestino(d), d)}"></i></span>
+        <span class="bolinha-nome">${esc(d.nome)}</span>
+      </a>`).join("");
+    $("#ondaDestinos").innerHTML = ondaSVG(ONDA);
+    $("#mapaDestinos").innerHTML = mapaDestinos();
+    const faixa = $("#faixaDestinos");
+    faixa.classList.add("esteira");
+    faixa.innerHTML = `<div class="esteira-trilha">${bolinhas(false)}${bolinhas(true)}</div>`;
+    // no celular: o toque pausa a esteira, e ela volta a andar 2,5 s depois de soltar
+    let retomar;
+    faixa.addEventListener("touchstart", () => { clearTimeout(retomar); faixa.classList.add("pausada"); }, { passive: true });
+    faixa.addEventListener("touchend", () => { retomar = setTimeout(() => faixa.classList.remove("pausada"), 2500); }, { passive: true });
+
+    // Links de WhatsApp e Instagram
+    $("#zapSemResultado").href = linkWhatsApp();
+
+    // Carrossel de capas no topo (troca a cada 6 segundos)
+    (function carrossel() {
+      const slides = $("#heroSlides"), pontos = $("#heroPontos"), legenda = $("#heroLegenda");
+      slides.innerHTML = CAPAS.map((c, i) =>
+        `<div class="hero-slide${i ? "" : " ativo"}" style="background-image:url('../../img/${c.foto}')"></div>`).join("");
+      pontos.innerHTML = CAPAS.map((c, i) => {
+        const d = c.destino && destinoPorId(c.destino);
+        return `<button type="button" aria-label="Foto ${i + 1}${d ? ": " + esc(d.nome) : ""}"${i ? "" : ' aria-current="true"'}></button>`;
+      }).join("");
+      let atual = 0, timer;
+      function mostrar(i) {
+        atual = (i + CAPAS.length) % CAPAS.length;
+        slides.querySelectorAll(".hero-slide").forEach((el, k) => el.classList.toggle("ativo", k === atual));
+        pontos.querySelectorAll("button").forEach((b, k) => b.toggleAttribute("aria-current", k === atual));
+        const d = CAPAS[atual].destino && destinoPorId(CAPAS[atual].destino);
+        legenda.hidden = !d;
+        if (d) { legenda.href = `destino.html?id=${d.id}`; legenda.innerHTML = `${esc(d.nome)} · ${d.uf} <span>ver hospedagens →</span>`; }
+      }
+      function iniciar() {
+        clearInterval(timer);
+        if (!matchMedia("(prefers-reduced-motion: reduce)").matches) timer = setInterval(() => mostrar(atual + 1), 6000);
+      }
+      pontos.addEventListener("click", (e) => {
+        const b = e.target.closest("button");
+        if (b) { mostrar([...pontos.children].indexOf(b)); iniciar(); }
+      });
+      mostrar(0);
+      iniciar();
+    })();
+
+    // Ofertas (copiadas do site atual)
+    $("#listaOfertas").innerHTML = OFERTAS.map((o) => {
+      const p = pousadaPorId(o.pousada), d = destinoPorId(p.destino);
+      const zap = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Olá, Lá Vem Férias! Quero aproveitar a oferta "${o.texto}" da ${p.nome} (${d.nome} - ${d.uf}).`)}`;
+      return `<div class="card oferta">
+        <a class="card-foto foto" href="pousada.html?id=${p.id}" style="${fundoFoto(fotoPequena(p.fotos[0]), d)}" aria-label="Ver a ${esc(p.nome)}"><span class="selo-oferta">${esc(o.selo)}</span></a>
+        <div class="card-corpo">
+          <p class="card-local">${esc(d.nome)} · ${d.uf}</p>
+          <h3>${esc(p.nome)}</h3>
+          <p class="oferta-texto">${esc(o.texto)}</p>
+          <a class="btn" target="_blank" rel="noopener" href="${zap}">Aproveitar oferta</a>
+        </div>
+      </div>`;
+    }).join("");
+
+    // Opções de destino na busca
+    const bDestino = $("#bDestino");
+    DESTINOS.forEach((d) => bDestino.insertAdjacentHTML("beforeend", `<option value="${d.id}">${esc(d.nome)} - ${d.uf}</option>`));
+
+    // Cartões de destino
+    $("#listaDestinos").innerHTML = DESTINOS.map(cartaoDestino).join("");
+
+    // Depoimentos
+    $("#listaDepoimentos").innerHTML = AVALIACOES_EXEMPLO.map((a) =>
+      `<figure class="depoimento"><div class="estrelas">★★★★★</div><blockquote>“${esc(a.texto)}”</blockquote><figcaption>${esc(a.nome)} · ${esc(a.cidade)}</figcaption></figure>`).join("");
+
+    // Atalhos por categoria
+    $("#chips").innerHTML = [{ id: "", nome: "Todas" }].concat(CATEGORIAS).map((c) =>
+      `<button type="button" class="chip" data-cat="${c.id}">${esc(c.nome)}</button>`).join("");
+    $("#chips").addEventListener("click", (e) => {
+      const b = e.target.closest(".chip");
+      if (!b) return;
+      const q = new URLSearchParams(location.search);
+      if (b.dataset.cat) q.set("cat", b.dataset.cat); else q.delete("cat");
+      history.pushState(null, "", (q.toString() ? "?" + q : location.pathname) + "#pousadas");
+      aplicarBusca();
+    });
+
+    // Busca: lê da URL e filtra a lista
+    const bEntrada = $("#bEntrada"), bSaida = $("#bSaida"), bHospedes = $("#bHospedes");
+    ligarDatas(bEntrada, bSaida);
+    contagemFerias(bEntrada, $("#contagem"));
+
+    function aplicarBusca() {
+      const q = new URLSearchParams(location.search);
+      const destino = q.get("destino") || "";
+      const entrada = q.get("entrada") || "";
+      const saida = q.get("saida") || "";
+      const hospedes = q.get("hospedes") || "";
+      const cat = q.get("cat") || "";
+      document.querySelectorAll(".chip").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.cat === cat)));
+      bDestino.value = destino;
+      bEntrada.value = entrada;
+      bSaida.value = saida;
+      if (hospedes) bHospedes.value = hospedes;
+
+      const filtrando = destino || hospedes || cat;
+      const lista = POUSADAS.filter((p) =>
+        (!destino || p.destino === destino) && (!hospedes || !p.capacidade || p.capacidade >= +hospedes) &&
+        (!cat || p.categorias.includes(cat)));
+
+      const repassa = new URLSearchParams();
+      if (entrada) repassa.set("entrada", entrada);
+      if (saida) repassa.set("saida", saida);
+      if (hospedes) repassa.set("hospedes", hospedes);
+      const extra = repassa.toString() ? "&" + repassa.toString() : "";
+
+      $("#listaPousadas").innerHTML = lista.map((p) => cartaoPousada(p, extra)).join("");
+      $("#semResultado").hidden = lista.length > 0;
+
+      if (filtrando) {
+        const d = destinoPorId(destino);
+        $("#tituloResultados").textContent = d ? `Hospedagens em ${d.nome}` : (cat && !hospedes ? "Nossas hospedagens" : "Resultado da busca");
+        const partes = [];
+        if (entrada && saida) partes.push(`${dataBR(entrada)} a ${dataBR(saida)} (${noites(entrada, saida)} noites)`);
+        if (hospedes) partes.push(`${hospedes} ${hospedes === "1" ? "hóspede" : "hóspedes"}`);
+        const c = CATEGORIAS.find((x) => x.id === cat);
+        if (c) partes.push(c.nome);
+        partes.push(`${lista.length} ${lista.length === 1 ? "opção" : "opções"}`);
+        $("#resumoBusca").textContent = partes.join(" · ");
+        $("#zapSemResultado").href = linkWhatsApp({ entrada, saida, hospedes });
+      } else {
+        $("#tituloResultados").textContent = "Nossas hospedagens";
+        $("#resumoBusca").textContent = "Preço por noite, a partir de. Clique para ver fotos, comodidades e reservar.";
+      }
+    }
+
+    $("#busca").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const q = new URLSearchParams();
+      if (bDestino.value) q.set("destino", bDestino.value);
+      if (bEntrada.value) q.set("entrada", bEntrada.value);
+      if (bSaida.value) q.set("saida", bSaida.value);
+      q.set("hospedes", bHospedes.value);
+      history.pushState(null, "", "?" + q.toString() + "#pousadas");
+      aplicarBusca();
+      $("#pousadas").scrollIntoView({ behavior: "smooth" });
+    });
+    $("#limparBusca").addEventListener("click", () => {
+      history.pushState(null, "", location.pathname + "#pousadas");
+      aplicarBusca();
+    });
+    window.addEventListener("popstate", aplicarBusca);
+    aplicarBusca();
+  </script>
+</body>
+</html>
