@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hospedagem · Lá Vem Férias</title>
-  <link rel="stylesheet" href="css/estilo.css?v=0.15.0-dev">
+  <link rel="stylesheet" href="css/estilo.css?v=0.15.1-dev">
 </head>
 <body data-pagina="hospedagens">
 
   <main id="pagina" class="pagina-pousada"></main>
 
-  <script src="js/dados.js?v=0.15.0-dev"></script>
-  <script src="js/app.js?v=0.15.0-dev"></script>
-  <script src="js/layout.js?v=0.15.0-dev"></script>
+  <script src="js/dados.js?v=0.15.1-dev"></script>
+  <script src="js/app.js?v=0.15.1-dev"></script>
+  <script src="js/layout.js?v=0.15.1-dev"></script>
   <script>
     const q = new URLSearchParams(location.search);
     const p = pousadaPorId(q.get("id"));
@@ -51,7 +51,7 @@
 
           <h2>Sobre a propriedade</h2>
           <h3 class="sobre-titulo">${esc(p.sobreTitulo)}</h3>
-          <div class="descricao texto-sobre">${paragrafos(p.sobre, p.convite)}</div>
+          <div class="descricao texto-sobre">${p.sobre.length ? paragrafos(p.sobre, p.convite) : `<p class="etiqueta-exemplo">Fotos e descrição em breve.</p>`}</div>
 
           ${p.quartos ? `<h2>Acomodações</h2>
           <div class="quartos">${p.quartos.map((q) => `<div class="quarto"><strong>${esc(q.nome)}</strong>${q.detalhe ? `<span>${esc(q.detalhe)}</span>` : ""}<span>${q.capacidade ? `Até ${q.capacidade} hóspedes` : "Capacidade a confirmar"}</span></div>`).join("")}</div>` : ""}

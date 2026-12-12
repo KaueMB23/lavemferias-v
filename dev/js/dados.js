@@ -17,7 +17,7 @@
  */
 
 // Versão atual do site (mostrada no rodapé). Veja CHANGELOG.md.
-const VERSAO = "v0.15.0-dev";
+const VERSAO = "v0.15.1-dev";
 // Qual ambiente é este: "teste" (raiz do site) ou "dev" (pasta dev/, ideias em teste). Os scripts trocam sozinhos.
 const AMBIENTE = "dev";
 // Animação da logo do topo ao rolar: "suave" (encolhe e arredonda) ou "giro" (volta completa virando círculo).
@@ -342,7 +342,7 @@ const POUSADAS = [
   {
     // Os 4 apartamentos que apareciam soltos em Porto Seguro no site atual são do Mestre Lord:
     // agora aparecem só aqui, em "Acomodações" (capacidade de cada um a confirmar). Fotos do Mestre Lord ainda não chegaram.
-    id: "mestre-lord", nome: "Mestre Lord Apart Hotel", destino: "porto-seguro", categorias: ["cozinha", "pet", "grupos"],
+    id: "mestre-lord", nome: "Mestre & Lord Apart Hotel", destino: "porto-seguro", categorias: ["cozinha", "pet", "grupos"],
     motor: "https://hbook.hsystem.com.br/Booking?companyId=69e2356fca10327af5cfed81",
     precoDesde: 450, capacidade: 6, nota: 4.7,
     acomodacao: "Apartamentos para até 6 pessoas",
@@ -354,9 +354,9 @@ const POUSADAS = [
       { nome: "Apartamento 2 Quartos Varanda" },
       { nome: "Apartamento 3 Quartos Térreo" },
     ],
-    sobreTitulo: "Mestre Lord Apart Hotel – Porto Seguro | Bahia",
+    sobreTitulo: "Mestre & Lord Apart Hotel – Porto Seguro | Bahia",
     sobre: [
-      "Localizado na charmosa região de Taperapuã, em Porto Seguro, o **Mestre Lord Apart Hotel** combina conforto, praticidade e lazer em um dos destinos mais procurados do litoral baiano.",
+      "Localizado na charmosa região de Taperapuã, em Porto Seguro, o **Mestre & Lord Apart Hotel** combina conforto, praticidade e lazer em um dos destinos mais procurados do litoral baiano.",
       "A apenas 300 metros da praia, próximo às famosas barracas Axé Moi e Toa Toa, o empreendimento oferece apartamentos amplos e equipados com cozinha privativa, ideais para casais, famílias e grupos de amigos.",
       "Sua estrutura conta com piscina, jardim e uma agradável área gourmet, proporcionando momentos de descanso e descontração em um ambiente acolhedor.",
     ],
@@ -372,18 +372,18 @@ const POUSADAS = [
   // Textos resumidos do cartão; FOTOS são links para as fotos do cartão (trocar por arquivos em img/pousadas/ quando o pai mandar).
   // Faltam com o pai: capacidade, preço, comodidades completas e motor de reservas (hoje vão para o WhatsApp, como no cartão).
   {
-    id: "casa-mae-imbassai", nome: "Casa Mãe Exclusive Imbassaí", destino: "imbassai", categorias: ["casas", "cozinha", "grupos"],
+    id: "casa-mae-imbassai", nome: "Casa Mãe", destino: "imbassai", categorias: ["casas", "cozinha", "grupos"],
     acomodacao: "Casa com 3 suítes",
     chamada: "Casa com piscina e 3 suítes, a poucos passos do mar.",
     destaques: ["3 suítes", "Suíte com hidromassagem", "Piscina", "Área gourmet", "Fogueira"],
     sobre: [
-      "A poucos passos do mar, na vila de Imbassaí, a **Casa Mãe Exclusive** tem três suítes, uma delas com hidromassagem, e uma sala de pé-direito alto com janelões.",
+      "A poucos passos do mar, na vila de Imbassaí, a **Casa Mãe** tem três suítes, uma delas com hidromassagem, e uma sala de pé-direito alto com janelões.",
       "Do lado de fora, piscina, área gourmet e um espaço para fogueira completam a casa.",
     ],
     fotos: ["https://meuairgo.com.br/assets/uploads/images/catalog-products/produto-img-20260825-wa0020-20-10-2026-19-50.png", "https://meuairgo.com.br/assets/uploads/images/catalog-products/produto-img-20260825-wa0027-20-10-2026-19-50.png", "https://meuairgo.com.br/assets/uploads/images/catalog-products/produto-img-20260825-wa0015-20-10-2026-19-51.png", "https://meuairgo.com.br/assets/uploads/images/catalog-products/produto-img-20260825-wa0011-20-10-2026-19-51.png", "https://meuairgo.com.br/assets/uploads/images/catalog-products/produto-dbeac596-e043-4e71-9093-6ab235957bd4-20-10-2026-19-52.png"],
   },
   {
-    id: "casa-filha-imbassai", nome: "Casa Filha Imbassaí", destino: "imbassai", categorias: ["casas", "cozinha"],
+    id: "casa-filha-imbassai", nome: "Casa Filha", destino: "imbassai", categorias: ["casas", "cozinha"],
     acomodacao: "Casa com 2 suítes",
     chamada: "Duas suítes, lareira externa e espaço gourmet numa vila tranquila.",
     destaques: ["2 suítes com ar-condicionado", "Lareira externa", "Espaço gourmet", "Praia a poucos minutos a pé"],
@@ -393,7 +393,12 @@ const POUSADAS = [
     ],
     fotos: ["https://meuairgo.com.br/assets/uploads/images/catalog-products/produto-img-20260825-wa0005-20-10-2026-19-43.png", "https://meuairgo.com.br/assets/uploads/images/catalog-products/produto-img-20260825-wa0003-20-10-2026-19-46.png", "https://meuairgo.com.br/assets/uploads/images/catalog-products/produto-ee6db810-6326-4c17-9070-909ffbdbb8fd-20-10-2026-19-47.png", "https://meuairgo.com.br/assets/uploads/images/catalog-products/produto-fea7b3d3-f7ba-4cd2-ba70-85d4f6e6cf68-20-10-2026-19-47.png", "https://meuairgo.com.br/assets/uploads/images/catalog-products/produto-6bb294ac-4a5f-48a5-8d65-bef0c957cc76-20-10-2026-19-47.png"],
   },
+  // Da lista oficial do pai (12/12), ainda sem fotos nem textos: só nome e destino (o resto aparece "a confirmar").
+  { id: "village-da-mata", nome: "Village da Mata", destino: "arraial-dajuda" },
+  { id: "casa-brisa-do-mar", nome: "Casa Brisa do Mar", destino: "imbassai", categorias: ["casas"] },
   {
+    // Fora da lista oficial do pai (12/12): escondido, mas guardado. Para voltar, apague a linha "ativa: false".
+    ativa: false,
     id: "rancho-do-limao", nome: "Rancho do Limão", destino: "sana", categorias: ["casas", "cozinha", "grupos"],
     acomodacao: "Duas casas rústicas: Casa da Montanha e Casa do Rio",
     chamada: "Duas casas rústicas à beira do rio, com jacuzzi e pomar.",

@@ -4,6 +4,15 @@ Regra: **antes de cada atualização**, gravar a versão atual com `./salvar-ver
 (cria uma cópia em `versoes/vX.Y.Z/`), adicionar a linha em `versoes/index.html`,
 e só então fazer as mudanças. Depois, subir o número em `VERSAO` (`js/dados.js`) e anotar abaixo.
 
+## dev v0.15.1 (12/12/2026, só no dev)
+- Hospedagens iguais à lista oficial do pai (13): entraram Village da Mata (Arraial d'Ajuda) e Casa Brisa do Mar (Imbassaí), ainda só com nome e destino ("Fotos e descrição em breve").
+- Rancho do Limão escondido com `ativa: false` (não está na lista); com isso o destino Sana saiu sozinho.
+- Nomes como na lista: "Mestre & Lord Apart Hotel", "Casa Mãe", "Casa Filha".
+- `salvar-versao.sh --dev` grava também o ambiente dev (dev v0.15.0 gravada em versoes/dev-v0.15.0/).
+
+## dev v0.15.0 (12/12/2026, só no dev)
+- Ambiente dev criado em `dev/`: ondas da logo, sol nascendo, mapa ilustrado, contagem regressiva, Casa Mãe, Casa Filha e Rancho do Limão, e estrutura para adicionar/retirar hospedagens.
+
 ## v0.14.2 (12/12/2026)
 - Corrigido o link de reserva da Pousada Mar à Vista: faltava o último caractere do código da pousada no sistema de reservas (conferido no cartão de visita airgo.bio/lavemferias).
 - Novo ambiente **dev** em `dev/` (veja o README): ideias maiores são testadas lá antes de vir para cá.

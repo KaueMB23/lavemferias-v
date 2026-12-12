@@ -34,7 +34,7 @@ Tudo fica na lista `POUSADAS` em `js/dados.js` (no dev: `dev/js/dados.js`), com 
 
 Antes de cada atualização, a versão atual é gravada e só depois o site muda:
 
-1. `./salvar-versao.sh vX.Y.Z` (copia o site para `versoes/vX.Y.Z/`)
+1. `./salvar-versao.sh vX.Y.Z` (copia o site para `versoes/vX.Y.Z/`; no dev: `./salvar-versao.sh --dev vX.Y.Z`)
 2. adicionar a versão na lista de `versoes/index.html`
 3. fazer as mudanças, subir `VERSAO` em `js/dados.js` e anotar no `CHANGELOG.md`
 
