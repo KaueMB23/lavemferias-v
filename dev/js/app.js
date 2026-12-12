@@ -15,7 +15,8 @@ function fundoFoto(arquivo, destino) {
   const [a, b] = destino.cor;
   return `${arquivo ? `background-image: url('${srcImg(arquivo)}'), ` : "background-image: "}linear-gradient(135deg, ${a} 0%, ${b} 100%);`;
 }
-const precoTexto = (p) => (p.precoDesde ? `a partir de <strong>${reais(p.precoDesde)}</strong><span>/noite</span>` : `<strong class="preco-consulta">Valores sob consulta</strong>`);
+// Preço é só vitrine ("a partir de"): o valor real, o calendário e o pagamento ficam no motor de reservas. Sem preço, não mostra nada.
+const precoTexto = (p) => (p.precoDesde ? `a partir de <strong>${reais(p.precoDesde)}</strong><span>/noite</span>` : "");
 const seloNota = (p) => (p.nota ? `<span class="selo-nota">★ ${p.nota.toFixed(1)}</span>` : "");
 
 function dataBR(iso) {
@@ -79,7 +80,7 @@ function cartaoPousada(p, params = "") {
       <p class="card-chamada">${esc(p.chamada)}</p>
       <p class="card-capacidade">${esc(p.acomodacao || `Até ${p.capacidade} hóspedes`)}</p>
       <ul class="tags">${etiquetasCartao(p).map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
-      <p class="preco">${precoTexto(p)}</p>
+      ${p.precoDesde ? `<p class="preco">${precoTexto(p)}</p>` : ""}
     </div>
   </a>`;
 }
@@ -118,10 +119,37 @@ function cartaoDestino(d) {
   </a>`;
 }
 
-// Link do botão "Reservar": motor de reservas da pousada (como no site atual) ou, sem motor, o WhatsApp.
-function linkReserva(p, extra) {
-  return p.motor || linkWhatsApp(Object.assign({ pousada: p }, extra || {}));
+/* ===== RESERVAS: tudo passa por aqui =====
+ * Cada hospedagem diz em dados.js qual motor usa:  reserva: { tipo: "hsystem", link: "https://..." }
+ * Tipos: hsystem, omnibees, ayrton (casas), proprio (motor próprio, futuro) e whatsapp.
+ * Para trocar o motor de uma hospedagem (ex.: quando o motor próprio existir), muda só o "tipo" dela.
+ * Sem link (ex.: Ayrton que ainda não saiu), cai sozinho no WhatsApp.
+ */
+const MOTORES = {
+  hsystem:  { nome: "HSystem",  externo: true },
+  omnibees: { nome: "Omnibees", externo: true },
+  ayrton:   { nome: "Ayrton",   externo: true },
+  // Motor próprio: por enquanto abre a página reservar.html ("em breve"). É aqui que ele vai ser ligado.
+  proprio:  { nome: "Lá Vem Férias", externo: false, link: (p, r) => `reservar.html?${new URLSearchParams(Object.assign({ id: p.id }, limpo(r)))}` },
+  whatsapp: { nome: "WhatsApp", externo: true, link: (p, r) => linkWhatsApp(Object.assign({ pousada: p }, r)) },
+};
+const limpo = (r) => Object.fromEntries(Object.entries(r || {}).filter(([, v]) => v));
+
+// Datas no link do motor externo: só quando confirmarmos os parâmetros com cada sistema (teste com o HSystem depois).
+// Ex. futuro: hsystem: (url, r) => url + "&checkin=" + r.entrada ...  Até lá, o link vai sem datas.
+const DATAS_NO_LINK = {};
+
+// reservar(hospedagem, { entrada, saida, hospedes }) -> { href, externo, tipo, nomeMotor, viaWhatsApp }
+function reservar(p, r = {}) {
+  let tipo = (p.reserva && p.reserva.tipo) || "whatsapp";
+  let m = MOTORES[tipo] || MOTORES.whatsapp;
+  let href = m.link ? m.link(p, r) : p.reserva.link;
+  if (href && DATAS_NO_LINK[tipo]) href = DATAS_NO_LINK[tipo](href, r);
+  if (!href) { tipo = "whatsapp"; m = MOTORES.whatsapp; href = m.link(p, r); }
+  return { href, externo: m.externo, tipo, nomeMotor: m.nome, viaWhatsApp: tipo === "whatsapp" };
 }
+// Compatível com o código antigo
+const linkReserva = (p, extra) => reservar(p, extra).href;
 
 /* ===== DEV v0.15.0: visual da logo (ondas, sol, mapa) e contagem regressiva ===== */
 
@@ -139,33 +167,84 @@ function ondaSVG(tipo, cima = "#0b2340", baixo = "#fff") {
     <path d="${onda}" fill="${cima}"/></svg>`;
 }
 
-// Mapa ilustrado: destinos da Bahia no desenho do litoral; os de outros estados num quadro ao lado.
-function mapaDestinos() {
-  const P = (lon, lat) => [(lon + 42.2) * 95, (-lat - 10.7) * 95];
-  const costa = [[-37.25, -10.7], [-37.55, -11.6], [-37.95, -12.3], [-38.35, -12.85], [-38.7, -13.1], [-38.95, -13.5], [-39.0, -14.0], [-39.05, -14.8], [-39.0, -15.6], [-38.95, -16.1], [-39.1, -16.6], [-39.2, -17.2], [-39.4, -17.8], [-39.7, -18.6]].map((c) => P(...c));
-  const terra = `M${P(-42.2, -10.7)} L${costa.join(" L")} L${P(-42.2, -18.6)} Z`;
-  const linha = `M${costa.join(" L")}`;
-  const ba = DESTINOS.filter((d) => d.uf === "BA" && d.coord).map((d) => ({ d, xy: P(...d.coord) })).sort((a, b) => a.xy[1] - b.xy[1]);
+// Mapa ilustrado por região. Cada destino entra na região do seu estado (campo "uf"); a aba aparece sozinha.
+// Regiões com desenho do litoral ficam em MAPA_REGIOES. Um estado novo sem desenho ainda aparece (pinos sobre o mar,
+// posicionados pelas coordenadas "coord" do destino); para desenhar o litoral dele, é só acrescentar aqui.
+// caixa = [oeste, norte, leste, sul] em graus; costa = pontos [longitude, latitude] de norte a sul; terra fica a oeste.
+const MAPA_REGIOES = {
+  BA: { aba: "Bahia", rotulo: "BAHIA", rotuloEm: [-41.9, -13.4], interiorAte: -40,
+    caixa: [-42.2, -10.7, -35.0, -18.6],
+    costa: [[-37.25, -10.7], [-37.55, -11.6], [-37.95, -12.3], [-38.35, -12.85], [-38.7, -13.1], [-38.95, -13.5], [-39.0, -14.0], [-39.05, -14.8], [-39.0, -15.6], [-38.95, -16.1], [-39.1, -16.6], [-39.2, -17.2], [-39.4, -17.8], [-39.7, -18.6]] },
+  SC: { aba: "Sul", rotulo: ["SANTA", "CATARINA"], rotuloEm: [-51.3, -27.0], interiorAte: -50,
+    caixa: [-51.5, -25.9, -47.3, -30.45],
+    costa: [[-48.6, -25.9], [-48.55, -26.4], [-48.65, -26.8], [-48.6, -27.1], [-48.55, -27.45], [-48.62, -27.9], [-48.72, -28.3], [-48.85, -28.6], [-49.2, -28.95], [-49.6, -29.3], [-49.75, -29.95]] },
+};
+
+// Abas: uma por estado que tenha destino com coordenadas (a com mais destinos primeiro).
+function regioesDoMapa() {
+  const ufs = [...new Set(DESTINOS.filter((d) => d.coord).map((d) => d.uf))];
+  const conta = (uf) => DESTINOS.filter((d) => d.uf === uf).length;
+  return ufs.sort((a, b) => conta(b) - conta(a));
+}
+
+function mapaDestinos(uf) {
+  const W = 684, H = 745;
+  const lista = DESTINOS.filter((d) => d.uf === uf && d.coord);
+  let reg = MAPA_REGIOES[uf];
+  if (!reg) { // estado sem desenho: caixa em volta dos destinos
+    const lons = lista.map((d) => d.coord[0]), lats = lista.map((d) => d.coord[1]);
+    const cx = (Math.min(...lons) + Math.max(...lons)) / 2, cy = (Math.min(...lats) + Math.max(...lats)) / 2;
+    const meia = Math.max(1.5, (Math.max(...lons) - Math.min(...lons)) / 2 + 1, (Math.max(...lats) - Math.min(...lats)) / 2 + 1);
+    reg = { caixa: [cx - meia, cy + meia * 1.09, cx + meia, cy - meia * 1.09], costa: null, rotulo: (UF_NOME[uf] || uf).toUpperCase().split(" ") };
+  }
+  const [oeste, norte, leste, sul] = reg.caixa;
+  const esc2 = Math.min(W / (leste - oeste), H / (norte - sul));
+  const P = (lon, lat) => [Math.round((lon - oeste) * esc2), Math.round((norte - lat) * esc2)];
+  const fundo = norte - H / esc2; // latitude do pé do desenho
+  let desenho = "";
+  if (reg.costa) {
+    const pts = [...reg.costa];
+    if (pts[0][1] < norte) pts.unshift([pts[0][0], norte + 0.1]);
+    if (pts[pts.length - 1][1] > fundo) pts.push([pts[pts.length - 1][0], fundo - 0.1]);
+    const costa = pts.map((c) => P(...c));
+    desenho = `<path d="M${P(oeste - 0.1, norte + 0.1)} L${costa.join(" L")} L${P(oeste - 0.1, fundo - 0.1)} Z" fill="#0b2340"/>
+      <path d="M${costa.join(" L")}" fill="none" stroke="#dca94e" stroke-width="3" stroke-linejoin="round"/>`;
+  }
+  const rot = reg.rotuloEm ? P(...reg.rotuloEm) : [30, H - 30];
+  const pontos = lista.map((d) => ({ d, xy: P(...d.coord) })).sort((a, b) => a.xy[1] - b.xy[1]);
   let ultimo = -99;
-  const pinos = ba.map(({ d, xy: [x, y] }) => {
-    const interior = d.coord[0] < -40;
-    let ly = interior ? y - 14 : Math.max(y - 4, ultimo + 26);
+  const pinos = pontos.map(({ d, xy: [x, y] }) => {
+    const interior = reg.interiorAte != null && d.coord[0] < reg.interiorAte;
+    const ly = interior ? y - 14 : Math.max(y - 4, ultimo + 26);
     if (!interior) ultimo = ly;
     const lx = interior ? x + 14 : x + 38;
-    return `<a href="destino.html?id=${d.id}" class="mapa-pino"><line x1="${x}" y1="${y}" x2="${lx - 4}" y2="${ly - 5}"/><circle cx="${x}" cy="${y}" r="7"/><text x="${lx}" y="${ly}" class="${interior ? "terra" : "mar"}">${esc(d.nome)}</text></a>`;
+    return `<a href="destino.html?id=${d.id}" class="mapa-pino"><line x1="${x}" y1="${y}" x2="${lx - 4}" y2="${ly - 5}"/><circle cx="${x}" cy="${y}" r="7"/><text x="${lx}" y="${ly}" class="${interior || !reg.costa ? (reg.costa ? "terra" : "mar") : "mar"}">${esc(d.nome)}</text></a>`;
   }).join("");
-  const fora = DESTINOS.filter((d) => d.uf !== "BA");
-  const quadro = fora.length ? `<g transform="translate(430,${745 - 40 - fora.length * 34 - 40})">
-    <rect width="230" height="${fora.length * 34 + 46}" rx="14" class="mapa-quadro"/><text x="18" y="28" class="mapa-quadro-titulo">Outros estados</text>
-    ${fora.map((d, i) => `<a href="destino.html?id=${d.id}" class="mapa-pino"><circle cx="26" cy="${52 + i * 34}" r="7"/><text x="42" y="${58 + i * 34}" class="terra">${esc(d.nome)} · ${d.uf}</text></a>`).join("")}</g>` : "";
   const raios = Array.from({ length: 12 }, (_, i) => `<line x1="0" y1="-48" x2="0" y2="-60" transform="rotate(${i * 30})"/>`).join("");
-  return `<svg viewBox="0 0 684 745" class="mapa-svg" role="img" aria-label="Mapa ilustrado com os destinos">
+  return `<svg viewBox="0 0 ${W} ${H}" class="mapa-svg" role="img" aria-label="Mapa ilustrado: destinos em ${esc(UF_NOME[uf] || uf)}">
     <defs><pattern id="ondinhas" width="40" height="14" patternUnits="userSpaceOnUse"><path d="M0,7 C10,0 20,14 30,7 S40,7 40,7" fill="none" stroke="#9cc4e4" stroke-width="1.2" opacity=".55"/></pattern></defs>
-    <rect width="684" height="745" fill="#eaf3fa"/><rect width="684" height="745" fill="url(#ondinhas)"/>
-    <path d="${terra}" fill="#0b2340"/><path d="${linha}" fill="none" stroke="#dca94e" stroke-width="3" stroke-linejoin="round"/>
-    <text x="70" y="330" class="mapa-estado">BAHIA</text><text x="470" y="430" class="mapa-oceano">OCEANO</text><text x="470" y="454" class="mapa-oceano">ATLÂNTICO</text>
-    <g transform="translate(620,62)" class="mapa-sol"><circle r="38"/>${raios}</g>
-    ${pinos}${quadro}</svg>`;
+    <rect width="${W}" height="${H}" fill="#eaf3fa"/><rect width="${W}" height="${H}" fill="url(#ondinhas)"/>
+    ${desenho}
+    ${[].concat(reg.rotulo).map((linha, i) => `<text x="${rot[0]}" y="${rot[1] + i * 46}" class="mapa-estado${reg.costa ? "" : " mapa-estado-mar"}">${esc(linha)}</text>`).join("")}
+    <text x="${W - 214}" y="${H * 0.58}" class="mapa-oceano">OCEANO</text><text x="${W - 214}" y="${H * 0.58 + 24}" class="mapa-oceano">ATLÂNTICO</text>
+    <g transform="translate(${W - 64},62)" class="mapa-sol"><circle r="38"/>${raios}</g>
+    ${pinos}</svg>`;
+}
+
+// Monta as abas + o mapa dentro do elemento (com uma aba só, as abas nem aparecem).
+function montarMapa(el) {
+  const ufs = regioesDoMapa();
+  if (!ufs.length) { el.closest("section").hidden = true; return; }
+  const nomeAba = (uf) => (MAPA_REGIOES[uf] && MAPA_REGIOES[uf].aba) || UF_NOME[uf] || uf;
+  el.innerHTML = `${ufs.length > 1 ? `<div class="mapa-abas" role="tablist">${ufs.map((uf, i) =>
+      `<button type="button" role="tab" class="mapa-aba" data-uf="${uf}" aria-selected="${i === 0}">${esc(nomeAba(uf))} <small>${DESTINOS.filter((d) => d.uf === uf).length}</small></button>`).join("")}</div>` : ""}
+    <div class="mapa-caixa" id="mapaDesenho" role="tabpanel">${mapaDestinos(ufs[0])}</div>`;
+  el.querySelectorAll(".mapa-aba").forEach((b) => b.addEventListener("click", () => {
+    el.querySelectorAll(".mapa-aba").forEach((o) => o.setAttribute("aria-selected", String(o === b)));
+    const caixa = $("#mapaDesenho", el);
+    caixa.classList.remove("troca"); void caixa.offsetWidth; caixa.classList.add("troca");
+    caixa.innerHTML = mapaDestinos(b.dataset.uf);
+  }));
 }
 
 // Contagem regressiva: "Faltam X dias para suas férias!" quando a pessoa escolhe a data de entrada.

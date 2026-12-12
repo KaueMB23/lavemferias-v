@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lá Vem Férias · Central de reservas de pousadas na Bahia e em Santa Catarina</title>
   <meta name="description" content="Pousadas, chalés e casas selecionadas em Porto Seguro, Arraial d'Ajuda, Boipeba, Chapada Diamantina, Praia do Rosa e mais. Reserve pelo WhatsApp.">
-  <link rel="stylesheet" href="css/estilo.css?v=0.15.1-dev">
+  <link rel="stylesheet" href="css/estilo.css?v=0.17.0-dev">
 </head>
 <body data-pagina="inicio">
 
@@ -86,7 +86,7 @@
       <h2>Onde a gente está</h2>
       <p>Toque num destino para ver as hospedagens.</p>
     </div>
-    <div class="mapa-caixa" id="mapaDestinos"></div>
+    <div class="mapa-regioes" id="mapaDestinos"></div>
   </section>
 
   <section class="secao fundo-claro" id="destinos">
@@ -129,9 +129,9 @@
     </div>
   </section>
 
-  <script src="js/dados.js?v=0.15.1-dev"></script>
-  <script src="js/app.js?v=0.15.1-dev"></script>
-  <script src="js/layout.js?v=0.15.1-dev"></script>
+  <script src="js/dados.js?v=0.17.0-dev"></script>
+  <script src="js/app.js?v=0.17.0-dev"></script>
+  <script src="js/layout.js?v=0.17.0-dev"></script>
   <script>
     // Contadores calculados dos dados (nunca mostram "0")
     // v0.14.0: esteira contínua. A lista vai duas vezes (a 2ª é cópia escondida dos leitores de tela),
@@ -142,7 +142,7 @@
         <span class="bolinha-nome">${esc(d.nome)}</span>
       </a>`).join("");
     $("#ondaDestinos").innerHTML = ondaSVG(ONDA);
-    $("#mapaDestinos").innerHTML = mapaDestinos();
+    montarMapa($("#mapaDestinos"));
     const faixa = $("#faixaDestinos");
     faixa.classList.add("esteira");
     faixa.innerHTML = `<div class="esteira-trilha">${bolinhas(false)}${bolinhas(true)}</div>`;
