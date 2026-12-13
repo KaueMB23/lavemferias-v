@@ -929,3 +929,11 @@ body.topo-sobre-foto .hero { padding-top: 18rem; }
   body.topo-sobre-foto { --grande: 150px; }
   body.topo-sobre-foto .hero { padding-top: 13rem; }
 }
+
+/* ===== dev v0.24.2: o sol nascendo acompanha o tamanho da logo da capa (sempre ~1,7x a logo, centrado nela) ===== */
+body.topo-sobre-foto .sol-nasce {
+  --tam-sol: calc(var(--grande, 140px) * 1.69);
+  width: var(--tam-sol); height: var(--tam-sol); margin-left: calc(var(--tam-sol) / -2);
+  top: calc(18px + var(--grande, 140px) / 2 - var(--tam-sol) / 2);
+  box-shadow: 0 0 calc(var(--tam-sol) * .38) calc(var(--tam-sol) * .17) rgba(245, 190, 90, .55);
+}
