@@ -921,3 +921,11 @@ body.topo-sobre-foto .topo::before { display: none; }
 /* parceiro: logo de Gestão no alto do bloco azul */
 .b2b-logo-gestao { display: block; width: clamp(200px, 24vw, 290px); height: auto; margin: 0 0 1.4rem -.4rem; }
 @media (max-width: 720px) { .b2b-logo-gestao { margin: 0 auto 1.2rem; } }
+
+/* ===== dev v0.24.1: logo da capa só com nome + "Central de reservas & gestão hoteleira" (a frase fica no rodapé), maior para a linha de baixo ficar legível ===== */
+body.topo-sobre-foto { --grande: 230px; }
+body.topo-sobre-foto .hero { padding-top: 18rem; }
+@media (max-width: 860px) {
+  body.topo-sobre-foto { --grande: 150px; }
+  body.topo-sobre-foto .hero { padding-top: 13rem; }
+}

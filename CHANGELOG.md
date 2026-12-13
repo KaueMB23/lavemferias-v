@@ -4,6 +4,10 @@ Regra: **antes de cada atualização**, gravar a versão atual com `./salvar-ver
 (cria uma cópia em `versoes/vX.Y.Z/`), adicionar a linha em `versoes/index.html`,
 e só então fazer as mudanças. Depois, subir o número em `VERSAO` (`js/dados.js`) e anotar abaixo.
 
+## dev v0.24.1 (13/12/2026, só no dev)
+- Logo da capa: o quadrado agora mostra só o símbolo, o nome e "Central de reservas & gestão hoteleira". A frase "Onde cada viagem..." fica só no rodapé.
+- Logo da capa maior para essa linha de baixo ficar legível: 140 → 230 px no computador, 88 → 150 px no celular. O texto da capa desceu para dar espaço.
+
 ## dev v0.24.0 (12/12/2026, só no dev)
 - Logos oficiais aplicadas (enviadas pelo pai). São duas: **Reservas** (público final, frase "Onde cada viagem se transforma em uma história única.") e **Gestão** (parceiros, frase "Gestão estratégica que transforma ocupação em lucro.").
 - Capa: o quadrado azul-marinho agora é a logo de Reservas, recortada da imagem de 1024 px (bem mais nítida que a anterior, que vinha de um print).
