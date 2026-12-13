@@ -4,6 +4,9 @@ Regra: **antes de cada atualização**, gravar a versão atual com `./salvar-ver
 (cria uma cópia em `versoes/vX.Y.Z/`), adicionar a linha em `versoes/index.html`,
 e só então fazer as mudanças. Depois, subir o número em `VERSAO` (`js/dados.js`) e anotar abaixo.
 
+## dev v0.25.0 (13/12/2026, só no dev)
+- Menu do topo (Destinos, Hospedagens, Quem somos) mais legível sobre a foto da capa. Três opções para comparar no endereço: ?menu=A (pílula azul-marinho translúcida atrás do menu, que vira a pílula branca ao rolar; padrão por enquanto), ?menu=B (degradê escuro no alto da capa) e ?menu=C (só o texto mais forte, sem fundo). A escolha fica em MENU_CAPA (js/dados.js).
+
 ## v0.24.2 (13/12/2026): tudo do dev promovido ao teste
 - O site de teste ficou igual ao dev (v0.24.2). A versão anterior do teste foi gravada em versoes/v0.18.0/.
 - Entrou no teste tudo do dev v0.19 a v0.24.2: logos das hospedagens (selo junto do nome, logo na página, faixa "Quem já está com a gente", símbolos no mapa), página de parceiro nova (formulário com link obrigatório, aperto de mãos, pilares lado a lado, antes × depois que acende com a rolagem, sem numeração), topo em ilhas flutuantes, logos oficiais de Reservas e Gestão, logo da capa maior sem a frase e sol proporcional.

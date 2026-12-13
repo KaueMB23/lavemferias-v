@@ -17,11 +17,14 @@
  */
 
 // Versão atual do site (mostrada no rodapé). Veja CHANGELOG.md.
-const VERSAO = "v0.24.2-dev";
+const VERSAO = "v0.25.0-dev";
 // Qual ambiente é este: "teste" (raiz do site) ou "dev" (pasta dev/, ideias em teste). Os scripts trocam sozinhos.
 const AMBIENTE = "dev";
 // Animação da logo do topo ao rolar: "suave" (encolhe e arredonda) ou "giro" (volta completa virando círculo).
 const ANIMACAO_LOGO = "giro";
+// Menu do topo sobre a foto da capa: "A" pílula azul-marinho translúcida, "B" degradê escuro no alto, "C" só texto mais forte.
+// Para comparar: ?menu=A, ?menu=B ou ?menu=C no endereço.
+const MENU_CAPA = "A";
 // Onda da logo usada como divisória: "A" simples, "B" com linha dourada, "C" três camadas (teste com ?onda=A no endereço).
 const ONDA = "B";
 // Selo com o símbolo da hospedagem nos cartões: "canto" (no canto da foto), "nome" (junto do nome) ou "nenhum".

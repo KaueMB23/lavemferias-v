@@ -29,6 +29,8 @@
   if (pagina === "inicio" || pagina === "destinos") {
     const corpo = document.body;
     corpo.classList.add("topo-sobre-foto");
+    const menuCapa = (new URLSearchParams(location.search).get("menu") || (typeof MENU_CAPA !== "undefined" ? MENU_CAPA : "")).toUpperCase();
+    if (["A", "B", "C"].includes(menuCapa)) corpo.classList.add("menu-capa-" + menuCapa);
     if (typeof ANIMACAO_LOGO !== "undefined" && ANIMACAO_LOGO === "giro") corpo.classList.add("logo-giro");
     const semMovimento = window.matchMedia("(prefers-reduced-motion: reduce)");
     let alvo = 0, atual = 0, rodando = false;
