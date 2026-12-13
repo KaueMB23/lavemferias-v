@@ -69,8 +69,7 @@
   <footer class="rodape">
     <div class="rodape-colunas">
       <div class="rodape-marca">
-        <a class="logo logo-rodape" href="index.html" aria-label="Lá Vem Férias, página inicial"><img src="${LOGO_REDONDA}" alt="Lá Vem Férias" onerror="this.onerror=null;this.src='img/logo-redonda.webp'"></a>
-        <p class="rodape-marca-titulo">Central de reservas &amp; gestão hoteleira</p>
+        <a class="logo logo-rodape logo-rodape-marca" href="index.html" aria-label="Lá Vem Férias, página inicial"><img src="${LOGO_MARCA}" alt="Lá Vem Férias · Central de reservas &amp; gestão hoteleira" onerror="this.onerror=null;this.src='img/logo-redonda.webp'"></a>
         <p>Pousadas, chalés e casas que a gente conhece de perto, na Bahia e em Santa Catarina. Você escolhe, a gente cuida da reserva.</p>
         <a class="rodape-quem" href="sobre.html">Conheça a Lá Vem Férias →</a>
       </div>
@@ -96,7 +95,7 @@
       </div>
     </div>
     <div class="rodape-final">
-      <p class="rodape-frase">Gestão estratégica que transforma ocupação em lucro.</p>
+      <p class="rodape-frase">${pagina === "parceiro" ? FRASE_GESTAO : FRASE_RESERVAS}</p>
       <p class="aviso-rodape">Protótipo: preços, avaliações e fotos são exemplos provisórios.</p>
       <p class="copy">© ${new Date().getFullYear()} Lá Vem Férias · ${VERSAO} · <a href="${AMBIENTE === "dev" ? "../" : ""}versoes/">versões anteriores</a></p>
     </div>

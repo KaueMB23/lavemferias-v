@@ -4,6 +4,11 @@ Regra: **antes de cada atualização**, gravar a versão atual com `./salvar-ver
 (cria uma cópia em `versoes/vX.Y.Z/`), adicionar a linha em `versoes/index.html`,
 e só então fazer as mudanças. Depois, subir o número em `VERSAO` (`js/dados.js`) e anotar abaixo.
 
+## v0.24.2 (13/12/2026): tudo do dev promovido ao teste
+- O site de teste ficou igual ao dev (v0.24.2). A versão anterior do teste foi gravada em versoes/v0.18.0/.
+- Entrou no teste tudo do dev v0.19 a v0.24.2: logos das hospedagens (selo junto do nome, logo na página, faixa "Quem já está com a gente", símbolos no mapa), página de parceiro nova (formulário com link obrigatório, aperto de mãos, pilares lado a lado, antes × depois que acende com a rolagem, sem numeração), topo em ilhas flutuantes, logos oficiais de Reservas e Gestão, logo da capa maior sem a frase e sol proporcional.
+- O selo DEV continua só no ambiente dev.
+
 ## dev v0.24.2 (13/12/2026, só no dev)
 - O sol nascendo atrás da logo da capa agora acompanha o tamanho dela (sempre cerca de 1,7 vez a logo e centrado nela), no computador e no celular. Se o tamanho da logo mudar de novo, o sol se ajusta sozinho.
 
