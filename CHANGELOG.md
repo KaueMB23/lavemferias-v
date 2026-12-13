@@ -4,6 +4,9 @@ Regra: **antes de cada atualização**, gravar a versão atual com `./salvar-ver
 (cria uma cópia em `versoes/vX.Y.Z/`), adicionar a linha em `versoes/index.html`,
 e só então fazer as mudanças. Depois, subir o número em `VERSAO` (`js/dados.js`) e anotar abaixo.
 
+## dev v0.24.2 (13/12/2026, só no dev)
+- O sol nascendo atrás da logo da capa agora acompanha o tamanho dela (sempre cerca de 1,7 vez a logo e centrado nela), no computador e no celular. Se o tamanho da logo mudar de novo, o sol se ajusta sozinho.
+
 ## dev v0.24.1 (13/12/2026, só no dev)
 - Logo da capa: o quadrado agora mostra só o símbolo, o nome e "Central de reservas & gestão hoteleira". A frase "Onde cada viagem..." fica só no rodapé.
 - Logo da capa maior para essa linha de baixo ficar legível: 140 → 230 px no computador, 88 → 150 px no celular. O texto da capa desceu para dar espaço.
