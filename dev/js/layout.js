@@ -7,6 +7,10 @@
     ["sobre", "sobre.html", "Quem somos", "👋"],
   ];
   const zap = linkWhatsApp();
+  // Ajustes de leitura (AJUSTE_LEITURA em js/dados.js, ou ?leitura=1 / ?leitura=0 para comparar)
+  let leitura = new URLSearchParams(location.search).get("leitura");
+  try { if (leitura) sessionStorage.setItem("leitura", leitura); else leitura = sessionStorage.getItem("leitura"); } catch (e) {} // vale ao navegar entre as páginas
+  if (leitura === "1" || (leitura !== "0" && typeof AJUSTE_LEITURA !== "undefined" && AJUSTE_LEITURA)) document.body.classList.add("leitura");
 
   document.body.insertAdjacentHTML("afterbegin", `
   <header class="topo">

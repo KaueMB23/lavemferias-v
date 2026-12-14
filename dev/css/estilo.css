@@ -972,3 +972,24 @@ body:not(.topo-sobre-foto):not(:has(> header.topo)) { padding-top: 69px; }
 @media (min-width: 861px) { body:not(.topo-sobre-foto):not(:has(> header.topo)) { padding-top: 84px; } }
 /* Páginas montadas pelo script (destino, pousada): enquanto o conteúdo não chega, o rodapé fica abaixo da tela. */
 main#pagina:empty { min-height: 100vh; }
+
+/* v0.27.0 (prévia): ajustes de leitura, só com body.leitura (AJUSTE_LEITURA ou ?leitura=1). */
+/* Botões verdes do WhatsApp: verde mais escuro para o texto branco ficar legível (contraste 2,0 → 5,0). O botão redondo flutuante não muda. */
+body.leitura .btn-zap, body.leitura .btn-zap-mini { background: #168043; }
+body.leitura .btn-zap-linha { color: #0f7a40; }
+/* "Conheça nossa gestão" dourado (na página de parceiro): texto azul-marinho em vez de branco (2,1 → 7,4). */
+body.leitura .topo .menu-dir .btn-gestao.ativo, body.leitura .btn-gestao:hover { color: #0b2340 !important; }
+/* Parceiro: títulos do "antes" um pouco mais escuros e "↻ e o ciclo recomeça" num dourado mais fechado. */
+body.leitura .virada-antes h3 { color: #5a6472; }
+body.leitura .ciclo-recomeca { color: #8a6a1f; }
+/* Bolinhas da capa: o ponto continua do mesmo tamanho, mas a área de toque passa a 24 px (fica mais espaçado). */
+body.leitura .hero-pontos { gap: 0; }
+body.leitura .hero-pontos button { width: 24px; height: 24px; background: none; position: relative; }
+body.leitura .hero-pontos button::before { content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; transform: translate(-50%, -50%); border-radius: 999px; background: rgba(255, 255, 255, .5); transition: width .3s; }
+body.leitura .hero-pontos button[aria-current] { width: 38px; background: none; }
+body.leitura .hero-pontos button[aria-current]::before { width: 26px; background: #fff; }
+@media (max-width: 720px) {
+  /* celular: um pouco mais justas na largura para não esbarrar no botão do WhatsApp */
+  body.leitura .hero-pontos button { width: 20px; }
+  body.leitura .hero-pontos button[aria-current] { width: 34px; }
+}
