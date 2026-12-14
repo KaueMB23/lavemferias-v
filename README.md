@@ -47,6 +47,10 @@ Antes de cada atualização, a versão atual é gravada e só depois o site muda
 
 A versão atual aparece no rodapé do site.
 
+## Fotos novas (rapidez)
+
+Depois de colocar fotos novas em `img/`, rode `python3 otimizar-fotos.py` (cria as versões pequenas que faltam). Medições e o que vale para a plataforma final: `RAPIDEZ.md`.
+
 ## Como editar
 
 | O que mudar | Onde |

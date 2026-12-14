@@ -4,6 +4,23 @@ Regra: **antes de cada atualização**, gravar a versão atual com `./salvar-ver
 (cria uma cópia em `versoes/vX.Y.Z/`), adicionar a linha em `versoes/index.html`,
 e só então fazer as mudanças. Depois, subir o número em `VERSAO` (`js/dados.js`) e anotar abaixo.
 
+## dev v0.27.1 (14/12/2026, só no dev)
+- Ajustes de leitura aprovados e ligados para todos no dev (AJUSTE_LEITURA = true): WhatsApp verde mais escuro, "Conheça nossa gestão" com texto azul-marinho, textos do parceiro mais escuros e bolinhas da capa com área de toque maior. `?leitura=0` ainda mostra como era.
+
+## dev v0.27.0 (14/12/2026, só no dev): prévia de ajustes de leitura (desligada)
+- Nada muda sozinho: os ajustes só aparecem com `?leitura=1` no endereço (vale nas outras páginas até fechar a aba; `?leitura=0` desliga). Para ligar de vez: `AJUSTE_LEITURA = true` em js/dados.js.
+- Botões verdes do WhatsApp num verde mais escuro (texto branco legível); "Conheça nossa gestão" dourado com texto azul-marinho; títulos do "antes" e "e o ciclo recomeça" um pouco mais escuros; bolinhas da capa com área de toque maior (o ponto é do mesmo tamanho, fica mais espaçado).
+- Versão anterior do dev gravada em versoes/dev-v0.26.0/.
+
+## dev v0.26.0 (14/12/2026, só no dev): rapidez e autonomia
+- Visual igual (conferido pixel a pixel no celular e no computador). Detalhes e medições em `RAPIDEZ.md`.
+- Capa: só a 1ª foto baixa ao abrir; cada próxima baixa enquanto a atual está na tela (antes eram as 8 de uma vez, ~1,4 MB).
+- Fotos de cartões, destinos e da página de parceiro só baixam quando estão perto de aparecer na tela; bloco escondido no celular não baixa foto.
+- Versões pequenas: bolinhas "Para onde vamos?" (recorte de 560 px), logos das hospedagens (240 px) e logo do rodapé. Se faltar a pequena, o site usa a grande. Script novo `otimizar-fotos.py` gera as pequenas de fotos novas.
+- Sem "pulo" da página ao carregar (capa, parceiro, destino e pousada).
+- Ícone do site na aba do navegador e no atalho do celular (símbolo da logo). Saiu um arquivo inexistente (hero.jpg) que dava erro.
+- Descrição para o Google nas páginas de destino, hospedagem, quem somos e reserva.
+
 ## dev v0.25.1 (14/12/2026, só no dev)
 - Celular: logo da capa um pouco menor (150 → 130 px) e o sol atrás dela proporcionalmente menor (de ~1,7 para ~1,45 vez a logo), para não encostarem no título "Destinos incríveis...". A linha "Central de reservas & gestão hoteleira" continua legível. Computador sem mudança.
 

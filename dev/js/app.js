@@ -11,10 +11,50 @@ const PASTA_IMG = "../img/";
 // Endereço da foto: aceita um arquivo da pasta img/ ("pousadas/x.webp") ou um link completo ("https://...").
 const srcImg = (f) => (/^https?:\/\//.test(f) ? f : PASTA_IMG + f);
 // Fundo da foto: usa a foto se existir; senão mostra o degradê do destino.
-function fundoFoto(arquivo, destino) {
+// v0.26.0 (rapidez): a foto não vem direto no estilo. Ela fica guardada em --foto e só é baixada
+// quando o bloco está perto de aparecer na tela (ou na hora, com agora = true, para o que já abre visível).
+// Se a foto pequena (-p) não existir, usa a grande (reserva). Até carregar, fica o degradê.
+function fundoFoto(arquivo, destino, agora = false, reserva = "") {
   const [a, b] = destino.cor;
-  return `${arquivo ? `background-image: url('${srcImg(arquivo)}'), ` : "background-image: "}linear-gradient(135deg, ${a} 0%, ${b} 100%);`;
+  const grad = `background-image: linear-gradient(135deg, ${a} 0%, ${b} 100%);`;
+  if (!arquivo) return grad;
+  const q = (f) => `'${srcImg(f).replace(/'/g, "%27")}'`;
+  return `${grad} --foto: ${q(arquivo)};${reserva && reserva !== arquivo ? ` --foto-reserva: ${q(reserva)};` : ""}${agora ? " --foto-agora: 1;" : ""}`;
 }
+(function carregadorDeFotos() {
+  const ler = (el, nome) => el.style.getPropertyValue(nome).trim().replace(/^['"]|['"]$/g, "");
+  function carregar(el) {
+    if (el.dataset.fotoOk) return;
+    el.dataset.fotoOk = "1";
+    const grad = el.style.backgroundImage;
+    const tentar = (url, depois) => {
+      const img = new Image();
+      img.onload = () => { el.style.backgroundImage = grad && grad !== "none" ? `url("${url}"), ${grad}` : `url("${url}")`; };
+      img.onerror = () => depois && tentar(depois);
+      img.src = url;
+    };
+    tentar(ler(el, "--foto"), ler(el, "--foto-reserva"));
+  }
+  const io = "IntersectionObserver" in window
+    ? new IntersectionObserver((itens) => itens.forEach((it) => { if (it.isIntersecting) { io.unobserve(it.target); carregar(it.target); } }), { rootMargin: "600px 300px" })
+    : null;
+  function procurar(raiz) {
+    if (raiz.nodeType !== 1) return;
+    const lista = raiz.querySelectorAll('[style*="--foto"]');
+    [...(raiz.matches('[style*="--foto"]') ? [raiz] : []), ...lista].forEach((el) => {
+      if (el.dataset.fotoOk) return;
+      // "agora" só vale para o que está mesmo na página (bloco escondido no celular não baixa foto)
+      if (!io || (ler(el, "--foto-agora") && el.getClientRects().length)) carregar(el); else io.observe(el);
+    });
+  }
+  new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach(procurar)))
+    .observe(document.documentElement, { childList: true, subtree: true });
+  document.addEventListener("DOMContentLoaded", () => procurar(document.body));
+})();
+// Versões menores das logos e dos destinos (geradas por otimizar-fotos.py). Se faltar, o site usa a grande.
+const logoPequena = (f) => (!f || /^https?:/.test(f) ? f : f.replace(/^logos-hospedagens\/(?!simbolos\/|p\/)/, "logos-hospedagens/p/"));
+const imgComReserva = (f, pequena, extra = "") =>
+  `src="${srcImg(pequena)}"${pequena !== f ? ` onerror="this.onerror=null;this.src='${srcImg(f)}'"` : ""}${extra}`;
 // Preço é só vitrine ("a partir de"): o valor real, o calendário e o pagamento ficam no motor de reservas. Sem preço, não mostra nada.
 const precoTexto = (p) => (p.precoDesde ? `a partir de <strong>${reais(p.precoDesde)}</strong><span>/noite</span>` : "");
 // Símbolo da hospedagem (recorte da logo) num círculo; sem símbolo, as iniciais.
@@ -76,12 +116,14 @@ function blocoComodidades(p) {
 // Versão pequena da foto (para cartões): nome.webp -> nome-p.webp
 const fotoPequena = (f) => (!f || /^https?:/.test(f) ? f : f.replace(/\.webp$/, "-p.webp"));
 const fotoDestino = (d) => d.foto || `destino-${d.id}.webp`;
+// Destino em tamanho pequeno e quadrado (bolinhas da esteira): destino-x-p.webp
+const fotoDestinoPequena = (d) => (d.foto ? d.foto : `destino-${d.id}-p.webp`);
 
 function cartaoPousada(p, params = "") {
   const d = destinoPorId(p.destino);
   return `
   <a class="card" href="pousada.html?id=${p.id}${params}">
-    <div class="card-foto foto" style="${fundoFoto(fotoPequena(p.fotos[0]), d)}" role="img" aria-label="Foto da ${esc(p.nome)}">
+    <div class="card-foto foto" style="${fundoFoto(fotoPequena(p.fotos[0]), d, false, p.fotos[0])}" role="img" aria-label="Foto da ${esc(p.nome)}">
       ${modoSelo() === "canto" ? simboloHTML(p, "simbolo-canto") : ""}
       ${seloNota(p)}
     </div>
@@ -288,5 +330,5 @@ function faixaParceiros() {
   const vistas = new Set();
   return POUSADAS.filter((p) => p.logo && !vistas.has(p.logo) && vistas.add(p.logo))
     .sort((x, y) => x.nome.localeCompare(y.nome, "pt-BR"))
-    .map((p) => `<a class="parceiro-logo" href="pousada.html?id=${p.id}" title="${esc(p.nome)}"><img src="${srcImg(p.logo)}" alt="${esc(p.nome)}" loading="lazy"></a>`).join("");
+    .map((p) => `<a class="parceiro-logo" href="pousada.html?id=${p.id}" title="${esc(p.nome)}"><img ${imgComReserva(p.logo, logoPequena(p.logo))} alt="${esc(p.nome)}" loading="lazy" decoding="async" width="104" height="104"></a>`).join("");
 }
