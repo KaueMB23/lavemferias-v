@@ -4,6 +4,9 @@ Regra: **antes de cada atualização**, gravar a versão atual com `./salvar-ver
 (cria uma cópia em `versoes/vX.Y.Z/`), adicionar a linha em `versoes/index.html`,
 e só então fazer as mudanças. Depois, subir o número em `VERSAO` (`js/dados.js`) e anotar abaixo.
 
+## v0.25.0 (14/12/2026): dev promovido ao teste
+- O site de teste ficou igual ao dev (v0.25.0): menu do topo com pílula azul-marinho translúcida sobre a foto da capa (opção A). A versão anterior do teste foi gravada em versoes/v0.24.2/.
+
 ## dev v0.25.0 (13/12/2026, só no dev)
 - Menu do topo (Destinos, Hospedagens, Quem somos) mais legível sobre a foto da capa. Três opções para comparar no endereço: ?menu=A (pílula azul-marinho translúcida atrás do menu, que vira a pílula branca ao rolar; padrão por enquanto), ?menu=B (degradê escuro no alto da capa) e ?menu=C (só o texto mais forte, sem fundo). A escolha fica em MENU_CAPA (js/dados.js).
 
