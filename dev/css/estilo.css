@@ -961,3 +961,9 @@ body.topo-sobre-foto.menu-capa-C .topo .menu-esq a {
   text-shadow: 0 1px 2px rgba(0, 0, 0, calc(.8 * (1 - var(--p)))), 0 2px 14px rgba(0, 0, 0, calc(.75 * (1 - var(--p))));
 }
 body.topo-sobre-foto.menu-capa-C .topo .menu-btn { background: color-mix(in srgb, #fff calc(var(--p) * 100%), rgba(0, 0, 0, .38)); }
+
+/* ===== dev v0.25.1: no celular, logo da capa e sol um pouco menores (não encostam no título) ===== */
+@media (max-width: 860px) {
+  body.topo-sobre-foto { --grande: 130px; }
+  body.topo-sobre-foto .sol-nasce { --tam-sol: calc(var(--grande) * 1.45); }
+}

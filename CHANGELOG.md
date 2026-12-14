@@ -4,6 +4,9 @@ Regra: **antes de cada atualização**, gravar a versão atual com `./salvar-ver
 (cria uma cópia em `versoes/vX.Y.Z/`), adicionar a linha em `versoes/index.html`,
 e só então fazer as mudanças. Depois, subir o número em `VERSAO` (`js/dados.js`) e anotar abaixo.
 
+## dev v0.25.1 (14/12/2026, só no dev)
+- Celular: logo da capa um pouco menor (150 → 130 px) e o sol atrás dela proporcionalmente menor (de ~1,7 para ~1,45 vez a logo), para não encostarem no título "Destinos incríveis...". A linha "Central de reservas & gestão hoteleira" continua legível. Computador sem mudança.
+
 ## v0.25.0 (14/12/2026): dev promovido ao teste
 - O site de teste ficou igual ao dev (v0.25.0): menu do topo com pílula azul-marinho translúcida sobre a foto da capa (opção A). A versão anterior do teste foi gravada em versoes/v0.24.2/.
 
