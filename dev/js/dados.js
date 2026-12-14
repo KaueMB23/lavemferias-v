@@ -17,7 +17,7 @@
  */
 
 // Versão atual do site (mostrada no rodapé). Veja CHANGELOG.md.
-const VERSAO = "v0.27.0-dev";
+const VERSAO = "v0.27.1-dev";
 // Qual ambiente é este: "teste" (raiz do site) ou "dev" (pasta dev/, ideias em teste). Os scripts trocam sozinhos.
 const AMBIENTE = "dev";
 // Animação da logo do topo ao rolar: "suave" (encolhe e arredonda) ou "giro" (volta completa virando círculo).
@@ -27,7 +27,7 @@ const ANIMACAO_LOGO = "giro";
 const MENU_CAPA = "A";
 // Ajustes de leitura (prévia v0.27.0): contraste dos textos e bolinhas da capa maiores para o dedo.
 // false = como antes. Para ver a prévia sem mudar nada: ?leitura=1 no endereço. true = liga para todos.
-const AJUSTE_LEITURA = false;
+const AJUSTE_LEITURA = true;  // ligado em 14/12 (aprovado)
 // Onda da logo usada como divisória: "A" simples, "B" com linha dourada, "C" três camadas (teste com ?onda=A no endereço).
 const ONDA = "B";
 // Selo com o símbolo da hospedagem nos cartões: "canto" (no canto da foto), "nome" (junto do nome) ou "nenhum".

@@ -4,6 +4,9 @@ Regra: **antes de cada atualização**, gravar a versão atual com `./salvar-ver
 (cria uma cópia em `versoes/vX.Y.Z/`), adicionar a linha em `versoes/index.html`,
 e só então fazer as mudanças. Depois, subir o número em `VERSAO` (`js/dados.js`) e anotar abaixo.
 
+## dev v0.27.1 (14/12/2026, só no dev)
+- Ajustes de leitura aprovados e ligados para todos no dev (AJUSTE_LEITURA = true): WhatsApp verde mais escuro, "Conheça nossa gestão" com texto azul-marinho, textos do parceiro mais escuros e bolinhas da capa com área de toque maior. `?leitura=0` ainda mostra como era.
+
 ## dev v0.27.0 (14/12/2026, só no dev): prévia de ajustes de leitura (desligada)
 - Nada muda sozinho: os ajustes só aparecem com `?leitura=1` no endereço (vale nas outras páginas até fechar a aba; `?leitura=0` desliga). Para ligar de vez: `AJUSTE_LEITURA = true` em js/dados.js.
 - Botões verdes do WhatsApp num verde mais escuro (texto branco legível); "Conheça nossa gestão" dourado com texto azul-marinho; títulos do "antes" e "e o ciclo recomeça" um pouco mais escuros; bolinhas da capa com área de toque maior (o ponto é do mesmo tamanho, fica mais espaçado).
