@@ -17,7 +17,7 @@
  */
 
 // Versão atual do site (mostrada no rodapé). Veja CHANGELOG.md.
-const VERSAO = "v0.25.1-dev";
+const VERSAO = "v0.26.0-dev";
 // Qual ambiente é este: "teste" (raiz do site) ou "dev" (pasta dev/, ideias em teste). Os scripts trocam sozinhos.
 const AMBIENTE = "dev";
 // Animação da logo do topo ao rolar: "suave" (encolhe e arredonda) ou "giro" (volta completa virando círculo).
@@ -43,7 +43,7 @@ const PARCEIRO_PRAZO = "Respondemos em até 24 h";
 // (funciona sobre fundo escuro). Trocar pelos arquivos originais do designer quando chegarem.
 const LOGO = "../img/logo-reservas.webp";              // quadrado azul-marinho sobre a foto da capa (nome + linha de baixo, sem a frase)
 const LOGO_REDONDA = "../img/logo-simbolo.webp";       // só o símbolo (sol + ondas), vira círculo no topo
-const LOGO_MARCA = "../img/logo-reservas-marca.webp";  // transparente, sem a frase (rodapé)
+const LOGO_MARCA = "../img/logo-reservas-marca-p.webp";  // transparente, sem a frase (rodapé); -p = tamanho do rodapé (v0.26.0)
 // Logo de gestão (transparente, com a frase): ../img/logo-gestao-transparente.webp, no topo de parceiro.html.
 const FRASE_RESERVAS = "Onde cada viagem se transforma em uma história única.";
 const FRASE_GESTAO = "Gestão estratégica que transforma ocupação em lucro.";

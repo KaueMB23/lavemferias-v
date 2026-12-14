@@ -69,7 +69,6 @@ img { max-width: 100%; }
   padding: 6rem clamp(1rem, 4vw, 3rem) 3rem;
   background-image:
     linear-gradient(180deg, rgba(0, 0, 0, .05) 0%, rgba(0, 0, 0, .45) 100%),
-    url('../../img/hero.jpg'),
     radial-gradient(circle 50px at 82% 22%, #ffd27a 0 98%, transparent 100%),
     linear-gradient(180deg, #7fd0d8 0%, #2aa1ad 45%, #0b6e79 60%, #e9d3a8 60.5%, #f3e3c3 100%);
   color: #fff;
@@ -967,3 +966,9 @@ body.topo-sobre-foto.menu-capa-C .topo .menu-btn { background: color-mix(in srgb
   body.topo-sobre-foto { --grande: 130px; }
   body.topo-sobre-foto .sol-nasce { --tam-sol: calc(var(--grande) * 1.45); }
 }
+
+/* v0.26.0 (rapidez): guarda o espaço do topo enquanto os scripts carregam, para a página não "pular" quando o menu aparece. */
+body:not(.topo-sobre-foto):not(:has(> header.topo)) { padding-top: 69px; }
+@media (min-width: 861px) { body:not(.topo-sobre-foto):not(:has(> header.topo)) { padding-top: 84px; } }
+/* Páginas montadas pelo script (destino, pousada): enquanto o conteúdo não chega, o rodapé fica abaixo da tela. */
+main#pagina:empty { min-height: 100vh; }
