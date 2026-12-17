@@ -4,14 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Destino · Lá Vem Férias</title>
-  <link rel="stylesheet" href="css/estilo.css?v=0.25.0">
+  <meta name="description" content="Lá Vem Férias: central de reservas de pousadas, chalés e casas selecionadas na Bahia e em Santa Catarina. Reserve online, direto com a hospedagem.">
+  <link rel="icon" href="img/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/estilo.css?v=0.27.1">
 </head>
-<body data-pagina="destinos">
+<body data-pagina="destinos" class="topo-sobre-foto"><!-- classe já no HTML: evita o "pulo" antes dos scripts (v0.26.0) -->
   <main id="pagina"></main>
 
-  <script src="js/dados.js?v=0.25.0"></script>
-  <script src="js/app.js?v=0.25.0"></script>
-  <script src="js/layout.js?v=0.25.0"></script>
+  <script src="js/dados.js?v=0.27.1"></script>
+  <script src="js/app.js?v=0.27.1"></script>
+  <script src="js/layout.js?v=0.27.1"></script>
   <script>
     const d = destinoPorId(new URLSearchParams(location.search).get("id"));
     const pagina = $("#pagina");
@@ -20,10 +23,11 @@
         <p><a class="btn" href="index.html#destinos">Ver todos os destinos</a></p></section>`;
     } else {
       document.title = `Pousadas em ${d.nome} · Lá Vem Férias`;
+      if (d.resumo) $('meta[name="description"]').content = `Pousadas em ${d.nome} (${d.uf}): ${d.resumo}`;
       const lista = POUSADAS.filter((p) => p.destino === d.id);
       const outros = DESTINOS.filter((o) => o.id !== d.id);
       pagina.innerHTML = `
-      <section class="hero hero-destino foto" style="${fundoFoto(fotoDestino(d), d)}">
+      <section class="hero hero-destino foto" style="${fundoFoto(fotoDestino(d), d, true)}">
         <div class="hero-conteudo">
           <p class="card-local hero-local">${esc(UF_NOME[d.uf] || d.uf)}</p>
           <h1>${esc(d.nome)}</h1>
@@ -48,7 +52,7 @@
         <div class="secao-titulo"><p class="sobretitulo">Acomodações</p><h2>Hospedagens em ${esc(d.nome)}</h2></div>
         <div class="lista-propriedades">${lista.map((p) => `
           <article class="propriedade">
-            <a class="propriedade-foto foto" href="pousada.html?id=${p.id}" style="${fundoFoto(fotoPequena(p.fotos[0]), d)}" aria-label="Fotos da ${esc(p.nome)}"></a>
+            <a class="propriedade-foto foto" href="pousada.html?id=${p.id}" style="${fundoFoto(fotoPequena(p.fotos[0]), d, false, p.fotos[0])}" aria-label="Fotos da ${esc(p.nome)}"></a>
             <div class="propriedade-info">
               <h3>${esc(p.nome)}</h3>
               <p class="card-capacidade">${esc(p.acomodacao)}</p>

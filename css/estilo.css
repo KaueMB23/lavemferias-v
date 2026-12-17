@@ -69,7 +69,6 @@ img { max-width: 100%; }
   padding: 6rem clamp(1rem, 4vw, 3rem) 3rem;
   background-image:
     linear-gradient(180deg, rgba(0, 0, 0, .05) 0%, rgba(0, 0, 0, .45) 100%),
-    url('../img/hero.jpg'),
     radial-gradient(circle 50px at 82% 22%, #ffd27a 0 98%, transparent 100%),
     linear-gradient(180deg, #7fd0d8 0%, #2aa1ad 45%, #0b6e79 60%, #e9d3a8 60.5%, #f3e3c3 100%);
   color: #fff;
@@ -961,3 +960,36 @@ body.topo-sobre-foto.menu-capa-C .topo .menu-esq a {
   text-shadow: 0 1px 2px rgba(0, 0, 0, calc(.8 * (1 - var(--p)))), 0 2px 14px rgba(0, 0, 0, calc(.75 * (1 - var(--p))));
 }
 body.topo-sobre-foto.menu-capa-C .topo .menu-btn { background: color-mix(in srgb, #fff calc(var(--p) * 100%), rgba(0, 0, 0, .38)); }
+
+/* ===== dev v0.25.1: no celular, logo da capa e sol um pouco menores (não encostam no título) ===== */
+@media (max-width: 860px) {
+  body.topo-sobre-foto { --grande: 130px; }
+  body.topo-sobre-foto .sol-nasce { --tam-sol: calc(var(--grande) * 1.45); }
+}
+
+/* v0.26.0 (rapidez): guarda o espaço do topo enquanto os scripts carregam, para a página não "pular" quando o menu aparece. */
+body:not(.topo-sobre-foto):not(:has(> header.topo)) { padding-top: 69px; }
+@media (min-width: 861px) { body:not(.topo-sobre-foto):not(:has(> header.topo)) { padding-top: 84px; } }
+/* Páginas montadas pelo script (destino, pousada): enquanto o conteúdo não chega, o rodapé fica abaixo da tela. */
+main#pagina:empty { min-height: 100vh; }
+
+/* v0.27.0 (prévia): ajustes de leitura, só com body.leitura (AJUSTE_LEITURA ou ?leitura=1). */
+/* Botões verdes do WhatsApp: verde mais escuro para o texto branco ficar legível (contraste 2,0 → 5,0). O botão redondo flutuante não muda. */
+body.leitura .btn-zap, body.leitura .btn-zap-mini { background: #168043; }
+body.leitura .btn-zap-linha { color: #0f7a40; }
+/* "Conheça nossa gestão" dourado (na página de parceiro): texto azul-marinho em vez de branco (2,1 → 7,4). */
+body.leitura .topo .menu-dir .btn-gestao.ativo, body.leitura .btn-gestao:hover { color: #0b2340 !important; }
+/* Parceiro: títulos do "antes" um pouco mais escuros e "↻ e o ciclo recomeça" num dourado mais fechado. */
+body.leitura .virada-antes h3 { color: #5a6472; }
+body.leitura .ciclo-recomeca { color: #8a6a1f; }
+/* Bolinhas da capa: o ponto continua do mesmo tamanho, mas a área de toque passa a 24 px (fica mais espaçado). */
+body.leitura .hero-pontos { gap: 0; }
+body.leitura .hero-pontos button { width: 24px; height: 24px; background: none; position: relative; }
+body.leitura .hero-pontos button::before { content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; transform: translate(-50%, -50%); border-radius: 999px; background: rgba(255, 255, 255, .5); transition: width .3s; }
+body.leitura .hero-pontos button[aria-current] { width: 38px; background: none; }
+body.leitura .hero-pontos button[aria-current]::before { width: 26px; background: #fff; }
+@media (max-width: 720px) {
+  /* celular: um pouco mais justas na largura para não esbarrar no botão do WhatsApp */
+  body.leitura .hero-pontos button { width: 20px; }
+  body.leitura .hero-pontos button[aria-current] { width: 34px; }
+}

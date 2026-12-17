@@ -4,6 +4,10 @@ Regra: **antes de cada atualização**, gravar a versão atual com `./salvar-ver
 (cria uma cópia em `versoes/vX.Y.Z/`), adicionar a linha em `versoes/index.html`,
 e só então fazer as mudanças. Depois, subir o número em `VERSAO` (`js/dados.js`) e anotar abaixo.
 
+## v0.27.1 (17/12/2026): dev promovido ao teste
+- O site de teste ficou igual ao dev (v0.27.1). A versão anterior do teste foi gravada em versoes/v0.25.0/.
+- Entrou no teste: logo e sol menores na capa do celular (dev v0.25.1), site mais rápido com o mesmo visual (dev v0.26.0, ver RAPIDEZ.md) e ajustes de leitura (dev v0.27.x: WhatsApp verde mais escuro, "Conheça nossa gestão" com texto azul-marinho, textos do parceiro mais escuros, bolinhas da capa maiores para o dedo).
+
 ## dev v0.27.1 (14/12/2026, só no dev)
 - Ajustes de leitura aprovados e ligados para todos no dev (AJUSTE_LEITURA = true): WhatsApp verde mais escuro, "Conheça nossa gestão" com texto azul-marinho, textos do parceiro mais escuros e bolinhas da capa com área de toque maior. `?leitura=0` ainda mostra como era.
 
