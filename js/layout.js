@@ -7,6 +7,10 @@
     ["sobre", "sobre.html", "Quem somos", "👋"],
   ];
   const zap = linkWhatsApp();
+  // Ajustes de leitura (AJUSTE_LEITURA em js/dados.js, ou ?leitura=1 / ?leitura=0 para comparar)
+  let leitura = new URLSearchParams(location.search).get("leitura");
+  try { if (leitura) sessionStorage.setItem("leitura", leitura); else leitura = sessionStorage.getItem("leitura"); } catch (e) {} // vale ao navegar entre as páginas
+  if (leitura === "1" || (leitura !== "0" && typeof AJUSTE_LEITURA !== "undefined" && AJUSTE_LEITURA)) document.body.classList.add("leitura");
 
   document.body.insertAdjacentHTML("afterbegin", `
   <header class="topo">
@@ -71,7 +75,7 @@
   <footer class="rodape">
     <div class="rodape-colunas">
       <div class="rodape-marca">
-        <a class="logo logo-rodape logo-rodape-marca" href="index.html" aria-label="Lá Vem Férias, página inicial"><img src="${LOGO_MARCA}" alt="Lá Vem Férias · Central de reservas &amp; gestão hoteleira" onerror="this.onerror=null;this.src='img/logo-redonda.webp'"></a>
+        <a class="logo logo-rodape logo-rodape-marca" href="index.html" aria-label="Lá Vem Férias, página inicial"><img src="${LOGO_MARCA}" alt="Lá Vem Férias · Central de reservas &amp; gestão hoteleira" loading="lazy" decoding="async" width="230" height="128" onerror="this.onerror=null;this.src='img/logo-reservas-marca.webp'"></a>
         <p>Pousadas, chalés e casas que a gente conhece de perto, na Bahia e em Santa Catarina. Você escolhe, a gente cuida da reserva.</p>
         <a class="rodape-quem" href="sobre.html">Conheça a Lá Vem Férias →</a>
       </div>

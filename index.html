@@ -5,9 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lá Vem Férias · Central de reservas de pousadas na Bahia e em Santa Catarina</title>
   <meta name="description" content="Pousadas, chalés e casas selecionadas em Porto Seguro, Arraial d'Ajuda, Boipeba, Chapada Diamantina, Praia do Rosa e mais. Reserve online, direto com a pousada.">
-  <link rel="stylesheet" href="css/estilo.css?v=0.25.0">
+  <link rel="icon" href="img/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/estilo.css?v=0.27.1">
 </head>
-<body data-pagina="inicio">
+<body data-pagina="inicio" class="topo-sobre-foto"><!-- classe já no HTML: evita o "pulo" do texto da capa antes dos scripts (v0.26.0) -->
 
   <section class="hero foto" id="hero">
     <div class="hero-slides" id="heroSlides" aria-hidden="true"></div>
@@ -130,16 +132,16 @@
     </div>
   </section>
 
-  <script src="js/dados.js?v=0.25.0"></script>
-  <script src="js/app.js?v=0.25.0"></script>
-  <script src="js/layout.js?v=0.25.0"></script>
+  <script src="js/dados.js?v=0.27.1"></script>
+  <script src="js/app.js?v=0.27.1"></script>
+  <script src="js/layout.js?v=0.27.1"></script>
   <script>
     // Contadores calculados dos dados (nunca mostram "0")
     // v0.14.0: esteira contínua. A lista vai duas vezes (a 2ª é cópia escondida dos leitores de tela),
     // e a trilha anda metade da largura em loop, então a volta emenda sem pulo.
     const bolinhas = (copia) => DESTINOS.map((d) => `
       <a class="bolinha-destino" href="destino.html?id=${d.id}"${copia ? ' tabindex="-1" aria-hidden="true"' : ""}>
-        <span class="bolinha-foto"><i style="${fundoFoto(fotoDestino(d), d)}"></i></span>
+        <span class="bolinha-foto"><i style="${fundoFoto(fotoDestinoPequena(d), d, true, fotoDestino(d))}"></i></span>
         <span class="bolinha-nome">${esc(d.nome)}</span>
       </a>`).join("");
     $("#ondaDestinos").innerHTML = ondaSVG(ONDA);
@@ -160,7 +162,11 @@
     (function carrossel() {
       const slides = $("#heroSlides"), pontos = $("#heroPontos"), legenda = $("#heroLegenda");
       slides.innerHTML = CAPAS.map((c, i) =>
-        `<div class="hero-slide${i ? "" : " ativo"}" style="background-image:url('img/${c.foto}')"></div>`).join("");
+        `<div class="hero-slide${i ? "" : " ativo"}" data-capa="img/${c.foto}"></div>`).join("");
+      // Rapidez (v0.26.0): só a 1ª capa baixa ao abrir; cada próxima baixa enquanto a atual está na tela.
+      const capas = slides.querySelectorAll(".hero-slide");
+      const baixar = (k) => { const el = capas[k % capas.length]; if (el && el.dataset.capa) { el.style.backgroundImage = `url('${el.dataset.capa}')`; delete el.dataset.capa; } };
+      baixar(0);
       pontos.innerHTML = CAPAS.map((c, i) => {
         const d = c.destino && destinoPorId(c.destino);
         return `<button type="button" aria-label="Foto ${i + 1}${d ? ": " + esc(d.nome) : ""}"${i ? "" : ' aria-current="true"'}></button>`;
@@ -168,6 +174,9 @@
       let atual = 0, timer;
       function mostrar(i) {
         atual = (i + CAPAS.length) % CAPAS.length;
+        baixar(atual);
+        if (atual || document.readyState === "complete") baixar(atual + 1);
+        else addEventListener("load", () => baixar(1), { once: true });
         slides.querySelectorAll(".hero-slide").forEach((el, k) => el.classList.toggle("ativo", k === atual));
         pontos.querySelectorAll("button").forEach((b, k) => b.toggleAttribute("aria-current", k === atual));
         const d = CAPAS[atual].destino && destinoPorId(CAPAS[atual].destino);
@@ -190,7 +199,7 @@
     $("#listaOfertas").innerHTML = OFERTAS.map((o) => {
       const p = pousadaPorId(o.pousada), d = destinoPorId(p.destino);
       return `<div class="card oferta">
-        <a class="card-foto foto" href="pousada.html?id=${p.id}" style="${fundoFoto(fotoPequena(p.fotos[0]), d)}" aria-label="Ver a ${esc(p.nome)}"><span class="selo-oferta">${esc(o.selo)}</span></a>
+        <a class="card-foto foto" href="pousada.html?id=${p.id}" style="${fundoFoto(fotoPequena(p.fotos[0]), d, false, p.fotos[0])}" aria-label="Ver a ${esc(p.nome)}"><span class="selo-oferta">${esc(o.selo)}</span></a>
         <div class="card-corpo">
           <p class="card-local">${esc(d.nome)} · ${d.uf}</p>
           <h3>${esc(p.nome)}</h3>
