@@ -5,16 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Destino · Lá Vem Férias</title>
   <meta name="description" content="Lá Vem Férias: central de reservas de pousadas, chalés e casas selecionadas na Bahia e em Santa Catarina. Reserve online, direto com a hospedagem.">
+  <!-- Prévia ao compartilhar o link. O endereço da imagem precisa ser completo: trocar pelo domínio final quando o site mudar. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Lá Vem Férias">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Destino · Lá Vem Férias">
+  <meta property="og:description" content="Lá Vem Férias: central de reservas de pousadas, chalés e casas selecionadas na Bahia e em Santa Catarina. Reserve online, direto com a hospedagem.">
+  <meta property="og:image" content="https://kauemb23.github.io/lavemferias-v/img/compartilhar.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="img/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-  <link rel="stylesheet" href="css/estilo.css?v=0.27.1">
+  <link rel="stylesheet" href="css/estilo.css?v=0.28.0">
 </head>
 <body data-pagina="destinos" class="topo-sobre-foto"><!-- classe já no HTML: evita o "pulo" antes dos scripts (v0.26.0) -->
   <main id="pagina"></main>
 
-  <script src="js/dados.js?v=0.27.1"></script>
-  <script src="js/app.js?v=0.27.1"></script>
-  <script src="js/layout.js?v=0.27.1"></script>
+  <script src="js/dados.js?v=0.28.0"></script>
+  <script src="js/app.js?v=0.28.0"></script>
+  <script src="js/layout.js?v=0.28.0"></script>
   <script>
     const d = destinoPorId(new URLSearchParams(location.search).get("id"));
     const pagina = $("#pagina");
@@ -52,7 +62,7 @@
         <div class="secao-titulo"><p class="sobretitulo">Acomodações</p><h2>Hospedagens em ${esc(d.nome)}</h2></div>
         <div class="lista-propriedades">${lista.map((p) => `
           <article class="propriedade">
-            <a class="propriedade-foto foto" href="pousada.html?id=${p.id}" style="${fundoFoto(fotoPequena(p.fotos[0]), d, false, p.fotos[0])}" aria-label="Fotos da ${esc(p.nome)}"></a>
+            <a class="propriedade-foto foto" href="pousada.html?id=${p.id}" style="${fundoFoto(fotoPequena(p.fotos[0]), d, false, p.fotos[0])}" aria-label="Ver a hospedagem. ${esc(descricaoFoto(p))}"></a>
             <div class="propriedade-info">
               <h3>${esc(p.nome)}</h3>
               <p class="card-capacidade">${esc(p.acomodacao)}</p>

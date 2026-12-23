@@ -5,17 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hospedagem · Lá Vem Férias</title>
   <meta name="description" content="Lá Vem Férias: central de reservas de pousadas, chalés e casas selecionadas na Bahia e em Santa Catarina. Reserve online, direto com a hospedagem.">
+  <!-- Prévia ao compartilhar o link. O endereço da imagem precisa ser completo: trocar pelo domínio final quando o site mudar. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Lá Vem Férias">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Hospedagem · Lá Vem Férias">
+  <meta property="og:description" content="Lá Vem Férias: central de reservas de pousadas, chalés e casas selecionadas na Bahia e em Santa Catarina. Reserve online, direto com a hospedagem.">
+  <meta property="og:image" content="https://kauemb23.github.io/lavemferias-v/img/compartilhar.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="img/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-  <link rel="stylesheet" href="css/estilo.css?v=0.27.1">
+  <link rel="stylesheet" href="css/estilo.css?v=0.28.0">
 </head>
 <body data-pagina="hospedagens">
 
   <main id="pagina" class="pagina-pousada"></main>
 
-  <script src="js/dados.js?v=0.27.1"></script>
-  <script src="js/app.js?v=0.27.1"></script>
-  <script src="js/layout.js?v=0.27.1"></script>
+  <script src="js/dados.js?v=0.28.0"></script>
+  <script src="js/app.js?v=0.28.0"></script>
+  <script src="js/layout.js?v=0.28.0"></script>
   <script>
     const q = new URLSearchParams(location.search);
     const p = pousadaPorId(q.get("id"));
@@ -34,16 +44,19 @@
       const rv = reservar(p);
       const mapa = `https://maps.google.com/maps?q=${encodeURIComponent(`${d.nome}, ${d.uf}, Brasil`)}&z=13&output=embed`;
 
+      // Mesmo botão no começo e no fim da página (as datas escolhidas na caixa valem para os dois)
+      const botaoReserva = (cls = "") => `<a class="btn ${rv.viaWhatsApp ? "btn-zap" : "btn-reservar"} ${cls}" data-reservar ${rv.externo ? 'target="_blank" rel="noopener"' : ""} href="${rv.href}">${TEXTO_RESERVA}</a>`;
+
       pagina.innerHTML = `
       <nav class="migalha"><a href="index.html">Início</a> › <a href="destino.html?id=${d.id}">${esc(d.nome)}</a> › ${esc(p.nome)}</nav>
 
       <div class="galeria">
-        ${(p.fotos.length ? p.fotos : [""]).slice(0, 3).map((f, i) => `<button type="button" class="foto g${i}" data-foto="${i}" style="${fundoFoto(f, d, true)}" aria-label="Ampliar foto ${i + 1} da ${esc(p.nome)}"></button>`).join("")}
+        ${(p.fotos.length ? p.fotos : [""]).slice(0, 3).map((f, i) => `<button type="button" class="foto g${i}" data-foto="${i}" style="${fundoFoto(f, d, true)}" aria-label="Ampliar foto. ${esc(descricaoFoto(p, i))}"></button>`).join("")}
         ${p.fotos.length > 3 ? `<button type="button" class="btn-galeria" data-foto="0">Ver as ${p.fotos.length} fotos</button>` : ""}
       </div>
       <dialog class="lightbox" id="lightbox" aria-label="Fotos da ${esc(p.nome)}">
         <button type="button" class="lightbox-fechar" id="fecharLightbox" aria-label="Fechar">×</button>
-        <div class="lightbox-fotos">${p.fotos.map((f, i) => `<img loading="lazy" src="${srcImg(f)}" alt="Foto ${i + 1} da ${esc(p.nome)}" id="lf${i}" onerror="this.remove()">`).join("")}</div>
+        <div class="lightbox-fotos">${p.fotos.map((f, i) => `<img loading="lazy" src="${srcImg(f)}" alt="${esc(descricaoFoto(p, i))}" id="lf${i}" onerror="this.remove()">`).join("")}</div>
       </dialog>
 
       <div class="pousada-layout">
@@ -53,6 +66,7 @@
           ${p.nota ? `<p class="nota-linha">${seloNota(p)} <span class="etiqueta-exemplo">nota de exemplo</span></p>` : ""}
           <p class="card-capacidade">${esc(p.acomodacao)}</p>
           <ul class="tags tags-grandes">${p.destaques.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+          ${botaoReserva("btn-reserva-topo")}
 
           <h2>Sobre a propriedade</h2>
           <h3 class="sobre-titulo">${esc(p.sobreTitulo)}</h3>
@@ -67,10 +81,13 @@
           <iframe class="mapa" title="Mapa de ${esc(d.nome)}" loading="lazy" src="${mapa}"></iframe>
           <p class="etiqueta-exemplo">O mapa mostra a cidade. Trocar pelo endereço exato da hospedagem.</p>
 
-          <h2>Avaliações</h2>
-          <div class="grade-depoimentos">${AVALIACOES_EXEMPLO.slice(0, 2).map((a) =>
-            `<figure class="depoimento"><div class="estrelas">★★★★★</div><blockquote>“${esc(a.texto)}”</blockquote><figcaption>${esc(a.nome)} · ${esc(a.cidade)}</figcaption></figure>`).join("")}</div>
-          <p class="etiqueta-exemplo">Avaliações de exemplo</p>
+          ${avaliacoesDe(p.id).length ? `<h2>O que dizem os hóspedes</h2>
+          <div class="grade-depoimentos">${avaliacoesDe(p.id).map((a) => cartaoAvaliacao(a)).join("")}</div>` : ""}
+
+          <div class="reserva-final">
+            <p><strong>Gostou da ${esc(p.nome)}?</strong> ${rv.viaWhatsApp ? "Mande as datas e a gente confirma se está livre." : "Veja as datas livres e reserve online."}</p>
+            ${botaoReserva()}
+          </div>
         </article>
 
         <aside class="caixa-reserva" id="reserva">
@@ -87,10 +104,10 @@
             <p class="contagem" id="contagem" role="status" hidden></p>
             <p class="estimativa" id="estimativa"></p>
             ${!rv.viaWhatsApp
-              ? `<a class="btn btn-reservar" id="btnReservar" ${rv.externo ? 'target="_blank" rel="noopener"' : ""} href="${rv.href}">Reservar agora</a>
+              ? `<a class="btn btn-reservar" id="btnReservar" ${rv.externo ? 'target="_blank" rel="noopener"' : ""} href="${rv.href}">${TEXTO_RESERVA}</a>
             <a class="btn btn-zap-linha" id="btnDuvidas" target="_blank" rel="noopener" href="#">Tirar dúvidas pelo WhatsApp</a>`
-              : `<a class="btn btn-zap" id="btnReservar" target="_blank" rel="noopener" href="#">Reservar pelo WhatsApp</a>`}
-            <p class="miudo">${!rv.viaWhatsApp ? "Você confere preço e disponibilidade e confirma a reserva no sistema de reservas. Dúvidas? A gente responde no WhatsApp." : "Você será atendido por uma pessoa da nossa equipe, que confirma a disponibilidade e o valor final."}</p>
+              : `<a class="btn btn-zap" id="btnReservar" target="_blank" rel="noopener" href="#">${TEXTO_RESERVA}</a>`}
+            <p class="miudo">${!rv.viaWhatsApp ? "Você confere preço e disponibilidade e confirma a reserva no sistema de reservas. Dúvidas? A gente responde no WhatsApp." : "O botão abre o nosso WhatsApp. Uma pessoa da equipe confirma a disponibilidade e o valor final."}</p>
           </form>
         </aside>
       </div>
@@ -131,6 +148,7 @@
         const r = { entrada: rE.value, saida: rS.value, hospedes: rH.value };
         const zapMsg = linkWhatsApp(Object.assign({ pousada: p }, r));
         if (!rv.viaWhatsApp) { $("#btnDuvidas").href = zapMsg; $("#btnReservar").href = reservar(p, r).href; } else $("#btnReservar").href = zapMsg;
+        document.querySelectorAll("[data-reservar]").forEach((b) => { b.href = $("#btnReservar").href; });
       }
       [rE, rS, rH].forEach((el) => el.addEventListener("change", atualizar));
       atualizar();
