@@ -22,31 +22,62 @@ function fundoFoto(arquivo, destino, agora = false, reserva = "") {
   return `${grad} --foto: ${q(arquivo)};${reserva && reserva !== arquivo ? ` --foto-reserva: ${q(reserva)};` : ""}${agora ? " --foto-agora: 1;" : ""}`;
 }
 (function carregadorDeFotos() {
+  // v0.28.1: fotos que já baixaram aparecem na hora (sem piscar o degradê); a busca começa mais cedo ao rolar;
+  // e, com a página pronta, as fotos que faltam vão baixando aos poucos em segundo plano, na ordem da página.
   const ler = (el, nome) => el.style.getPropertyValue(nome).trim().replace(/^['"]|['"]$/g, "");
+  const prontas = new Set(), pendentes = new Set();
   function carregar(el) {
     if (el.dataset.fotoOk) return;
     el.dataset.fotoOk = "1";
+    pendentes.delete(el);
+    if (io) io.unobserve(el);
     const grad = el.style.backgroundImage;
+    const aplicar = (url) => { el.style.backgroundImage = grad && grad !== "none" ? `url("${url}"), ${grad}` : `url("${url}")`; };
     const tentar = (url, depois) => {
+      if (prontas.has(url)) return aplicar(url);
       const img = new Image();
-      img.onload = () => { el.style.backgroundImage = grad && grad !== "none" ? `url("${url}"), ${grad}` : `url("${url}")`; };
+      img.onload = () => { prontas.add(url); aplicar(url); };
       img.onerror = () => depois && tentar(depois);
       img.src = url;
     };
     tentar(ler(el, "--foto"), ler(el, "--foto-reserva"));
   }
   const io = "IntersectionObserver" in window
-    ? new IntersectionObserver((itens) => itens.forEach((it) => { if (it.isIntersecting) { io.unobserve(it.target); carregar(it.target); } }), { rootMargin: "600px 300px" })
+    ? new IntersectionObserver((itens) => itens.forEach((it) => { if (it.isIntersecting) carregar(it.target); }), { rootMargin: "1400px 800px" })
     : null;
   function procurar(raiz) {
     if (raiz.nodeType !== 1) return;
     const lista = raiz.querySelectorAll('[style*="--foto"]');
     [...(raiz.matches('[style*="--foto"]') ? [raiz] : []), ...lista].forEach((el) => {
       if (el.dataset.fotoOk) return;
+      // já baixada antes (ex.: lista refeita pelo filtro): mostra na hora
+      if (prontas.has(ler(el, "--foto"))) return carregar(el);
       // "agora" só vale para o que está mesmo na página (bloco escondido no celular não baixa foto)
-      if (!io || (ler(el, "--foto-agora") && el.getClientRects().length)) carregar(el); else io.observe(el);
+      if (!io || (ler(el, "--foto-agora") && el.getClientRects().length)) carregar(el);
+      else { io.observe(el); pendentes.add(el); }
     });
   }
+  // Segundo plano: depois que a página terminou de abrir, baixa as fotos pendentes uma a uma (de cima para baixo).
+  // Não roda com "economia de dados" ligada nem em rede 2G.
+  function emSegundoPlano() {
+    const rede = navigator.connection || {};
+    if (rede.saveData || /2g/.test(rede.effectiveType || "")) return;
+    const ocioso = window.requestIdleCallback || ((f) => setTimeout(f, 200));
+    const proxima = () => {
+      // (fotos de outros sites ficam de fora: só baixam quando a pessoa chega nelas)
+      const vivos = [...pendentes].filter((el) => el.isConnected && el.getClientRects().length && !/^https?:/.test(ler(el, "--foto")));
+      pendentes.forEach((el) => { if (!el.isConnected) pendentes.delete(el); });
+      if (!vivos.length) return setTimeout(() => ocioso(proxima), 1500);
+      vivos.sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top);
+      const el = vivos[0], url = ler(el, "--foto");
+      const img = new Image();
+      img.onload = img.onerror = () => { if (img.naturalWidth) prontas.add(url); carregar(el); ocioso(proxima); };
+      img.src = url;
+    };
+    ocioso(proxima);
+  }
+  if (document.readyState === "complete") setTimeout(emSegundoPlano, 800);
+  else addEventListener("load", () => setTimeout(emSegundoPlano, 800), { once: true });
   new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach(procurar)))
     .observe(document.documentElement, { childList: true, subtree: true });
   document.addEventListener("DOMContentLoaded", () => procurar(document.body));
@@ -118,6 +149,8 @@ const fotoPequena = (f) => (!f || /^https?:/.test(f) ? f : f.replace(/\.webp$/, 
 const fotoDestino = (d) => d.foto || `destino-${d.id}.webp`;
 // Destino em tamanho pequeno e quadrado (bolinhas da esteira): destino-x-p.webp
 const fotoDestinoPequena = (d) => (d.foto ? d.foto : `destino-${d.id}-p.webp`);
+// Destino em tamanho médio (cartões "Destinos", 720 px): destino-x-m.webp
+const fotoDestinoMedia = (d) => (d.foto ? d.foto : `destino-${d.id}-m.webp`);
 
 function cartaoPousada(p, params = "") {
   const d = destinoPorId(p.destino);
@@ -175,7 +208,7 @@ function cartaoDestino(d) {
   const n = lista.length;
   const precos = lista.map((p) => p.precoDesde).filter(Boolean);
   const menor = precos.length ? ` · a partir de ${reais(Math.min(...precos))}` : "";
-  return `<a class="destino foto" href="destino.html?id=${d.id}" style="${fundoFoto(fotoDestino(d), d)}">
+  return `<a class="destino foto" href="destino.html?id=${d.id}" style="${fundoFoto(fotoDestinoMedia(d), d, false, fotoDestino(d))}">
     <div><h3>${esc(d.nome)} <small>${d.uf}</small></h3>
     <p>${esc(d.resumo)}</p>
     <span>${n} ${n === 1 ? "hospedagem" : "hospedagens"}${menor}</span></div>

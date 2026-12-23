@@ -4,6 +4,14 @@ Regra: **antes de cada atualização**, gravar a versão atual com `./salvar-ver
 (cria uma cópia em `versoes/vX.Y.Z/`), adicionar a linha em `versoes/index.html`,
 e só então fazer as mudanças. Depois, subir o número em `VERSAO` (`js/dados.js`) e anotar abaixo.
 
+## dev v0.28.1 (23/12/2026, só no dev): fotos aparecem mais rápido
+- Visual igual (conferido pixel a pixel). Pedido: fotos das hospedagens demoravam para aparecer.
+- Com a página pronta, as fotos que ainda faltam baixam sozinhas em segundo plano, de cima para baixo (não roda com "economia de dados" do celular; fotos de outros sites ficam de fora).
+- A busca da foto começa bem antes de o bloco chegar na tela, e foto que já baixou aparece na hora quando a lista é refeita (filtros).
+- Arquivos menores: cartões de destino usam versão de 720 px (antes a foto inteira de até 1280 px); bolinhas "Para onde vamos?" com 400 px; no celular em pé, a capa baixa só o recorte central que aparece na tela (~40% mais leve).
+- Teste com internet lenta simulada (1,6 Mbps), rolando a página inicial: blocos vistos sem foto 8 → 0 no celular e 19 → 0 no computador.
+- `otimizar-fotos.py` também cria as novas versões (`destino-*-m.webp`, `capa/capa-N-m.webp`).
+
 ## v0.28.0 (22/12/2026): dev promovido ao teste
 - O site de teste ficou igual ao dev (v0.28.0): grupo 1 do checklist técnico, Quem somos e avaliações do site oficial. A versão anterior do teste foi gravada em versoes/v0.27.1/.
 
