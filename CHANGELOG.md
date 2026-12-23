@@ -4,6 +4,9 @@ Regra: **antes de cada atualização**, gravar a versão atual com `./salvar-ver
 (cria uma cópia em `versoes/vX.Y.Z/`), adicionar a linha em `versoes/index.html`,
 e só então fazer as mudanças. Depois, subir o número em `VERSAO` (`js/dados.js`) e anotar abaixo.
 
+## v0.28.2 (23/12/2026): dev promovido ao teste
+- O site de teste ficou igual ao dev (v0.28.2): fotos aparecem mais rápido (dev v0.28.1) e datas e hóspedes vão junto para o motor de reservas (dev v0.28.2). A versão anterior do teste foi gravada em versoes/v0.28.0/.
+
 ## dev v0.28.2 (23/12/2026, só no dev): datas vão junto para o motor de reservas
 - As datas e o número de hóspedes escolhidos no site seguem no link do HSystem (6 pousadas) e do Omnibees (Gauleses). Regras em DATAS_NO_LINK (js/app.js).
 - Sem as duas datas, ou com data que já passou, o motor abre como antes, sem datas. Todos os hóspedes vão como adultos.
