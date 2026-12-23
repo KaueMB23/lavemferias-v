@@ -233,16 +233,28 @@ const MOTORES = {
 const TEXTO_RESERVA = "Consultar disponibilidade e reservar";
 const limpo = (r) => Object.fromEntries(Object.entries(r || {}).filter(([, v]) => v));
 
-// Datas no link do motor externo: só quando confirmarmos os parâmetros com cada sistema (teste com o HSystem depois).
-// Ex. futuro: hsystem: (url, r) => url + "&checkin=" + r.entrada ...  Até lá, o link vai sem datas.
-const DATAS_NO_LINK = {};
+// Datas e hóspedes no link do motor externo. Cada motor tem o seu formato; r = { entrada, saida, hospedes }, datas em AAAA-MM-DD.
+// O site só pergunta o total de hóspedes, então todos vão como adultos (crianças a pessoa ajusta no motor).
+const comParametros = (url, params) => url + (url.includes("?") ? "&" : "?") + params;
+const DATAS_NO_LINK = {
+  // hbook: ...&checkin=15/09/2027&checkout=17/09/2027&adults=2
+  hsystem: (url, r) => comParametros(url, `checkin=${dataBR(r.entrada)}&checkout=${dataBR(r.saida)}&adults=${+r.hospedes || 2}`),
+  // Parâmetros: https://omnibees.gitbook.io/portugues-br/motor-de-reserva/parametros (datas em DDMMAAAA)
+  omnibees: (url, r) => comParametros(url, `NRooms=1&CheckIn=${dataBR(r.entrada).replace(/\//g, "")}&CheckOut=${dataBR(r.saida).replace(/\//g, "")}&ad=${+r.hospedes || 2}&ch=0`),
+};
+// Só manda datas completas e que ainda não passaram; senão o motor abre normalmente, sem datas.
+function datasValidas(r) {
+  const a = new Date();
+  const hoje = `${a.getFullYear()}-${String(a.getMonth() + 1).padStart(2, "0")}-${String(a.getDate()).padStart(2, "0")}`;
+  return noites(r.entrada, r.saida) > 0 && r.entrada >= hoje;
+}
 
 // reservar(hospedagem, { entrada, saida, hospedes }) -> { href, externo, tipo, nomeMotor, viaWhatsApp }
 function reservar(p, r = {}) {
   let tipo = (p.reserva && p.reserva.tipo) || "whatsapp";
   let m = MOTORES[tipo] || MOTORES.whatsapp;
   let href = m.link ? m.link(p, r) : p.reserva.link;
-  if (href && DATAS_NO_LINK[tipo]) href = DATAS_NO_LINK[tipo](href, r);
+  if (href && DATAS_NO_LINK[tipo] && datasValidas(r)) href = DATAS_NO_LINK[tipo](href, r);
   if (!href) { tipo = "whatsapp"; m = MOTORES.whatsapp; href = m.link(p, r); }
   return { href, externo: m.externo, tipo, nomeMotor: m.nome, viaWhatsApp: tipo === "whatsapp" };
 }
