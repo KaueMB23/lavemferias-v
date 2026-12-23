@@ -17,7 +17,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../img/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
-  <link rel="stylesheet" href="css/estilo.css?v=0.28.0-dev">
+  <link rel="stylesheet" href="css/estilo.css?v=0.28.1-dev">
 </head>
 <body data-pagina="inicio" class="topo-sobre-foto"><!-- classe já no HTML: evita o "pulo" do texto da capa antes dos scripts (v0.26.0) -->
 
@@ -142,9 +142,9 @@
     </div>
   </section>
 
-  <script src="js/dados.js?v=0.28.0-dev"></script>
-  <script src="js/app.js?v=0.28.0-dev"></script>
-  <script src="js/layout.js?v=0.28.0-dev"></script>
+  <script src="js/dados.js?v=0.28.1-dev"></script>
+  <script src="js/app.js?v=0.28.1-dev"></script>
+  <script src="js/layout.js?v=0.28.1-dev"></script>
   <script>
     // Contadores calculados dos dados (nunca mostram "0")
     // v0.14.0: esteira contínua. A lista vai duas vezes (a 2ª é cópia escondida dos leitores de tela),
@@ -175,7 +175,20 @@
         `<div class="hero-slide${i ? "" : " ativo"}" data-capa="../img/${c.foto}"></div>`).join("");
       // Rapidez (v0.26.0): só a 1ª capa baixa ao abrir; cada próxima baixa enquanto a atual está na tela.
       const capas = slides.querySelectorAll(".hero-slide");
-      const baixar = (k) => { const el = capas[k % capas.length]; if (el && el.dataset.capa) { el.style.backgroundImage = `url('${el.dataset.capa}')`; delete el.dataset.capa; } };
+      // v0.28.1: no celular em pé (capa mais alta que larga) baixa só o recorte central em pé (capa-N-m.webp),
+      // que é exatamente o pedaço que aparece; se o recorte não existir, usa a foto inteira.
+      const emPe = () => slides.clientWidth / Math.max(1, slides.clientHeight) <= 0.75;
+      const baixar = (k) => {
+        const el = capas[k % capas.length];
+        if (!el || !el.dataset.capa) return;
+        const url = el.dataset.capa; delete el.dataset.capa;
+        const pequena = url.replace(/\.webp$/, "-m.webp");
+        if (!emPe() || pequena === url) { el.style.backgroundImage = `url('${url}')`; return; }
+        const img = new Image();
+        img.onload = () => { el.style.backgroundImage = `url('${pequena}')`; };
+        img.onerror = () => { el.style.backgroundImage = `url('${url}')`; };
+        img.src = pequena;
+      };
       baixar(0);
       pontos.innerHTML = CAPAS.map((c, i) => {
         const d = c.destino && destinoPorId(c.destino);
