@@ -123,7 +123,7 @@ function cartaoPousada(p, params = "") {
   const d = destinoPorId(p.destino);
   return `
   <a class="card" href="pousada.html?id=${p.id}${params}">
-    <div class="card-foto foto" style="${fundoFoto(fotoPequena(p.fotos[0]), d, false, p.fotos[0])}" role="img" aria-label="Foto da ${esc(p.nome)}">
+    <div class="card-foto foto" style="${fundoFoto(fotoPequena(p.fotos[0]), d, false, p.fotos[0])}" role="img" aria-label="${esc(descricaoFoto(p))}">
       ${modoSelo() === "canto" ? simboloHTML(p, "simbolo-canto") : ""}
       ${seloNota(p)}
     </div>
@@ -137,6 +137,16 @@ function cartaoPousada(p, params = "") {
     </div>
   </a>`;
 }
+
+// Avaliações: texto longo aparece cortado, com "Ler tudo".
+const cartaoAvaliacao = (a, p) => `<figure class="depoimento"><blockquote${a.texto.length > 260 ? ' class="cortado"' : ""}>“${esc(a.texto)}”</blockquote>${a.texto.length > 260 ? `<button type="button" class="btn-link ler-tudo" aria-expanded="false">Ler tudo</button>` : ""}<figcaption>${esc(a.nome)}${p ? ` · <a href="pousada.html?id=${p.id}">${esc(p.nome)}</a>` : ""}</figcaption></figure>`;
+document.addEventListener("click", (e) => {
+  const b = e.target.closest(".ler-tudo");
+  if (!b) return;
+  const cortado = b.previousElementSibling.classList.toggle("cortado");
+  b.textContent = cortado ? "Ler tudo" : "Ler menos";
+  b.setAttribute("aria-expanded", String(!cortado));
+});
 
 // Preenche datas mínimas (não deixa escolher data no passado / saída antes da entrada)
 function ligarDatas(entradaEl, saidaEl) {
@@ -186,6 +196,8 @@ const MOTORES = {
   proprio:  { nome: "Lá Vem Férias", externo: false, link: (p, r) => `reservar.html?${new URLSearchParams(Object.assign({ id: p.id }, limpo(r)))}` },
   whatsapp: { nome: "WhatsApp", externo: true, link: (p, r) => linkWhatsApp(Object.assign({ pousada: p }, r)) },
 };
+// Texto dos botões de reserva (pedido no checklist de 22/12)
+const TEXTO_RESERVA = "Consultar disponibilidade e reservar";
 const limpo = (r) => Object.fromEntries(Object.entries(r || {}).filter(([, v]) => v));
 
 // Datas no link do motor externo: só quando confirmarmos os parâmetros com cada sistema (teste com o HSystem depois).

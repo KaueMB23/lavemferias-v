@@ -4,6 +4,17 @@ Regra: **antes de cada atualização**, gravar a versão atual com `./salvar-ver
 (cria uma cópia em `versoes/vX.Y.Z/`), adicionar a linha em `versoes/index.html`,
 e só então fazer as mudanças. Depois, subir o número em `VERSAO` (`js/dados.js`) e anotar abaixo.
 
+## dev v0.28.0 (22/12/2026, só no dev): checklist técnico, grupo 1
+Os números são os itens do checklist enviado em 22/12.
+- Casa Rosado virou "Casa Rosado Beira Mar Guest House" e saiu do filtro "Casas e chalés" (2).
+- Gauleses: saiu a lista de comodidades que parecia ser da Santo Antônio; ficaram café da manhã, piscina aquecida, jacuzzi e estacionamento (1).
+- Botão "Consultar disponibilidade e reservar" na caixa de reserva, no começo (celular) e no fim da página da hospedagem (16).
+- Parceiro: botão de WhatsApp "Solicite uma análise comercial da sua hospedagem" na abertura e no contato; o formulário vem depois (22).
+- Título da página inicial sugerido no checklist (29), descrição de cada foto das hospedagens em FOTOS_DESCRICAO (32) e imagem de prévia ao compartilhar o link (36).
+- Menu: "Destinos" ficava branco sobre bege nas páginas de destino (40).
+- Quem somos com o texto do site oficial. Avaliações do site oficial no lugar dos depoimentos de exemplo (AVALIACOES). As 3 da Casa Rosado estão guardadas sem aparecer: falam da casa inteira, conferir com o pai (AVALIACOES_A_CONFERIR).
+- Versão anterior do dev gravada em versoes/dev-v0.27.1/.
+
 ## v0.27.1 (17/12/2026): dev promovido ao teste
 - O site de teste ficou igual ao dev (v0.27.1). A versão anterior do teste foi gravada em versoes/v0.25.0/.
 - Entrou no teste: logo e sol menores na capa do celular (dev v0.25.1), site mais rápido com o mesmo visual (dev v0.26.0, ver RAPIDEZ.md) e ajustes de leitura (dev v0.27.x: WhatsApp verde mais escuro, "Conheça nossa gestão" com texto azul-marinho, textos do parceiro mais escuros, bolinhas da capa maiores para o dedo).

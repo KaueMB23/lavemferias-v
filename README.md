@@ -64,4 +64,5 @@ Depois de colocar fotos novas em `img/`, rode `python3 otimizar-fotos.py` (cria 
 ## O que é real e o que é exemplo
 
 - **Real** (tirado do site atual): nomes das hospedagens, destinos, comodidades, WhatsApp e Instagram.
-- **Exemplo provisório**: preços "a partir de", notas, depoimentos, fotos e algumas capacidades (marcadas com `capacidadeExemplo: true`).
+- **Avaliações** (dev): copiadas do site oficial em 22/12/2026; falta confirmar a fonte com o pai.
+- **Exemplo provisório**: preços "a partir de", notas e algumas capacidades (marcadas com `capacidadeExemplo: true`).

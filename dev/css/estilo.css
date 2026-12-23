@@ -993,3 +993,37 @@ body.leitura .hero-pontos button[aria-current]::before { width: 26px; background
   body.leitura .hero-pontos button { width: 20px; }
   body.leitura .hero-pontos button[aria-current] { width: 34px; }
 }
+
+/* ===== dev v0.28.0: checklist técnico, grupo 1 ===== */
+/* Item do menu da página atual, sobre a foto: antes ficava branco no bege. O bege só aparece junto com a pílula branca, ao rolar. */
+@media (min-width: 861px) {
+  body.topo-sobre-foto .topo .menu-esq a[aria-current="page"] {
+    background: color-mix(in srgb, #f6efe0 calc(var(--ilha) * 100%), rgba(255, 255, 255, .2));
+  }
+}
+/* Avaliações: texto longo cortado, com "Ler tudo" */
+.depoimento blockquote.cortado { display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
+.depoimento .ler-tudo { padding: .3rem 0; margin: 0 0 .4rem; }
+/* Botão de reserva no começo (no computador a caixa ao lado já mostra) e no fim da página */
+.btn-reserva-topo { display: none; }
+@media (max-width: 860px) { .btn-reserva-topo { display: block; text-align: center; margin: 1rem 0 0; } }
+.reserva-final { margin-top: 2rem; padding: 1.3rem; border: 1px solid var(--borda); border-radius: var(--raio); background: #f6efe0; }
+.reserva-final p { margin: 0 0 .9rem; }
+.reserva-final .btn { display: inline-block; width: auto; text-align: center; }
+/* Quem somos */
+.sobre-lema { font-size: 1.2rem; color: #8a6a1f; margin-top: 0; }
+.sobre-pessoas { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); margin: 1.6rem 0; }
+.sobre-pessoas article { background: #f6efe0; border-radius: var(--raio); padding: 1.4rem; }
+.sobre-pessoas h2 { margin: 0 0 .2rem; }
+.sobre-pessoas p { margin: 0; }
+.sobre-pessoas .sobre-cargo { font-weight: 600; font-size: .95rem; margin-bottom: .8rem; }
+.sobre-botoes { display: flex; flex-wrap: wrap; gap: .8rem; }
+.sobre-botoes .btn { width: auto; }
+/* Parceiro: WhatsApp comercial primeiro, formulário depois */
+.b2b-botoes .btn-zap { width: auto; }
+.b2b-direto { background: #fff; border-radius: var(--raio); padding: 1.4rem; border: 1px solid var(--borda); }
+.b2b-direto h3 { margin: 0 0 .8rem; }
+.b2b-ou { display: flex; align-items: center; gap: .8rem; color: #5a6472; font-size: .95rem; margin: 1.1rem 0; }
+.b2b-ou::before, .b2b-ou::after { content: ""; flex: 1; height: 1px; background: rgba(11, 35, 64, .2); }
+.btn-com-icone svg { flex: none; }
+@media (min-width: 1000px) { #listaDepoimentos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
