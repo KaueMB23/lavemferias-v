@@ -4,6 +4,9 @@ Regra: **antes de cada atualização**, gravar a versão atual com `./salvar-ver
 (cria uma cópia em `versoes/vX.Y.Z/`), adicionar a linha em `versoes/index.html`,
 e só então fazer as mudanças. Depois, subir o número em `VERSAO` (`js/dados.js`) e anotar abaixo.
 
+## v0.28.0 (22/12/2026): dev promovido ao teste
+- O site de teste ficou igual ao dev (v0.28.0): grupo 1 do checklist técnico, Quem somos e avaliações do site oficial. A versão anterior do teste foi gravada em versoes/v0.27.1/.
+
 ## dev v0.28.0 (22/12/2026, só no dev): checklist técnico, grupo 1
 Os números são os itens do checklist enviado em 22/12.
 - Casa Rosado virou "Casa Rosado Beira Mar Guest House" e saiu do filtro "Casas e chalés" (2).

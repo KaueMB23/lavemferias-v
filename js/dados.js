@@ -7,7 +7,7 @@
  *
  * O que é EXEMPLO PROVISÓRIO (precisa ser confirmado com o seu pai):
  *   - precoDesde (preço "a partir de")
- *   - nota e avaliacoes (os depoimentos)
+ *   - nota (as estrelas dos cartões)
  *   - capacidade quando marcada com capacidadeExemplo: true
  *   - "chamada" (frase curta do cartão), "quandoIr" e "passeios" dos destinos
  *
@@ -17,7 +17,7 @@
  */
 
 // Versão atual do site (mostrada no rodapé). Veja CHANGELOG.md.
-const VERSAO = "v0.27.1";
+const VERSAO = "v0.28.0";
 // Qual ambiente é este: "teste" (raiz do site) ou "dev" (pasta dev/, ideias em teste). Os scripts trocam sozinhos.
 const AMBIENTE = "teste";
 // Animação da logo do topo ao rolar: "suave" (encolhe e arredonda) ou "giro" (volta completa virando círculo).
@@ -203,12 +203,9 @@ const POUSADAS = [
       "Sua localização permite explorar as praias, trilhas, restaurantes e os encantos da região, proporcionando uma experiência que combina descanso, natureza e bem-estar.",
     ],
     convite: "Um convite para desacelerar, renovar as energias e viver dias inesquecíveis em um dos destinos mais encantadores do sul do Brasil.",
-    comodidades: {
-      principais: ["Wi-Fi", "Beira-mar", "Acesso privativo à praia", "Apartamentos equipados", "Estacionamento gratuito"],
-      quarto: ["Roupas de cama", "Toalhas de banho", "Utensílios de cozinha", "Ar-condicionado", "Smart TV"],
-      lazer: ["Praia", "Dunas", "Piscinas naturais", "Caminhadas", "Natureza"],
-    },
-    comodidadesConferir: "Lista a confirmar: parece ser da Pousada Praia de Santo Antônio (beira-mar, apartamentos com cozinha, dunas).",
+    // v0.28.0: a lista que veio no PDF parecia ser da Santo Antônio (beira-mar, dunas, utensílios de cozinha) e saiu.
+    // Aqui só o que está confirmado no cartão do pai. Completar quando ele mandar a lista certa.
+    comodidades: { principais: ["Café da manhã", "Piscina aquecida", "Jacuzzi", "Estacionamento"] },
     fotos: ["pousadas/pousada-gauleses-1.webp", "pousadas/pousada-gauleses-2.webp", "pousadas/pousada-gauleses-3.webp", "pousadas/pousada-gauleses-4.webp", "pousadas/pousada-gauleses-5.webp", "pousadas/pousada-gauleses-6.webp"],
   },
   {
@@ -298,14 +295,14 @@ const POUSADAS = [
   },
   {
     reserva: { tipo: "ayrton" },  // link do Ayrton ainda não saiu: enquanto isso, WhatsApp
-    id: "casa-rosado", logo: "logos-hospedagens/casa-rosado.webp", simbolo: "logos-hospedagens/simbolos/casa-rosado.webp", nome: "Casa Rosado Guest House", destino: "guarajuba", categorias: ["pe-na-areia", "casas", "grupos"],
+    id: "casa-rosado", logo: "logos-hospedagens/casa-rosado.webp", simbolo: "logos-hospedagens/simbolos/casa-rosado.webp", nome: "Casa Rosado Beira Mar Guest House", destino: "guarajuba", categorias: ["pe-na-areia", "grupos"],
     precoDesde: 330, capacidade: 6, capacidadeExemplo: true, nota: 4.8,
     acomodacao: "Suítes privativas",
     chamada: "Pé na areia, de frente para o mar de Guarajuba.",
     destaques: ["Pé na areia", "Suítes privativas", "Wi-Fi", "Piscina"],
-    sobreTitulo: "Casa Rosado Guest House – Guarajuba | Bahia",
+    sobreTitulo: "Casa Rosado Beira Mar Guest House – Guarajuba | Bahia",
     sobre: [
-      "Localizada **pé na areia, de frente para o mar de Guarajuba**, no litoral norte da Bahia, a **Casa Rosado Guest House** é um refúgio exclusivo que combina charme praiano, conforto e tranquilidade em um cenário paradisíaco.",
+      "Localizada **pé na areia, de frente para o mar de Guarajuba**, no litoral norte da Bahia, a **Casa Rosado Beira Mar Guest House** é um refúgio exclusivo que combina charme praiano, conforto e tranquilidade em um cenário paradisíaco.",
       "Com uma atmosfera intimista e acolhedora, a propriedade oferece **suítes privativas**, ideais para quem busca descanso, privacidade e uma experiência especial à beira-mar. Sua estrutura conta com piscina, jardim e uma agradável área gourmet, além de acesso direto à praia.",
     ],
     convite: "Um convite para despertar com a brisa do mar, relaxar ao som das ondas e viver momentos inesquecíveis em um dos destinos mais encantadores da Bahia.",
@@ -497,9 +494,72 @@ const POUSADAS = [
   DESTINOS.splice(0, DESTINOS.length, ...comHospedagem);
 })();
 
-// Depoimentos de EXEMPLO (trocar por avaliações reais de hóspedes)
-const AVALIACOES_EXEMPLO = [
-  { nome: "Mariana S.", cidade: "São Paulo", texto: "Reservei pelo WhatsApp em 10 minutos. A pousada era exatamente como nas fotos!" },
-  { nome: "Carlos e Ana", cidade: "Belo Horizonte", texto: "Atendimento super atencioso, tiraram todas as dúvidas antes da viagem." },
-  { nome: "Família Oliveira", cidade: "Brasília", texto: "Já é a terceira viagem que fechamos com a Lá Vem Férias. Recomendo demais." },
-];
+// AVALIAÇÕES: copiadas do site oficial (lavemferias.com.br) em 22/12/2026, sem mudar o texto.
+// Confirmar com o pai de onde vieram (Google, Booking...): o site oficial não mostra a fonte nem a nota.
+// "inicio: true" = também aparece na página inicial.
+const AVALIACOES = {
+  "pousada-gauleses": [
+    { nome: "Marcia Sara", texto: "Amamos nos hospedar na Pousada ,tudo maravilhoso inclusive o café da manhã o melhor de todos ❤️" },
+    { nome: "Anna Borgato", texto: "Eu e meu esposo ficamos pela 2º vez na pousada, ela é perfeita. Localização, comodidade, instalações e fora a hospitalidade do pessoal. Recomendo a todos e voltarei em breve novamente.", inicio: true },
+    { nome: "Gilson Rosa", texto: "Adoramos a pousada tudo 10. Ótimo atendimento, ótimo café da manhã, ótimo custo-benefício, proprietários muito atenciosos, ótima localização." },
+  ],
+  "chale-paraiso-do-arraial": [
+    { nome: "Aleandro", texto: "ótimo 100 %" },
+    { nome: "Júlia Cardoso", texto: "O lugar é maravilhoso e, não só corresponde à descrição do anúncio, como consegue ser ainda mais bonito do que nas fotos, daqueles que você sente vontade de ficar mais." },
+    { nome: "Fabricio", texto: "Lugar encantador , chalés lindos e novos , área comum muito bem trabalhada , eles montam uma mesa de café da manhã na sua varanda", inicio: true },
+  ],
+  "villa-do-cajueiro": [
+    { nome: "Junior Maia", texto: "Inesquecível e perfeita. Ja me hospedei em bons hotéis, aqui mesmo no Brasil, mas sentia falta de algo, que percebo que so os ricos podem, que é estar dentro de um lugar lindíssimo, cercado de verde e árvores altas ao redor, que dão a impressão de estarmos ko meio da floresta. Acordamos com os passarinhos cantando. Fiquei numa estrutura de loft, muito aconchegante e ainda nos dá a possibilidade de não se sentir obrigado a sair para comer. Chegamos e fomos recebidos pelo casal, Andrea sua esposa, a impressão que tivemos é que chegamos na casa de um parente que gosta muito da gente. O ambiente e lindo, para todos os lados que você olha. Tudo isso sem falar na receptividade prévia de Viviane, que eu sou só gratidão. No mundo de hoje, encontrar um lugar desse, é como encontrar um remédio para a alma. Muito progresso para vocês da Villa do cajueiro para que eu possa ir muito maos vezes. Gratidão! Junior Maia." },
+    { nome: "Naiana Silva", texto: "O lugar é muito lindo. Limpo e agradável. A cama maravilhosa. Lençóis e toalhas impecáveis. Retornarei!", inicio: true },
+    { nome: "irineu francisco", texto: "O lugar lindo maravilhoso gostoso de ficar sossegado ter participa da natureza curte a natureza que maravilha" },
+  ],
+  "pousada-mar-a-vista": [
+    { nome: "San Cruz", texto: "Adorei a pousada, bem localizada, tem à vista para o rio, o q é uma delícia apreciar, limpeza impecável, os travesseiros muito bons, tem dos 2 tipos pra quem gosta do mais molinho e o mais firme (é o q eu prefiro..rs) café da manhã bem variado e gostoso, um detalhe q achei bem interessante foi um filtro de barro na área comum, se sua água acabou ou esqueceu de comprar tem um filtro providencial pra te socorrer..hahaha, sem falar nas meninas, Nora uma querida, super gentil, solícita, uma simpatia..adorei!" },
+    { nome: "Valnei Santos", texto: "Lugar organizado e limpo. Equipe excelente, todos muitos prestativos e muito gente boa. Café da manhã muito saboroso. Fica de frente pro rio e uma localização excelente.", inicio: true },
+    { nome: "Vicente lopes", texto: "Muito boa... Otima localização...local tranquilo, quartos limpos diariamente, funcionários simpáticos e prestativos, café da manhã muito gostoso. Recomendo" },
+  ],
+  "casa-do-renato": [
+    { nome: "Isabella", texto: "A casa é maravilhosa, nos atendeu muito bem. A cozinha é super completa, tem area de serviço pra lavar e secar roupa (caso precise), os quartos e os banheiros são excelentes. O anfitrião é super solicito e tem uma pizzaria maravilhosa na cidade, vale a pena conhecer. Perto da casa tem padaria e muitas mercearias." },
+    { nome: "Julia", texto: "A casa é muito confortável e agradável. Renato foi muito simpático. Se eu voltar a Lençóis me hospedaria novamente na casa do Renato com certeza." },
+    { nome: "Francine", texto: "Casa aconchegante, bem equipada e espaçosa com 3 dormitórios e 3 banheiros. Limpeza nota 10. Fica próxima do centro de comércio, mas sem bagunça. E o Renato é um ótimo anfitrião.", inicio: true },
+  ],
+  "casa-rosado": [
+    { nome: "Andrea", texto: "Encontramos a casa toda limpa, com roupas de cama e banho limpas e cheirosas. Casa bastante arejada." },
+    { nome: "Mônica", texto: "Casa bem aconchegante. Tinha tudo que precisássemos. Anfitrião educado e prestativo." },
+    { nome: "Marcia", texto: "A Casa é fresca e espaçosa e com cozinha bem equipada com geladeira, fogão etc. Acomoda bem um grupo ou família" },
+  ],
+  "pousada-praia-de-santo-antonio": [
+    { nome: "Richard Salles", texto: "Experiência memorável! Lugar lindo e tranquilo, recomendado a todos que buscam um lugar bucólico, mas com estrutura e conforto. Voltaremos com mais amigos para conhecerem também! 👏👏👏💜" },
+    { nome: "Alessandro Lino", texto: "Uma delícia de lugar! Desde o primeiro instante, a tranquilidade toma conta dos sentidos. É como se o tempo desacelerasse, permitindo que cada momento seja vivido com mais presença e leveza. A beleza do lugar se revela aos poucos, como uma surpresa em cada pedacinho que você se aventura a explorar. Há algo mágico na forma como a natureza se mistura com a simplicidade da vila — árvores frondosas, trilhas discretas, e aquele silêncio que abraça. Tudo aqui é um convite à desconexão total da vida alucinante do dia a dia. Não há pressa, não há barulho, apenas o som do vento, as ondas do mar e dos pássaros. É o tipo de refúgio que faz bem à alma. A estradinha de terra que leva até a vila já é, por si só, uma experiência encantadora. Ela serpenteia por uma vegetação nativa, revelando paisagens encantadoras. E ao final, a pequena vila de Santo Antônio surge como um tesouro escondido, com seu charme rústico e acolhedor. Encontramos metade da pista em obras, mas nada demais, acredito que, em mais um ano, a pista de paralelepípedos estará pronta até a chegada à vila, o que tornará o acesso ainda mais fácil — embora, confesso, que há algo especial na aventura de chegar por caminhos de terra. É um lugar que convida a ficar, a respirar fundo, e a se reconectar com o que realmente importa. Fui muito bem atendido pelo proprietário e foi tudo muito perfeito! Certamente voltarei e indicarei sempre!" },
+    { nome: "Luiza Moraes", texto: "Passei o final de semana neste paraíso. O lugar é um paraíso na terra, os proprietários Sra. Jacira e o Sr Wellington são incríveis e fizeram com que o nosso final de semana fosse ainda mais abençoado. Retornaremos em breve!!" },
+  ],
+  "pousada-sky-dream": [
+    { nome: "Rodrigo Lsa", texto: "Valeu muito a experiência!! Ambiente calmo, limpo e aconchegante… Café da manhã muito bem servido, sem falar no carisma das funcionárias. Fui muito bem recebido pelos proprietários e a localização é perfeita, com o mar em frente e várias cabanas pra poder aproveitar. Super recomendo!!!!!" },
+    { nome: "Ju Almeida", texto: "Adoramos a estadia! Fomos muito bem recebidos, com um atendimento super atencioso e simpático. Os quartos são confortáveis, limpos e muito bem cuidados. A localização é excelente e facilita bastante para aproveitar tudo por perto. Nos sentimos muito à vontade durante toda a estadia. Com certeza voltaremos!" },
+    { nome: "Luis Faria", texto: "Localização fantástica, espaço muito bem conseguido e quartos muito bons, bastante espaçosos! Se o objetivo é relaxar, é o local perfeito para tal. Adoramos. Em frente à melhor praia da região, zona de convívio com churrasqueira fantástica. Vale muito a pena.", inicio: true },
+  ],
+  "mestre-lord": [
+    { nome: "Ana Maria Cangussu", texto: "Já sou veterana em Porto, e sempre escolho apt nessa região, mas o Mestre Lord foi destaque! Piscina IMPECÁVEL DE LIMPA! Área de churrasco aconchegante, me sentir em casa literalmente. Dentro do AP tem tufo que precisamos! Tem secador na recepção o que me ajudou pq não pude levar o meu. Dihego o dono, é super simpático e acolhedor. Fica próximo a barraca do gaúcho (orla) e ao BIG STOP SUPERMERCADO (mas aconselho chegar e fazer uma feirinha no MINEIRÃO que fica antes da rodoviária). Super sossegado o local. Quarto com ar condicionado e uma varanda para tomar café e almoçar. Obrigada Dihego e até a próxima! Quero voltar com meus pais se Deus quiser" },
+    { nome: "Patty Boal", texto: "Gostei muito, bem localizado. Perto da orla. Perto do apart tem a rua dos Telégrafos onde tem de tudo um pouco: restaurantes, bares, mercados e sorveterias com preços acessíveis. Colchões, chuveiros e piscina maravilhosos. A anfitriã Viviane é maravilhosa, deu várias dicas e atendeu muito bem 😍 muito obrigada. Recomendo!" },
+    { nome: "Dimitrian SUZAN", texto: "Estou completamente satisfeita com minha hospedagem. O Dihego foi muito solícito, simpático e ágil em nos atender e resolver todas necessidades. O ambiente é muito agradável e acolhedor. Tudo muito organizado e limpo. Ambiente muito bonito e piscina muito limpa. Fiquei na unidade 8, do segundo andar. Nada a pontuar, tudo maravilhoso. A localização também é ótima, perto de algumas praias e em um acesso fácil para ir para outras, além de muita variedade de comércios e restaurantes perto. No apartamento também tem todos itens necessários para quem quer cozinhar e passar um tempo no hotel. Recomendo e voltarei com certeza!" },
+  ],
+};
+// Avaliações guardadas, mas que NÃO aparecem no site: as três falam da casa inteira (cozinha, grupo),
+// e a Casa Rosado agora é pousada por suítes. Conferir com o pai (item 2 do checklist) e tirar daqui se valerem.
+const AVALIACOES_A_CONFERIR = ["casa-rosado"];
+const avaliacoesDe = (id) => (AVALIACOES_A_CONFERIR.includes(id) ? [] : AVALIACOES[id] || []);
+
+// DESCRIÇÃO DAS FOTOS (para o Google e para leitores de tela). Foto sem descrição usa "Foto N da <hospedagem>".
+const FOTOS_DESCRICAO = {
+  "pousada-gauleses": ["Piscina iluminada à noite, com deck e espreguiçadeiras", "Jacuzzi em ambiente fechado de madeira", "Mesa de café da manhã em buffet", "Quarto com cama de casal e mesinha", "Quarto com cama de casal e parede de madeira", "Café, pães e flores na mesa do café da manhã"],
+  "chale-paraiso-do-arraial": ["Chalé com varanda e jardim ao entardecer", "Piscina com deck, espreguiçadeiras e coqueiros", "Quarto do chalé com cama de casal e copa", "Área gourmet com churrasqueira, bancada e mesa", "Café da manhã com frutas, bolo e suco"],
+  "villa-do-cajueiro": ["Piscina e prédio da pousada ao entardecer", "Piscina com espreguiçadeiras e quiosque", "Redes no jardim, com a piscina ao fundo", "Loft com cozinha, mesa e sofá", "Quarto do loft com cama de casal e varanda"],
+  "pousada-mar-a-vista": ["Varanda com vista para os barcos no mar de Boipeba", "Pôr do sol na orla, em frente aos barcos", "Suíte com cama de casal e cama de solteiro", "Mesa de café da manhã com frutas e bolos", "Suíte com cama de casal, TV e varanda"],
+  "casa-do-renato": ["Sala integrada com bancada de madeira posta para refeição", "Cozinha com bancada de madeira e geladeira", "Quarto com cama de casal e janelas azuis", "Quarto com duas camas de solteiro", "Sala com sofás, TV e bancada da cozinha"],
+  "casa-rosado": ["Rede no jardim, de frente para o mar de Guarajuba", "Varanda com mesa e vista para os coqueiros e o mar", "Sala de estar com teto de madeira", "Suíte com camas de casal e de solteiro", "Sala de jantar aberta para o jardim"],
+  "pousada-praia-de-santo-antonio": ["Fachada da pousada entre as árvores", "Studio com cama de casal e cozinha", "Cozinha do studio com pia, micro-ondas e janela para o verde", "Studio com cama de casal, sofá e saída para a varanda", "Quarto com cama de casal aberto para a área externa"],
+  "pousada-sky-dream": ["Piscina com deck e espreguiçadeiras", "Jardim da pousada ao entardecer", "Café da manhã servido ao lado da piscina", "Suíte com cama de casal e varanda", "Suíte com copa e cama de casal"],
+  "mestre-lord": ["Piscina azul quadriculada em frente aos apartamentos", "Piscina iluminada ao anoitecer", "Mesas da área gourmet ao lado da piscina", "Fachada dos apartamentos com jardim", "Varanda do apartamento com vista para a piscina", "Área coberta e entrada do prédio", "Quarto com cama de casal e cama de solteiro", "Quarto com cama de casal, cama de solteiro e duas janelas", "Quarto com cama de casal e cama de solteiro ao lado da janela", "Quarto com quatro camas de solteiro e ar-condicionado", "Sala com mesa de jantar, sofá e TV", "Sala com sofá e saída para a varanda", "Sala com sofás, bancada e varanda", "Cozinha com mesa, fogão e pia", "Cozinha com fogão e pia", "Banheiro com box de vidro"],
+};
+// Texto da foto número i (0 = primeira) de uma hospedagem.
+const descricaoFoto = (p, i = 0) => { const t = (FOTOS_DESCRICAO[p.id] || [])[i]; return t ? `${p.nome}: ${t}` : `Foto ${i + 1} da ${p.nome}`; };
